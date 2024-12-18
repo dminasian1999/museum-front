@@ -1,0 +1,36 @@
+{
+  "files": {
+    "main.css": "/static/css/main.67d2551b.css",
+    "main.js": "/static/js/main.319c5d25.js",
+    "static/js/453.806fe8be.chunk.js": "/static/js/453.806fe8be.chunk.js",
+    "static/media/gen.jpg": "/static/media/gen.6a467571739b16b5ef0c.jpg",
+    "static/media/eventExhibition.webp": "/static/media/eventExhibition.6652cb29087ee3b12afd.webp",
+    "static/media/logo2.jpg": "/static/media/logo2.3284d91d6a9d2fc9a160.jpg",
+    "static/media/ArchitectureDecoration.webp": "/static/media/ArchitectureDecoration.ed166e1e8dd65fac00f1.webp",
+    "static/media/headerEntryBg.jpg": "/static/media/headerEntryBg.1faf05c6fb6ea21383c8.jpg",
+    "static/media/DrawingsAndPaintings1.webp": "/static/media/DrawingsAndPaintings1.f5c9e8750d1b2e304851.webp",
+    "static/media/JewelleryFinery1.webp": "/static/media/JewelleryFinery1.a9efce0232c97eedb096.webp",
+    "static/media/ArtsoftheBook1.webp": "/static/media/ArtsoftheBook1.98323cb1c113382a90e6.webp",
+    "static/media/TextilesClothing.webp": "/static/media/TextilesClothing.1b5a2e9e10a95f6937fb.webp",
+    "static/media/VesselsDishes2.webp": "/static/media/VesselsDishes2.6609a144ba1479bf9683.webp",
+    "static/media/ToolsInstruments.webp": "/static/media/ToolsInstruments.1aceafc3d586b4f3d1d5.webp",
+    "static/media/CoinsMedals.webp": "/static/media/CoinsMedals.805968d9f9e6c027396f.webp",
+    "static/media/MonumentsObjectsWorship3.webp": "/static/media/MonumentsObjectsWorship3.a36dd44205bb1e3d9c55.webp",
+    "static/media/Sculptures.webp": "/static/media/Sculptures.9772b8db215f9b295f59.webp",
+    "static/media/enterance.jpg": "/static/media/enterance.79f590279c00efe2c500.jpg",
+    "static/media/img3.jpg": "/static/media/img3.5ddd46f421331133bb1b.jpg",
+    "static/media/360-degrees.png": "/static/media/360-degrees.2f794764d373ae8d1399.png",
+    "static/media/houres.png": "/static/media/houres.b4c6c77eab235ead7e98.png",
+    "static/media/location.png": "/static/media/location.0c0966d9fd6bfbc35360.png",
+    "static/media/logo.png": "/static/media/logo.d73d66f23a39b35b676d.png",
+    "static/media/calendar.png": "/static/media/calendar.a0eb23007ec2bc613235.png",
+    "index.html": "/index.html",
+    "main.67d2551b.css.map": "/static/css/main.67d2551b.css.map",
+    "main.319c5d25.js.map": "/static/js/main.319c5d25.js.map",
+    "453.806fe8be.chunk.js.map": "/static/js/453.806fe8be.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.67d2551b.css",
+    "static/js/main.319c5d25.js"
+  ]
+}
