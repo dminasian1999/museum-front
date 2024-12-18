@@ -1,0 +1,112 @@
+
+.container-fluid {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.row {
+    margin: 0 !important;
+    /*padding: 0 !important;*/
+
+}
+.navPage:hover {
+    color: #fa8072 !important; /* Use the custom salmon color for consistency */
+    transition: transform 0.2s ease-in-out, color 0.2s ease-out;
+    transform: translateY(-3px); /* Adds a slight hover effect */
+}
+
+.btn-danger {
+    border: none;
+    font-size: 1rem;
+    padding: 8px 16px;
+    transition: background-color 0.3s ease, transform 0.2s ease-in-out;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15); /* Adds a shadow for emphasis */
+}
+
+.btn-danger:hover {
+    background-color: #ff9354; /* Maintains the same salmon color for a better look */
+    color: #fff;
+    transform: translateY(-3px); /* Elevates the button on hover for better interactivity */
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    filter: invert(100%);
+    width: 35px; /* Adjust size to look more consistent */
+    height: 35px; /* Adjust size to look more consistent */
+}
+
+label,
+.orange {
+    font-size: 1.2rem;
+    font-weight: bold;
+    display: block;
+
+    color: darkmagenta ; /* Adjusted for better contrast */
+    /*color: blueviolet; !* Adjusted for better contrast *!*/
+    text-align: center;
+}
+/* Improved navigation link styles */
+.navPage:hover {
+    color: #fa8072 !important;  /* Custom salmon color for hover */
+    transition: color 0.3s ease, transform 0.3s ease;
+    transform: translateY(-3px);  /* Slight elevation on hover */
+}
+
+.nav-active {
+    color: #fa8072;  /* Consistent active color */
+    font-weight: bold;
+}
+
+.btn-navigation {
+    background-color: #ef9468;
+    color: #fff;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-navigation:hover {
+    background-color: #ff9354;
+    transform: scale(1.05);
+}
+.zoomable {
+    overflow: hidden;
+}
+
+.zoomable img {
+    transition: 2s ease-out;
+}
+
+.edit-icon:hover,
+.delete-icon:hover,
+.zoomable img:hover,
+.gallery-img-wrapper img:hover {
+    transform: scale(1.1);
+}
+.hover-effect {
+    transition: transform 0.5s, box-shadow 0.5s;
+}
+
+.hover-effect:hover {
+    transform: scale(1.02);
+}
+
+.sorting-button {
+    transition: all 0.3s ease;
+    border-radius: 25px;
+}
+
+/*.sorting-button:hover {*/
+/*    background-color: #0d6efd;*/
+/*    color: white;*/
+/*    transform: translateY(-2px);*/
+/*    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);*/
+/*}*/
+
+.active-sorting {
+    background-color: #0d6efd;
+    color: white;
+    border-color: #0d6efd;
+    font-weight: bold;
+}
+

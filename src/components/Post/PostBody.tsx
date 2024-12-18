@@ -1,0 +1,116 @@
+import React, { useState } from 'react';
+import { defaultPic } from "../../utils/constants";
+import ModalPic from "../ModalPic";
+import calendarIcon from "../../icons/calendar.png";
+import { PostT } from "../../utils/types";
+import { useAppSelector } from "../../app/hooks";
+import { useNavigate, useParams } from "react-router-dom";
+
+const PostBody = ({ post }: { post: PostT }) => {
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
+    const user = useAppSelector((state) => state.user.profile);
+    const token = useAppSelector((state) => state.token);
+    const { id } = useParams<{ id: string }>();
+    const navigate = useNavigate();
+
+    const [showModal, setShowModal] = useState(false);
+    const [active, setActive] = useState("");
+
+    const formatDate = (date: string | undefined) =>
+        date && new Date(date).toLocaleDateString("en-US");
+
+    return (
+        <div className="card-body">
+            {errorMessage && <p className="text-danger text-center">{errorMessage}</p>}
+            <section className="post-main p-5 bg-secondary-subtle clearfix">
+                {/* Image Section */}
+                <div className="float-end w-50 ms-2 mb-2 zoomable">
+                    <img
+                        className="w-100 rounded"
+                        src={defaultPic}
+                        alt="Post"
+                        onClick={() => {
+                            setShowModal(true);
+                            setActive(`${defaultPic}`);
+                        }}
+                    />
+                    <div className="mt-5 d-flex flex-wrap gap-2">
+                        {post.gallery?.map((img, index) => (
+                            <img
+                                key={index}
+                                className="w-25 rounded shadow-sm"
+                                src={img}
+                                alt={`Gallery ${index + 1}`}
+                                onClick={() => {
+                                    setShowModal(true);
+                                    setActive(img);
+                                }}
+                            />
+                        ))}
+                    </div>
+                    {showModal && (
+                        <ModalPic
+                            gallery={post.gallery}
+                            active={active}
+                            close={() => setShowModal(false)}
+                        />
+                    )}
+                </div>
+
+                {/* Title */}
+                <h1 className="title text-danger-emphasis">{post.title}</h1>
+                <div className="detail-item gap-5 mb-2 text-center">
+                  {post.category}
+                </div>
+                {/* Date Section */}
+                <div className="d-flex justify-content-center align-items-center text-muted mb-2">
+                    <img
+                        src={calendarIcon}
+                        alt="Calendar Icon"
+                        className="me-2"
+                        height={18}
+                    />
+                    {formatDate(post.dateFrom)}{" "}
+                    {post.dateFrom && post.dateTo && <span className="mx-1"> - </span>}{" "}
+                    {formatDate(post.dateTo)}
+                </div>
+                <hr />
+
+                {/* Description */}
+                <p className="ls-widest mb-4">{post.description}</p>
+
+                <hr/>
+                {/* Additional Details */}
+                <div className="details-section border-top pt-4">
+                    {post.creator && (
+                        <div className="row mb-2">
+                            <div className="col-4 fw-bold text-secondary">Creator:</div>
+                            <div className="col-8">{post.creator}</div>
+                        </div>
+                    )}
+                    {post.provenance && (
+                        <div className="row mb-2">
+                            <div className="col-4 fw-bold text-secondary">Provenance:</div>
+                            <div className="col-8">{post.provenance}</div>
+                        </div>
+                    )}
+                    {post.dimensions && (
+                        <div className="row mb-2">
+                            <div className="col-4 fw-bold text-secondary">Dimensions:</div>
+                            <div className="col-8">{post.dimensions}</div>
+                        </div>
+                    )}
+                    {post.materials!.length > 0 && (
+                        <div className="row mb-2">
+                            <div className="col-4 fw-bold text-secondary">Materials:</div>
+                            <div className="col-8">{post.materials!.join(", ")}</div>
+                        </div>
+                    )}
+                </div>
+
+            </section>
+        </div>
+    );
+};
+
+export default PostBody;
