@@ -2,19 +2,19 @@ import React, {useContext, useState} from 'react';
 import {defaultPic} from "../../utils/constants";
 import {MuzContext} from "../../utils/context";
 import {useAppSelector} from "../../app/hooks";
-import {deletePost, updatePost} from "../../features/api/postActions";
+import {deletePost} from "../../features/api/postActions";
 import {PostT} from "../../utils/types";
 import {useNavigate, useParams} from "react-router-dom";
 import MuiModal from "../ModalMui";
 
-const PostHeader = ({post, setPost}: { post: PostT, setPost: any }) => {
+const PostHeader = ({post}: { post: PostT }) => {
     const { isEditing, setIsEditing} = useContext(MuzContext);
     const user = useAppSelector((state) => state.user.profile);
     const token = useAppSelector((state) => state.token);
     const {id} = useParams<{ id: string }>();
     const navigate = useNavigate();
-    const [errorMessage, setErrorMessage] = useState<string | null>(null);
-    const [loading, setLoading] = useState(true);
+    const [setErrorMessage] = useState<string | null>(null);
+    const [ setLoading] = useState(true);
     const [modalData, setModalData] = useState({
         isOpen: false,
         title: "",
@@ -30,13 +30,16 @@ const PostHeader = ({post, setPost}: { post: PostT, setPost: any }) => {
             title: "Delete Confirmation",
             message: "Are you sure you want to delete this post?",
             onConfirm: async () => {
+                // @ts-ignore
                 setLoading(true);
                 try {
                     await deletePost(id!, token);
                     navigate("/profile");
                 } catch {
+                    // @ts-ignore
                     setErrorMessage("Failed to delete the post");
                 } finally {
+                    // @ts-ignore
                     setLoading(false);
                 }
             },

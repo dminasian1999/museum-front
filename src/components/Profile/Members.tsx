@@ -2,7 +2,7 @@ import React, {useContext, useEffect, useState} from 'react';
 // import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 // import { faMinus, faPlus, faTrash } from '@fortawesome/free-solid-svg-icons';
 import {Modal} from 'react-bootstrap';
-import {useAppDispatch, useAppSelector} from "../../app/hooks";
+import {useAppDispatch} from "../../app/hooks";
 import {MuzContext} from "../../utils/context";
 import {addRole, fetchAllUsers, removeRole, removeUser} from "../../features/api/accountActions";
 
@@ -11,12 +11,11 @@ const Members = () => {
     const [showModal, setShowModal] = useState(false);
     const [modalAction, setModalAction] = useState<(() => void) | null>(null);
     const [modalMessage, setModalMessage] = useState("");
-    const token = useAppSelector(state => state.token);
     const dispatch = useAppDispatch();
 
     useEffect(() => {
         fetchAllUsers().then(setMembers).catch(console.error);
-    }, [members]);
+    }, [members, setMembers]);
 
     const handleActionWithConfirmation = (action: () => void, message: string) => {
         setModalAction(() => action);

@@ -6,7 +6,6 @@ import gen from '../images/gen.jpg';
 import loc from "../icons/location2.png";
 import phone from "../icons/phone.png";
 import mail from "../icons/mail.png";
-import calendar from "../icons/calendar.png";
 import eventExhibition from "../images/categ/eventExhibition.webp";
 import architectureDecoration from "../images/categ/ArchitectureDecoration.webp";
 import ArtsoftheBook from "../images/categ/ArtsoftheBook1.webp";
@@ -40,18 +39,6 @@ export const categories = [
 
 
 
-export const POST_FIELDS = [
-    {fieldName: 'Title'},
-    {fieldName: 'Description'},
-    {fieldName: 'Dates'},
-    {fieldName: 'Category'},
-    {fieldName: 'Creator'},
-    {fieldName: 'Shape'},
-    {fieldName: 'Provenance'},
-    {fieldName: 'Dimensions'},
-    {fieldName: 'Materials'},
-
-];
 
 
 export const navItems: NavItemT[] = [
@@ -62,7 +49,6 @@ export const navItems: NavItemT[] = [
     {title: 'Contact', route: 'contact'}
 ];
 
-export let calendarIcon = calendar;
 // Contact info for the footer
 export const contactInfo = [
     {

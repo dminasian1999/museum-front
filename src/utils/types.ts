@@ -10,11 +10,6 @@ export interface CommentT {
     dateCreated: string; // Use string for ISO date format
     likes?: number;
 }
-export interface ArtT {
-    title: string;
-    content: string;
-}
-
 export interface PostT {
     id: string;
     title: string;

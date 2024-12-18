@@ -4,10 +4,7 @@ import React, {useContext} from 'react';
 import SearchPSBFull from "./SearchPSBFull";
 import {MuzContext} from "../../utils/context";
 
-interface NavBlogSideBarProps {
-    onFilter: (filters: any) => void;
-    setIsFilterVisible: () => void;
-}
+
 
 const SearchPSideBar = () => {
     const {filterVertical,setFilterVertical} = useContext(MuzContext);

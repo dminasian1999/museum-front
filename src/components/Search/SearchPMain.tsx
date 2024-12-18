@@ -1,14 +1,11 @@
-import React, {useContext} from 'react';
+import React from 'react';
 import SearchPMInput from "./SearchPMInput";
 import ViewToggle from "../Navigation/ViewToggle";
 import SearchPMResults from "./SearchPMResults";
-import {MuzContext} from "../../utils/context";
 import Sorting from "./Sorting";
-import HeaderEntry from "../HeaderEntry";
 import {useLocation} from "react-router-dom";
 
 const SearchPMain = () => {
-    const { isSideBarOpen, setIsSideBarOpen} = useContext(MuzContext);
     const location = useLocation();
     const pathParts = location.pathname.split(`/`);
     const isCollection = pathParts[1] === "collections";

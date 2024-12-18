@@ -1,6 +1,5 @@
 import React, {useContext, useEffect, useState} from 'react';
 import {useNavigate} from 'react-router-dom';
-import {PostT} from '../../utils/types';
 import {searchPost} from '../../features/api/postActions';
 import {MuzContext} from "../../utils/context";
 
@@ -32,26 +31,27 @@ const SearchModal: React.FC<SearchModalProps> = ({ open, onClose }) => {
         );
     };
 
-    const fetchResults = async () => {
 
-
-        setLoading(true);
-        setError(null);
-
-        try {
-            const results = await searchPost('title', true, {title:searchQuery});
-            setSearchResults(results);
-        } catch (err) {
-            console.error('Search Error:', err);
-            setError('Failed to fetch search results. Please try again.');
-        } finally {
-            setLoading(false);
-        }
-    };
 
     useEffect(() => {
-        fetchResults();
-    }, [searchQuery]);
+        const fetchResults = async () => {
+
+
+            setLoading(true);
+            setError(null);
+
+            try {
+                const results = await searchPost('title', true, {title:searchQuery});
+                setSearchResults(results);
+            } catch (err) {
+                console.error('Search Error:', err);
+                setError('Failed to fetch search results. Please try again.');
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchResults().catch(console.error);
+    }, [searchQuery, setSearchResults]);
 
     return (
         <div

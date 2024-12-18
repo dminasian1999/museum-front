@@ -1,4 +1,3 @@
-
 import React from "react";
 import {Link} from "react-router-dom";
 
@@ -24,7 +23,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ category }) => {
                     {category.pic ? (
                         <img
                             src={category.pic}
-                            alt={`${category.cat} image`}
+                            alt={`${category.cat}`}
                             className="card-img-top object-fit-cover w-100 h-100"
                             style={{
                                 objectPosition: "center center",

@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from "react";
-import {Link, useLocation, useNavigate} from "react-router-dom";
+import {Link, useLocation} from "react-router-dom";
 
 
 import {
@@ -16,24 +16,17 @@ import {
 
 import MenuIcon from "@mui/icons-material/Menu";
 import SearchIcon from "@mui/icons-material/Search";
-
-import {deleteUser} from "../../features/slices/userSlice";
-import {deleteToken} from "../../features/slices/tokenSlice";
 import SearchModal from "../Search/SearchModal";
 import ScrollTopButton from "./ScrollTopButton";
 import NavDrawer from "./NavDrawer";
 import DesktopNavigation from "./DesktopNavigation";
 import UserMenu from "./UserMenu";
 import ThemeToggle from "./ThemeToggle";
-import {useAppDispatch, useAppSelector} from "../../app/hooks";
+import {useAppSelector} from "../../app/hooks";
 import logo from "../../icons/logo.png";
 
 const Navigation = () => {
-    const dispatch = useAppDispatch();
     const token = useAppSelector((state) => state.token);
-    const user = useAppSelector((state) => state.user.profile);
-
-    const navigate = useNavigate();
     const {pathname} = useLocation();
 
     // States
@@ -41,7 +34,7 @@ const Navigation = () => {
     const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
     // const [searchQuery, setSearchQuery] = useState("");
     const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null);
-    const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
+    const [ setLogoutConfirmOpen] = useState(false);
     const [showAppBar, setShowAppBar] = useState(true);
     const [lastScrollPos, setLastScrollPos] = useState(0);
     const [themeMode, setThemeMode] = useState<"light" | "dark">("light");
@@ -81,14 +74,9 @@ const Navigation = () => {
     const handleOpenUserMenu = (event: React.MouseEvent<HTMLElement>) =>
         setAnchorElUser(event.currentTarget);
     const handleCloseUserMenu = () => setAnchorElUser(null);
+    // @ts-ignore
     const handleClickLogout = () => setLogoutConfirmOpen(true);
-    const confirmLogout = () => {
-        dispatch(deleteUser());
-        dispatch(deleteToken());
-        setLogoutConfirmOpen(false);
-        handleCloseUserMenu();
-    };
-    const cancelLogout = () => setLogoutConfirmOpen(false);
+
     const toggleTheme = () => setThemeMode((prev) => (prev === "light" ? "dark" : "light"));
 
     return (

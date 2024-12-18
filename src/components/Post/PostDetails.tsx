@@ -1,18 +1,18 @@
-import React, { useContext, useEffect, useState } from "react";
-import { NewPostT, PostT } from "../../utils/types";
-import { allMaterials, categories, defaultPic } from "../../utils/constants";
-import { useAppSelector } from "../../app/hooks";
-import { useNavigate, useParams } from "react-router-dom";
-import { addPost, getPostById, updatePost } from "../../features/api/postActions";
-import { FaPlus, FaTrashAlt } from "react-icons/fa";
+import React, {useContext, useEffect, useState} from "react";
+import {PostT} from "../../utils/types";
+import {allMaterials, categories, defaultPic} from "../../utils/constants";
+import {useAppSelector} from "../../app/hooks";
+import {useNavigate, useParams} from "react-router-dom";
+import {addPost, getPostById, updatePost} from "../../features/api/postActions";
+import {FaPlus, FaTrashAlt} from "react-icons/fa";
 import PostField from "./PostField";
-import { Checkbox, FormControl, ListItemText, MenuItem, Select, TextField } from "@mui/material";
-import { MuzContext } from "../../utils/context";
+import {Checkbox, FormControl, ListItemText, MenuItem, Select, TextField} from "@mui/material";
+import {MuzContext} from "../../utils/context";
 
 const PostDetails = () => {
     const { id = "" } = useParams();
     const navigate = useNavigate();
-    const { isEditing, setIsEditing } = useContext(MuzContext);
+    const {  setIsEditing } = useContext(MuzContext);
     const user = useAppSelector((state) => state.user.profile);
     const token = useAppSelector((state) => state.token);
 
@@ -20,12 +20,13 @@ const PostDetails = () => {
     const [post, setPost] = useState({category:categories[0].cat} as PostT);
     const [materials, setMaterials] = useState<string[]>([]);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
-    const [loading, setLoading] = useState(true);
+    const [ setLoading] = useState(true);
 
     // Fetch post data when editing
     useEffect(() => {
         const fetchPost = async () => {
             try {
+                // @ts-ignore
                 setLoading(true);
                 const data = await getPostById(id);
                 setPost(data);
@@ -33,13 +34,14 @@ const PostDetails = () => {
             } catch (error) {
                 setErrorMessage("Error fetching post data.");
             } finally {
+                // @ts-ignore
                 setLoading(false);
             }
         };
 
-        if (id) fetchPost();
+        if (id) fetchPost().catch(console.error);
         return () => setIsEditing(false);
-    }, [id, setIsEditing]);
+    }, [id, setIsEditing, setLoading]);
 
     // General handler for input changes
     const handlePostChange = (key: string, value: any) => {

@@ -1,13 +1,12 @@
-import React, {useContext, useEffect, useState} from 'react';
+import React, {useContext, useState} from 'react';
 import {Button, Checkbox, FormControl, InputLabel, ListItemText, MenuItem, Select, TextField,} from "@mui/material";
 import {MuzContext} from "../../utils/context";
 import {allMaterials, categories} from "../../utils/constants";
-import {PostT, QueryT} from "../../utils/types";
+import {QueryT} from "../../utils/types";
 import {searchPost} from "../../features/api/postActions";
-import searchPMResults from "./SearchPMResults";
 
 const SearchPSBFull = () => {
-        const {filterVertical, setFilterVertical} = useContext(MuzContext);
+        const { setFilterVertical} = useContext(MuzContext);
 
         // Individual States for Form Fields
         const [dateFrom, setDateFrom] = useState('');
@@ -17,8 +16,7 @@ const SearchPSBFull = () => {
         const [materials, setMaterials] = useState<string[]>([]);
         const [creator, setCreator] = useState('');
         const [errorMessage, setErrorMessage] = useState<string | null>(null);
-        const {searchResults, setSearchResults} = useContext(MuzContext);
-        const [num,setNum]=useState(0);
+        const { setSearchResults} = useContext(MuzContext);
 
         const handleApplyFilter = async () => {
             const query: QueryT = {
@@ -32,20 +30,6 @@ const SearchPSBFull = () => {
         };
 
 
-        const handleChange = (e: any) => {
-
-            e.preventDefault()
-            const query: QueryT = {
-                dateFrom,
-                dateTo,
-                category,
-                provenance,
-                materials,
-            };
-            searchPost("title", true, query).then(setSearchResults);
-
-
-        }
         const handleCancelFilters = () => {
             setDateFrom('');
             setDateTo('');

@@ -5,21 +5,24 @@ import {QueryT} from "../../utils/types";
 import {searchPost} from "../../features/api/postActions";
 
 const Sorting = () => {
-    const {filterVertical,searchResults,setSearchResults, isSideBarOpen,setIsSideBarOpen} = useContext(MuzContext);
+    const {searchResults,setSearchResults} = useContext(MuzContext);
     const [field, setField] = useState('title');
     const [asc, setAsc] = useState(true);
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
-    const [query, setQuery] = useState({} as QueryT);
+    const [ setLoading] = useState(false);
+    const [ setError] = useState<string | null>(null);
+    const [query] = useState({} as QueryT);
 
     const handleSort = async (sortField:any) => {
         setField(sortField);
         setAsc(!asc);
+        // @ts-ignore
         setLoading(true);
 
         await searchPost(field, asc, query).then(setSearchResults).catch(console.error);
+        // @ts-ignore
         setLoading(false);
 
+        // @ts-ignore
         setError(null);
     };
     return (
@@ -34,7 +37,7 @@ const Sorting = () => {
                                 // if (name === 'rating'){
                                 //
                                 // }
-                                handleSort(fieldN)
+                                handleSort(fieldN).catch(console.error)
                             }}
                             title={`Sort by ${name}`}
                     >

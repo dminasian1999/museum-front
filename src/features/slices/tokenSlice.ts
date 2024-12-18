@@ -5,7 +5,7 @@ const tokenSlice=createSlice({
     name:"token",
     initialState:"",
     reducers:{
-        deleteToken:state =>{
+        deleteToken:() =>{
             return "";
         }
     },

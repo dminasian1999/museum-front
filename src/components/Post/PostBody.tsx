@@ -1,17 +1,11 @@
-import React, { useState } from 'react';
-import { defaultPic } from "../../utils/constants";
+import React, {useState} from 'react';
+import {defaultPic} from "../../utils/constants";
 import ModalPic from "../ModalPic";
 import calendarIcon from "../../icons/calendar.png";
-import { PostT } from "../../utils/types";
-import { useAppSelector } from "../../app/hooks";
-import { useNavigate, useParams } from "react-router-dom";
+import {PostT} from "../../utils/types";
 
 const PostBody = ({ post }: { post: PostT }) => {
-    const [errorMessage, setErrorMessage] = useState<string | null>(null);
-    const user = useAppSelector((state) => state.user.profile);
-    const token = useAppSelector((state) => state.token);
-    const { id } = useParams<{ id: string }>();
-    const navigate = useNavigate();
+    const [errorMessage] = useState<string | null>(null);
 
     const [showModal, setShowModal] = useState(false);
     const [active, setActive] = useState("");

@@ -12,10 +12,6 @@ const EditUser = ({close}: Props) => {
     const [lastName, setLastName] = useState("");
     const dispatch = useAppDispatch();
 
-    const handleClickClear = () => {
-        setFirstName("");
-        setLastName("");
-    };
 
     const handleClickSave = () => {
         dispatch(updateUser({firstName, lastName}));

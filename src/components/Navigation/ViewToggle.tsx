@@ -3,7 +3,7 @@ import {MuzContext} from "../../utils/context";
 
 
 const ViewToggle = () => {
-    const {isGridView,setIsGridView ,isSideBarOpen,setIsSideBarOpen} = useContext(MuzContext);
+    const {isGridView,setIsGridView } = useContext(MuzContext);
 
     return (
         <div className="mx-1">

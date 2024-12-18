@@ -13,11 +13,6 @@ const ChangePassword = ({ close }: Props) => {
     const [repeatPassword, setRepeatPassword] = useState("");
     const dispatch = useAppDispatch();
 
-    const handleClickClear = () => {
-        setOldPassword("");
-        setNewPassword("");
-        setRepeatPassword("");
-    };
 
     const handleClickSave = () => {
         if (newPassword === repeatPassword) {

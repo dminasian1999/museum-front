@@ -1,21 +1,31 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import {Box, MenuItem, Typography} from '@mui/material';
+import {Link} from 'react-router-dom';
+import {Typography} from '@mui/material';
 
 interface NavItemProps {
     title: string;
     route: string;
-    icon?: React.ReactNode;  // Optional icon
 }
 
-const NavItem: React.FC<NavItemProps> = ({ title, route, icon }) => {
+const NavItem: React.FC<NavItemProps> = ({ title, route }) => {
     return (
-        <MenuItem sx={{ justifyContent: 'center', '&:hover': { color: 'primary.main' } }}>
-            <Link to={`/${route}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-                {icon && <Box sx={{ mr: 1 }}>{icon}</Box>}
-                <Typography variant="h6">{title}</Typography>
-            </Link>
-        </MenuItem>
+        <Link
+            key={route}
+            to={`/${route}`}
+            style={{ textDecoration: "none", color: "inherit" }}
+        >
+            <Typography
+                variant="h6"
+                sx={{
+                    mx: 2,
+                    fontWeight: "bold",
+                    cursor: "pointer",
+                    "&:hover": { color: "orange" },
+                }}
+            >
+                {title}
+            </Typography>
+        </Link>
     );
 };
 

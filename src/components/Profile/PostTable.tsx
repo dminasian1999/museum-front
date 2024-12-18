@@ -10,15 +10,14 @@ const PostTable = () => {
     const [postIdToDelete, setPostIdToDelete] = useState('');
     const navigate = useNavigate();
     const token = useAppSelector(state => state.token);
-    const [posts, setPosts] = useState([] as PostT[]);
+    const [, setPosts] = useState([] as PostT[]);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
-    const [field, setField] = useState('title');
-    const [asc, setAsc] = useState(true);
-    const [query, setQuery] = useState('');
-    const {isEditing, setIsEditing} = useContext(MuzContext);
+    const [field] = useState('title');
+    const [asc] = useState(true);
+    const [query] = useState('');
+    const { setIsEditing} = useContext(MuzContext);
 
     const { results, loading, error } = useSearch(field, asc, {title:""});
-    const [res,setRes] = useState()
 
     const getPosts = async () => {
         await fetchPosts().then(setPosts).catch(console.error);
@@ -27,8 +26,8 @@ const PostTable = () => {
     useEffect(() => {
         searchPost(field,asc, {title:query}).then(setPosts).catch(console.error);
 
-        getPosts();
-    }, []);
+        getPosts().catch(console.error);
+    }, [asc, field, query]);
 
     const handleDelete = async () => {
         try {

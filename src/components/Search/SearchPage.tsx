@@ -4,53 +4,40 @@ import SearchPSideBar from './SearchPSideBar';
 import {MuzContext} from '../../utils/context';
 import {searchPost} from '../../features/api/postActions';
 import {QueryT} from '../../utils/types';
-import {useNavigate} from 'react-router-dom';
 import SearchPMain from "./SearchPMain";
 
 const SearchPage = () => {
-    const [field, setField] = useState('title');
-    const [asc, setAsc] = useState(true);
-    const [query, setQuery] = useState({} as QueryT);
+    const [field] = useState('title');
+    const [asc] = useState(true);
+    const [query] = useState({} as QueryT);
 
     const {filterVertical, isSideBarOpen, setSearchResults} = useContext(MuzContext);
     // const [searchResults, setSearchResults] = useState<PostT[]>([]);
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
-    const navigate = useNavigate();
+    const [, setLoading] = useState(false);
+    const [ setError] = useState<string | null>(null);
 
-    const highlightMatches = (text: string, query: string) => {
-        if (!query) return text;
 
-        const regex = new RegExp(`(${query})`, 'gi');
-        return text.split(regex).map((part, index) =>
-            part.toLowerCase() === query.toLowerCase() ? (
-                <span key={index} className="highlighted-match">
-                    {part}
-                </span>
-            ) : (
-                <span key={index}>{part}</span>
-            )
-        );
-    };
 
-    const fetchResults = () => {
-        setLoading(true);
-        setError(null);
-
-        try {
-            searchPost(field, asc, query).then(setSearchResults).catch(console.error);
-        } catch (err) {
-            console.error('Search Error:', err);
-            setError('Failed to fetch search results. Please try again.');
-        } finally {
-            setLoading(false);
-        }
-    };
 
 
     useEffect(() => {
+        const fetchResults = () => {
+            setLoading(true);
+            // @ts-ignore
+            setError(null);
+
+            try {
+                searchPost(field, asc, query).then(setSearchResults).catch(console.error);
+            } catch (err) {
+                console.error('Search Error:', err);
+                // @ts-ignore
+                setError('Failed to fetch search results. Please try again.');
+            } finally {
+                setLoading(false);
+            }
+        };
         fetchResults()
-    }, [query]);
+    }, [asc, field, query, setError, setSearchResults]);
 
     return (
         <div className="py-3">

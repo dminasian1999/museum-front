@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Spinner } from 'react-bootstrap';
-import { TextField, InputAdornment, IconButton, Button, Checkbox } from '@mui/material';
+import React, {useState} from 'react';
+import {Link, useNavigate} from 'react-router-dom';
+import {Spinner} from 'react-bootstrap';
+import {Button, Checkbox, IconButton, InputAdornment, TextField} from '@mui/material';
 import {Visibility, VisibilityOff} from '@mui/icons-material';
 import {useAppDispatch, useAppSelector} from "../../app/hooks";
 import {fetchUser} from "../../features/api/accountActions";
@@ -10,7 +10,7 @@ import {createToken, defaultPic} from "../../utils/constants";
 
 const Login = () => {
     const [login, setLogin] = useState('');
-    const [password, setPassword] = useState('');
+    const [password] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const [rememberMe, setRememberMe] = useState(false); // Add state for "Remember me"
     const dispatch = useAppDispatch();
@@ -76,15 +76,10 @@ const Login = () => {
                                 {/* Password Input */}
                                 <div className="form-outline input-group mb-4">
                                     <TextField
-                                        id="password"
-                                        label="password"
+                                        type={showPassword ? "text" : "password"}
+                                        label="Password"
                                         variant="outlined"
-                                        type={showPassword ? 'text' : 'password'}
-                                        value={password}
-                                        onChange={(e) => setPassword(e.target.value.trim())}
-                                        fullWidth
-                                        required
-                                        InputProps={{
+                                        inputProps={{
                                             endAdornment: (
                                                 <InputAdornment position="end">
                                                     <IconButton

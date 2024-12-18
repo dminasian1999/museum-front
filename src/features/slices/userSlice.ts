@@ -1,6 +1,7 @@
-import { createSlice } from "@reduxjs/toolkit";
-import { addRole, fetchUser, registerUser, updateUser } from "../api/accountActions";
+import {createSlice} from "@reduxjs/toolkit";
+import {fetchUser, registerUser, updateUser} from "../api/accountActions";
 import {UserProfile} from "../../utils/types";
+
 const userSlice = createSlice({
     name: "user",
     initialState: {

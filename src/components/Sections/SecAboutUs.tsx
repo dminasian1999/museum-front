@@ -1,7 +1,7 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Button } from "@mui/material";
-import { secAboutUs } from "../../utils/constants";
+import React from "react";
+import {useNavigate} from "react-router-dom";
+import {Button} from "@mui/material";
+import {secAboutUs} from "../../utils/constants";
 
 const SecAboutUs = () => {
     const navigate = useNavigate();

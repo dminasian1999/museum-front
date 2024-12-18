@@ -1,24 +1,13 @@
-import React, {useState} from 'react';
+import React from 'react';
 import Info from "./Info";
 import Settings from "./Settings";
 import PostTable from "./PostTable";
 import Members from "./Members";
-import {deleteUser} from "../../features/slices/userSlice";
-import {useAppDispatch, useAppSelector} from "../../app/hooks";
-import {deleteToken} from "../../features/slices/tokenSlice";
+import {useAppSelector} from "../../app/hooks";
 
 const Profile = () => {
     const user = useAppSelector(state => state.user.profile);
-    const [logOut, setLogOut] = useState(false);
-    const dispatch = useAppDispatch();
 
-    const confirmLogout = () => {
-        dispatch(deleteUser());
-        dispatch(deleteToken());
-        setLogOut(false);
-        // handleCloseUserMenu();
-    };
-    const cancelLogout = () => setLogOut(false);
 
 
     return (

@@ -1,7 +1,7 @@
 import {RootState} from "../../app/store";
 import {createAsyncThunk} from "@reduxjs/toolkit";
 import {baseUrl, createToken} from "../../utils/constants";
-import {Address, UserEditData, UserRegister, UserUpdatePassword} from "../../utils/types";
+import {UserEditData, UserRegister, UserUpdatePassword} from "../../utils/types";
 
 export const registerUser = createAsyncThunk(
     'user/register',
@@ -64,19 +64,18 @@ export const fetchAllUsers = async () => {
 export const updateUser = createAsyncThunk<any, UserEditData, { state: RootState }>(
     'user/update',
     async (user, {getState}) => {
-        const res = await fetch(`${baseUrl}/user`, {
+        const [res] = await Promise.all([fetch(`${baseUrl}/user`, {
             method: "Put",
             body: JSON.stringify(user),
             headers: {
                 "Content-Type": "application/json",
                 "Authorization": getState().token,
             }
-        })
+        })])
         if (!res.ok) {
             throw new Error(`Oops,something went wrong!`)
         }
-        const data = await res.json();
-        return data
+        return await res.json()
     }
 )
 export const removeUser = createAsyncThunk<any, string, { state: RootState }>(
@@ -118,24 +117,23 @@ export const removeRole = createAsyncThunk<any, string, { state: RootState }>(
         });
     }
 );
-export const updateAddress = createAsyncThunk<any, Address, { state: RootState }>(
-    'user/update',
-    async (address, {getState}) => {
-        const res = await fetch(`${baseUrl}/user/${getState().user.profile.login}/address`, {
-            method: "Put",
-            body: JSON.stringify(address),
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": getState().token,
-            }
-        })
-        if (!res.ok) {
-            throw new Error(`Oops,something went wrong!`)
-        }
-        const data = await res.json();
-        return data
-    }
-)
+// export const updateAddress = createAsyncThunk<any, Address, { state: RootState }>(
+//     'user/update',
+//     async (address, {getState}) => {
+//         const res = await fetch(`${baseUrl}/user/${getState().user.profile.login}/address`, {
+//             method: "Put",
+//             body: JSON.stringify(address),
+//             headers: {
+//                 "Content-Type": "application/json",
+//                 "Authorization": getState().token,
+//             }
+//         })
+//         if (!res.ok) {
+//             throw new Error(`Oops,something went wrong!`)
+//         }
+//         return await res.json()
+//     }
+// )
 export const changePassword = createAsyncThunk<string, UserUpdatePassword, { state: RootState }>(
     'user/password',
     async (password, {getState}) => {

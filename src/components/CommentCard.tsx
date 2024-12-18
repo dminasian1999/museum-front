@@ -1,23 +1,19 @@
-import React, { useContext, useEffect, useState } from 'react';
-import { formatDistanceToNow } from 'date-fns';
+import React, {useContext, useEffect, useState} from 'react';
+import {formatDistanceToNow} from 'date-fns';
 import EmojiPicker from 'emoji-picker-react';
-import { useNavigate } from "react-router-dom";
-import { FaHeart, FaRegHeart } from 'react-icons/fa';
 import {CommentT, PostT, UserProfile} from "../utils/types";
-import {useAppDispatch, useAppSelector} from "../app/hooks";
+import {useAppSelector} from "../app/hooks";
 import {MuzContext} from "../utils/context";
 import {addComment, deleteComment} from "../features/api/postActions";
 
 const CommentCard = ({ post }: { post: PostT }) => {
     const [message, setMessage] = useState('');
-    const [showModal, setShowModal] = useState(false);
+    const [ setShowModal] = useState(false);
     const [showEmojiPicker, setShowEmojiPicker] = useState(false);
     const [comments, setComments] = useState([] as CommentT[]);
     const [visibleComments, setVisibleComments] = useState(3); // Show 3 comments by default
-    const nav = useNavigate();
     const user = useAppSelector(state => state.user.profile);
     const token = useAppSelector(state => state.token);
-    const dispatch = useAppDispatch();
     const { members } = useContext(MuzContext);
 
     useEffect(() => {
@@ -40,6 +36,7 @@ const CommentCard = ({ post }: { post: PostT }) => {
             setMessage('');
             setShowEmojiPicker(false);
         } else {
+            // @ts-ignore
             setShowModal(true);
         }
     };

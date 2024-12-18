@@ -1,7 +1,7 @@
 import React from 'react';
 import {InfoCardT} from '../utils/types';
 import {Link} from "react-router-dom";
-const location = require("../icons/location.png");
+
 interface Props {
     item: InfoCardT;
 }

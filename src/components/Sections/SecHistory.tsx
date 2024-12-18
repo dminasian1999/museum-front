@@ -1,5 +1,5 @@
 import React from 'react';
-import { secHistory } from "../../utils/constants";
+import {secHistory} from "../../utils/constants";
 
 const SecHistory = () => {
     return (

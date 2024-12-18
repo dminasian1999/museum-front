@@ -1,9 +1,9 @@
-import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
-import type { RootState, AppDispatch } from './store';
-import { useState, useEffect, useCallback } from 'react';
+import {TypedUseSelectorHook, useDispatch, useSelector} from 'react-redux';
+import type {AppDispatch, RootState} from './store';
+import {useCallback, useEffect, useState} from 'react';
 import {PostT, QueryT} from '../utils/types';
-import { debounce } from "lodash";
-import { fetchPosts, searchPost } from "../features/api/postActions";
+import {debounce} from "lodash";
+import {searchPost} from "../features/api/postActions";
 
 // Use throughout your app instead of plain `useDispatch` and `useSelector`
 export const useAppDispatch = () => useDispatch<AppDispatch>();
@@ -14,13 +14,14 @@ export const useSearch = (field: string, asc: boolean, query: QueryT) => {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     const debouncedSearch = useCallback(
         debounce((searchTerm: string) => {
-            // if (searchTerm.trim() === '') {
-            //     setResults([]);
-            //     setLoading(false);
-            //     return;
-            // }
+            if (searchTerm.trim() === '') {
+                setResults([]);
+                setLoading(false);
+                return;
+            }
             setLoading(true);
             searchPost(field, asc, query)
                 .then(fetchedResults => {
@@ -49,30 +50,30 @@ export const useSearch = (field: string, asc: boolean, query: QueryT) => {
     return { results, loading, error };
 };
 
-export const useFilters = (filters: any) => {
-    const [filteredPosts, setFilteredPosts] = useState<PostT[]>([]);
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
-
-    useEffect(() => {
-        const applyFilters = () => {
-            setLoading(true);
-            fetchPosts(filters)
-                .then(response => {
-                    setFilteredPosts(response);
-                    setError(null);
-                })
-                .catch(() => {
-                    setError('Failed to apply filters.');
-                    setFilteredPosts([]);
-                })
-                .finally(() => {
-                    setLoading(false);
-                });
-        };
-
-        applyFilters();
-    }, [filters]);
-
-    return { filteredPosts, loading, error };
-};
+// export const useFilters = (filters: any) => {
+//     const [filteredPosts, setFilteredPosts] = useState<PostT[]>([]);
+//     const [loading, setLoading] = useState(false);
+//     const [error, setError] = useState<string | null>(null);
+//
+//     useEffect(() => {
+//         const applyFilters = () => {
+//             setLoading(true);
+//             fetchPosts(filters)
+//                 .then(response => {
+//                     setFilteredPosts(response);
+//                     setError(null);
+//                 })
+//                 .catch(() => {
+//                     setError('Failed to apply filters.');
+//                     setFilteredPosts([]);
+//                 })
+//                 .finally(() => {
+//                     setLoading(false);
+//                 });
+//         };
+//
+//         applyFilters();
+//     }, [filters]);
+//
+//     return { filteredPosts, loading, error };
+// };

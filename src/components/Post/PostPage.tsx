@@ -1,16 +1,16 @@
-import React, { useContext, useEffect, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
+import React, {useContext, useEffect, useRef, useState} from "react";
+import {useParams} from "react-router-dom";
 import ErrorPage from "../ErrorPage";
 import CommentCard from "../CommentCard";
-import { MuzContext } from "../../utils/context";
-import { PostT } from "../../utils/types";
-import { getPostById } from "../../features/api/postActions";
+import {MuzContext} from "../../utils/context";
+import {PostT} from "../../utils/types";
+import {getPostById} from "../../features/api/postActions";
 import PostHeader from "./PostHeader";
 import PostBody from "./PostBody";
 
 const PostPage = () => {
     const { id } = useParams<{ id: string }>();
-    const { commentFocused, setCommentFocused, isEditing, setIsEditing } = useContext(MuzContext);
+    const { commentFocused, setCommentFocused, isEditing } = useContext(MuzContext);
     const [post, setPost] = useState<PostT | null>(null);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
@@ -38,10 +38,10 @@ const PostPage = () => {
             }
         };
 
-        fetchPost();
+        fetchPost().catch(console.error);
 
         return () => setCommentFocused(false);
-    }, [id, isEditing, setCommentFocused]);
+    }, [commentFocused, id, isEditing, setCommentFocused]);
 
     useEffect(() => {
         if (isEditing && inventorySectionRef.current) {
@@ -73,7 +73,7 @@ const PostPage = () => {
 
     return (
         <section className="bg-dark text-break">
-            <PostHeader post={post} setPost={setPost} />
+            <PostHeader post={post} />
             <div className="card shadow bg-body-tertiary bg-opacity-75 mx-5" style={{ marginTop: "-270px" }}>
                 <div>
                     <PostBody post={post} />

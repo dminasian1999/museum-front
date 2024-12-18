@@ -1,15 +1,14 @@
 import React from 'react';
 // import {changeAvatar, changeName} from "../features/slices/userSlice";
-import {useAppDispatch, useAppSelector} from "../app/hooks";
+import {useAppSelector} from "../app/hooks";
 import {UserProfile} from "../utils/types";
 // import {User} from "../utils/types";
 
-const Avatar = ({size}:{size?:string}) => {
+const Avatar = () => {
     const {firstName,lastName }=useAppSelector<UserProfile>(state =>state.user.profile )
 
 // const Avatar = ({size}:{size?:string}) => {
     // const {name,avatar} = useAppSelector<User>(state => state.user);
-    const dispatch = useAppDispatch();
 
     return (
         <div>

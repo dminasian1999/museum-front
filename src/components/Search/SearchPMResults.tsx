@@ -9,25 +9,25 @@ const SearchPMResults = () => {
     const { category } = useParams();
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
-    const fetchPosts = async () => {
-        setLoading(true);
-        setError(null); // Reset error state
-        try {
-            const results = await searchPost("title", true, { category });
-            setSearchResults(results);
-        } catch (e) {
-            console.error("Error fetching search results:", e);
-            setError("Failed to fetch posts. Please try again later.");
-        } finally {
-            setLoading(false);
-        }
-    };
-    useEffect(() => {
 
+    useEffect(() => {
+        const fetchPosts = async () => {
+            setLoading(true);
+            setError(null); // Reset error state
+            try {
+                const results = await searchPost("title", true, { category });
+                setSearchResults(results);
+            } catch (e) {
+                console.error("Error fetching search results:", e);
+                setError("Failed to fetch posts. Please try again later.");
+            } finally {
+                setLoading(false);
+            }
+        };
         if (category) {
-            fetchPosts();
+            fetchPosts().catch(console.error);
         }
-    }, []);
+    }, [category, setSearchResults]);
 
     return (
         <div>

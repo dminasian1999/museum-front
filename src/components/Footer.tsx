@@ -39,7 +39,6 @@ const Footer = () => {
                     </div>
                 </form>
 
-                {/* Welcome Section */}
                 <div className="col-lg-3 col-md-6 mb-4">
                     <h4 className="fs-5">Welcome to the Leading Museum of Modern Art.</h4>
                     <div className="contact-info p-3">

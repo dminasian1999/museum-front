@@ -1,13 +1,6 @@
-import { TextField } from "@mui/material";
 import React, {useContext} from "react";
 import {MuzContext} from "../../utils/context";
 
-interface PostFieldProps {
-    keyName: string;
-    value: string;
-    isEditing: boolean;
-    onChange: (keyName: string, newValue: string) => void;
-}
 
 const PostField = ({
                        keyName,
@@ -15,7 +8,6 @@ const PostField = ({
                        onChange,
                        options,
                        textarea = false,
-                        date
                    }: {
     keyName: string;
     value: string | string[];
@@ -24,7 +16,7 @@ const PostField = ({
     textarea?: boolean;
     date?: boolean;
 }) => {
-    const {isEditing, setIsEditing} = useContext(MuzContext);
+    const {isEditing} = useContext(MuzContext);
 
     return (
         <div className="row mb-3">
