@@ -10,7 +10,7 @@ import {createToken, defaultPic} from "../../utils/constants";
 
 const Login = () => {
     const [login, setLogin] = useState('');
-    const [password] = useState('');
+    const [password,setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const [rememberMe, setRememberMe] = useState(false); // Add state for "Remember me"
     const dispatch = useAppDispatch();
@@ -76,10 +76,13 @@ const Login = () => {
                                 {/* Password Input */}
                                 <div className="form-outline input-group mb-4">
                                     <TextField
-                                        type={showPassword ? "text" : "password"}
-                                        label="Password"
-                                        variant="outlined"
-                                        inputProps={{
+                                        type={showPassword ? 'text' : 'password'}
+                                        className="form-control"
+                                        value={password}
+                                        onChange={(e) => setPassword(e.target.value.trim())}
+                                        placeholder="Password"
+                                        required
+                                        InputProps={{
                                             endAdornment: (
                                                 <InputAdornment position="end">
                                                     <IconButton
@@ -87,7 +90,7 @@ const Login = () => {
                                                         edge="end"
                                                         aria-label="Toggle password visibility"
                                                     >
-                                                        {showPassword ? <VisibilityOff /> : <Visibility />}
+                                                        {showPassword ? <VisibilityOff/> : <Visibility/>}
                                                     </IconButton>
                                                 </InputAdornment>
                                             ),

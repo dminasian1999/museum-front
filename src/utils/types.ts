@@ -25,7 +25,6 @@ export interface PostT {
     materials: string[];
     comments?: CommentT[];
     dateCreated?: string;
-    // period?: string;
 }
 export interface NewPostT {
     title?: string;
