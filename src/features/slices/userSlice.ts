@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { UserProfile } from "../../../../../../WebStorm/Projects/museum_03/src/utils/types";
 import { addRole, fetchUser, registerUser, updateUser } from "../api/accountActions";
+import {UserProfile} from "../../utils/types";
 const userSlice = createSlice({
     name: "user",
     initialState: {

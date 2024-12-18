@@ -1,7 +1,7 @@
-import {RootState} from "../../../../../../WebStorm/Projects/museum_03/src/app/store";
-import {Address, UserEditData, UserRegister, UserUpdatePassword} from "../../../../../../WebStorm/Projects/museum_03/src/utils/types";
-import {baseUrl, createToken} from "../../../../../../WebStorm/Projects/museum_03/src/utils/constants";
+import {RootState} from "../../app/store";
 import {createAsyncThunk} from "@reduxjs/toolkit";
+import {baseUrl, createToken} from "../../utils/constants";
+import {Address, UserEditData, UserRegister, UserUpdatePassword} from "../../utils/types";
 
 export const registerUser = createAsyncThunk(
     'user/register',
@@ -10,6 +10,7 @@ export const registerUser = createAsyncThunk(
             method: 'Post',
             body: JSON.stringify(user),
             headers: {
+
                 "Content-Type": "application/json",
             }
         });
