@@ -21,7 +21,7 @@ export interface PostT {
     description: string;
     dateFrom?: string;  // Dates in ISO format "yyyy-MM-dd"
     dateTo?: string;  // Dates in ISO format "yyyy-MM-dd"
-    category: string;
+    category: string ;
     gallery: string[];
     creator?: string;
     shape:string;

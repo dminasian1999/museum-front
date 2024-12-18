@@ -17,7 +17,7 @@ const PostDetails = () => {
     const token = useAppSelector((state) => state.token);
 
     // State for post and related properties
-    const [post, setPost] = useState<PostT>({} as PostT);
+    const [post, setPost] = useState({category:categories[0].cat} as PostT);
     const [materials, setMaterials] = useState<string[]>([]);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
@@ -42,16 +42,10 @@ const PostDetails = () => {
     }, [id, setIsEditing]);
 
     // General handler for input changes
-    const handlePostChange = (key: keyof NewPostT, value: any) => {
+    const handlePostChange = (key: string, value: any) => {
         setPost((prev) => ({ ...prev, [key]: value }));
     };
 
-    // Material selection handler
-    const handleMaterialChange = (e: any) => {
-        const selectedMaterials = e.target.value as string[];
-        setMaterials(selectedMaterials);
-        handlePostChange("materials", selectedMaterials);
-    };
 
     // Handle file uploads for gallery
     const handleGalleryChange = (e: React.ChangeEvent<HTMLInputElement>) => {

@@ -6,7 +6,7 @@ const ViewToggle = () => {
     const {isGridView,setIsGridView ,isSideBarOpen,setIsSideBarOpen} = useContext(MuzContext);
 
     return (
-        <div className="col-md-1 col-sm-1  ">
+        <div className="mx-1">
             <button
                 className={`iconGrid btn btn-outline-primary fa ${
                     isGridView ? 'fa-list' : 'fa-th-large'

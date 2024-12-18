@@ -34,18 +34,18 @@ const PostBody = ({ post }: { post: PostT }) => {
                             setActive(`${defaultPic}`);
                         }}
                     />
-                    <div className="mt-5 d-flex flex-wrap gap-2">
+                    <div className="p-2 d-flex flex-wrap gap-3 shadow-lg">
                         {post.gallery?.map((img, index) => (
-                            <img
+                            <div className={"w-25"}><img
                                 key={index}
-                                className="w-25 rounded shadow-sm"
+                                className="w-100 h-100 rounded shadow-lg"
                                 src={img}
                                 alt={`Gallery ${index + 1}`}
                                 onClick={() => {
                                     setShowModal(true);
                                     setActive(img);
                                 }}
-                            />
+                            /></div>
                         ))}
                     </div>
                     {showModal && (
@@ -81,7 +81,7 @@ const PostBody = ({ post }: { post: PostT }) => {
 
                 <hr/>
                 {/* Additional Details */}
-                <div className="details-section border-top pt-4">
+                <div className="details-section border-top pt-4 d-flex flex-column">
                     {post.creator && (
                         <div className="row mb-2">
                             <div className="col-4 fw-bold text-secondary">Creator:</div>

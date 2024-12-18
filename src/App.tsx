@@ -26,7 +26,7 @@ function App() {
         // fetchPosts().then(setPosts).catch(console.error);
         fetchAllUsers().then(setMembers).catch(console.error);
          // fetchPosts().then(searchResults).catch(console.error);
-       searchPost('title', true, {}).then(setSearchResults).catch(console.error);
+       // searchPost('title', true, {}).then(setSearchResults).catch(console.error);
     }, []);
 
     return (

@@ -23,7 +23,7 @@ const SearchPMain = () => {
                 {isCollection && category && <h1 className={'text-center'}>{category}</h1>}
 
                 {/* Search and View Options */}
-                <div className="row pt-2 details d-flex align-items-center justify-content-between">
+                <div className="ro pt-2 details d-flex align-items-center justify-content-between">
 
                     <ViewToggle/>
                     <SearchPMInput/>

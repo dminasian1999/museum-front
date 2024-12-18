@@ -24,7 +24,7 @@ const Sorting = () => {
     };
     return (
         <div className="row">
-            <div className="sortings d-flex justify-content-start mt-4">
+            <div className="sortings d-flex justify-content-start align-items-center mt-4">
                 {sortingFields.map(({fieldN, name}) => (
                     <button key={fieldN}
                             className={`btn btn-sm text-capitalize btn-outline-primary me-2 sorting-button ${
@@ -54,6 +54,7 @@ const Sorting = () => {
                         )}
                     </button>
                 ))}
+                <div className="text-primary-emphasis small">{`Results: ${searchResults.length}`}</div>
             </div>
         </div>
     );

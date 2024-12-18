@@ -81,9 +81,9 @@ export const contactInfo = [
 
 // Footer links for "Information" section
 export const infoLinks = [
-    {title: "About Us", route: "#"},
-    {title: "Contact", route: "#"},
-    {title: "Blog", route: "#"},
+    {title: "About Us", route: "about"},
+    {title: "Contact", route: "contact"},
+    {title: "Collections", route: "collections"},
     {title: "Visitor rules", route: "#"},
 ];
 
