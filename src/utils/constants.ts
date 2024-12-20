@@ -83,6 +83,7 @@ export const supportLinks = [
 ];
 
 export const baseUrl = "http://localhost:8080/museum";
+// export const baseUrl = "http://localhost:8080/account";
 export const baseUrlBlog = "http://localhost:8080/museum/blog";
 export const createToken = (login: string, password: string) => `Basic ${window.btoa(login + ':' + password)}`
 
@@ -139,7 +140,7 @@ export const secAboutUs = {
     a worldwide pop-culture phenomenon. The franchise has been expanded into various 
     untitled movie from Taika Waititie.`
 }
-export const periodMinute = 10000 * 60;
+export const periodMinute = 100 * 60;
 export const defaultPic = gen;
 
 export const sortingFields = [

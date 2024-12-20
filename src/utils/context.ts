@@ -13,8 +13,14 @@ export const MuzContext = createContext({
     setIsGridView: (e: boolean) => {},
     isSideBarOpen: false,
     setIsSideBarOpen: (e: boolean) => {},
+
+    isMobileNavOpen: false,
+    setIsMobileNavOpen: (e: boolean) => {},
+
     isEditing: false,
     setIsEditing: (e: boolean) => {},
+    isUserManu: false,
+    setIsUserManu: (e: boolean) => {},
     searchResults: [] as PostT[], // Default empty array
     setSearchResults: (res: PostT[]) => {},
 

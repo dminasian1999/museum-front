@@ -31,26 +31,26 @@ const SearchModal: React.FC<SearchModalProps> = ({ open, onClose }) => {
         );
     };
 
+    const fetchResults = async () => {
 
+
+        setLoading(true);
+        setError(null);
+
+        try {
+            const results = await searchPost('title', true, {title:searchQuery});
+            setSearchResults(results);
+        } catch (err) {
+            console.error('Search Error:', err);
+            setError('Failed to fetch search results. Please try again.');
+        } finally {
+            setLoading(false);
+        }
+    };
 
     useEffect(() => {
-        const fetchResults = async () => {
 
-
-            setLoading(true);
-            setError(null);
-
-            try {
-                const results = await searchPost('title', true, {title:searchQuery});
-                setSearchResults(results);
-            } catch (err) {
-                console.error('Search Error:', err);
-                setError('Failed to fetch search results. Please try again.');
-            } finally {
-                setLoading(false);
-            }
-        };
-        fetchResults().catch(console.error);
+        open && fetchResults().catch(console.error);
     }, [searchQuery, setSearchResults]);
 
     return (

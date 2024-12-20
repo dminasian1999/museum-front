@@ -15,19 +15,25 @@ const Login = () => {
     const [rememberMe, setRememberMe] = useState(false); // Add state for "Remember me"
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
-    const { loading, errorMessage } = useAppSelector((state) => state.user);
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
+    const [loading, setLoading] = useState(false);
 
-    const handleSignIn = (e: React.FormEvent) => {
+    const handleSignIn = async (e:any) => {
         e.preventDefault();
+        //
+        // if (!login || !password) {
+        //     alert('Please fill in all fields.');
+        //     return;
+        // }
+        // try {
+        //     setLoading(true)
+          await  dispatch(fetchUser(createToken(login, password)));
 
-        // Validate input (optional)
-        if (!login || !password) {
-            alert('Please fill in all fields.');
-            return;
-        }
-
-        dispatch(fetchUser(createToken(login, password)));
-
+        // }catch (error) {
+        //     setErrorMessage("Error fetching post data.");
+        // } finally {
+        //     setLoading(false);
+        // }
         // Navigate to the default page after login
         navigate(-1);
     };
@@ -76,6 +82,8 @@ const Login = () => {
                                 {/* Password Input */}
                                 <div className="form-outline input-group mb-4">
                                     <TextField
+                                        id="password"
+                                        label="password"
                                         type={showPassword ? 'text' : 'password'}
                                         className="form-control"
                                         value={password}

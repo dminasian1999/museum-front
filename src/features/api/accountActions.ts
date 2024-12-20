@@ -29,22 +29,16 @@ export const fetchUser = createAsyncThunk(
     'user/login',
     async (token: string) => {
         const res = await fetch(`${baseUrl}/login`, {
-            method: 'POST',
+        // const res = await fetch(`${baseUrl}/login`, {
+            method: 'Post',
             headers: {
                 "Authorization": token,
             }
         });
 
-        if (!res.ok) {
-            if (res.status === 404) {
-                throw new Error("Account not found!");
-            } else if (res.status === 403) {
-                throw new Error("Invalid credentials!");
-            } else {
-                throw new Error("An error occurred during login!");
-            }
+        if(!res.ok){
+            throw  new Error(`wrong response (${res.status})`)
         }
-
         const data = await res.json();
         return {data, token};
     }

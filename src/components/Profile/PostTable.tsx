@@ -11,13 +11,14 @@ const PostTable = () => {
     const navigate = useNavigate();
     const token = useAppSelector(state => state.token);
     const [, setPosts] = useState([] as PostT[]);
-    const [errorMessage, setErrorMessage] = useState<string | null>(null);
+    const [error, setError] = useState<string | null>(null);
     const [field] = useState('title');
     const [asc] = useState(true);
     const [query] = useState('');
-    const { setIsEditing} = useContext(MuzContext);
+    const { setIsEditing,searchResults} = useContext(MuzContext);
+    const [loading, setLoading] = useState(true);
 
-    const { results, loading, error } = useSearch(field, asc, {title:""});
+    // const { results, loading, error } = useSearch(field, asc, {title:""});
 
     const getPosts = async () => {
         await fetchPosts().then(setPosts).catch(console.error);
@@ -35,7 +36,7 @@ const PostTable = () => {
             setPosts(posts => posts.filter((p: PostT) => p.id !== deletedPost.id));
             setShowDeleteModal(false);
         } catch (error) {
-            setErrorMessage('Failed to delete the post');
+            setError('Failed to delete the post');
         } finally {
             setShowDeleteModal(false);
         }
@@ -54,7 +55,7 @@ const PostTable = () => {
 
 
 
-            {errorMessage && <p className="error-message text-danger text-end">{errorMessage}</p>}
+            {error && <p className="error-message text-danger text-end">{error}</p>}
 
             {loading ? (
                 <div className="loading-spinner text-center mt-4">
@@ -64,7 +65,7 @@ const PostTable = () => {
                 </div>
             ) : error ? (
                 <p className="error-text text-center text-danger fw-bold">{error}</p>
-            ) : results.length === 0 ? (
+            ) : searchResults.length === 0 ? (
                 <p className="no-posts-text text-center text-muted">No posts found.</p>
             ) : (
                 <table className="post-table table table-striped table-bordered table-hover">
@@ -77,7 +78,7 @@ const PostTable = () => {
                     </tr>
                     </thead>
                     <tbody className="post-table-body">
-                    {results?.map(post => (
+                    {searchResults?.map(post => (
                         <tr key={post.id} className="post-row">
                             <td className="post-title">{post.title}</td>
                             <td className="post-type">{post.category}</td>

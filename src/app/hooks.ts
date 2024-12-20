@@ -15,40 +15,31 @@ export const useSearch = (field: string, asc: boolean, query: QueryT) => {
     const [error, setError] = useState<string | null>(null);
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    const debouncedSearch = useCallback(
-        debounce((searchTerm: string) => {
-            if (searchTerm.trim() === '') {
-                setResults([]);
-                setLoading(false);
-                return;
-            }
-            setLoading(true);
-            searchPost(field, asc, query)
-                .then(fetchedResults => {
-                    setResults(fetchedResults);
-                    setError(null);
-                })
-                .catch(() => {
-                    setError('Failed to fetch search results.');
-                    setResults([]);
-                })
-                .finally(() => {
-                    setLoading(false);
-                });
-        }, 500),
-        [field,asc]
-    );
+    // const debouncedSearch = useCallback(
+    //     debounce((searchTerm: string) => {
+    //         if (searchTerm.trim() === '') {
+    //             setResults([]);
+    //             setLoading(false);
+    //             return;
+    //         }
+    //         setLoading(true);
+    //         searchPost(field, asc, query)
+    //             .then(fetchedResults => {
+    //                 setResults(fetchedResults);
+    //                 setError(null);
+    //             })
+    //             .catch(() => {
+    //                 setError('Failed to fetch search results.');
+    //                 setResults([]);
+    //             })
+    //             .finally(() => {
+    //                 setLoading(false);
+    //             });
+    //     }, 500),
+    //     [field,asc]
+    // );
 
-    useEffect(() => {
-        debouncedSearch(query.title!);
-        // Cleanup on unmount
-        return () => {
-            debouncedSearch.cancel();
-        };
-    }, [query.title, debouncedSearch]);
-
-    return { results, loading, error };
-};
+//     useEffect(() => {y
 
 // export const useFilters = (filters: any) => {
 //     const [filteredPosts, setFilteredPosts] = useState<PostT[]>([]);
@@ -76,4 +67,5 @@ export const useSearch = (field: string, asc: boolean, query: QueryT) => {
 //     }, [filters]);
 //
 //     return { filteredPosts, loading, error };
-// };
+};
+//

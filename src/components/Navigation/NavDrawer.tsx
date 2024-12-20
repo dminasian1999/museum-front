@@ -1,24 +1,29 @@
-import React from 'react';
-import {Box, Button, Divider, Drawer, MenuItem} from "@mui/material";
+import React, { useContext } from 'react';
+import { Box, Button, Divider, Drawer, MenuItem } from "@mui/material";
 import { Link, useNavigate } from "react-router-dom";
 import logo from "../../icons/logo.png";
-import {navItems} from "../../utils/constants";
-
-interface NavDrawerProps {
-    mobileOpen: boolean;
-    handleDrawerToggle: () => void;
-    token: string | null;
-    logout: () => void;
-}
+import { navItems } from "../../utils/constants";
+import { MuzContext } from "../../utils/context";
+import { useAppDispatch, useAppSelector } from "../../app/hooks";
+import { deleteToken } from '../../features/slices/tokenSlice';
+import { deleteUser } from '../../features/slices/userSlice';
 
 const drawerWidth = 240;
 
-const NavDrawer: React.FC<NavDrawerProps> = ({ mobileOpen, handleDrawerToggle, token, logout }) => {
+const NavDrawer = () => {
+    const token = useAppSelector(state => state.token);
     const navigate = useNavigate();
+    const { isMobileNavOpen, setIsMobileNavOpen } = useContext(MuzContext);
+    const dispatch = useAppDispatch();
+
+    const handleLogout = () => {
+        dispatch(deleteToken());
+        dispatch(deleteUser());
+    };
 
     const drawer = (
         <Box
-            onClick={handleDrawerToggle}
+            onClick={() => setIsMobileNavOpen(false)}
             sx={{ textAlign: "center", height: "100%", display: "flex", flexDirection: "column" }}
         >
             <Box sx={{ my: 2 }}>
@@ -41,10 +46,8 @@ const NavDrawer: React.FC<NavDrawerProps> = ({ mobileOpen, handleDrawerToggle, t
             <Divider sx={{ my: 2 }} />
             {token ? (
                 <Box sx={{ mt: "auto", pb: 2 }}>
-                    <Button fullWidth onClick={() => navigate("/profile")}>
-                        My Account
-                    </Button>
-                    <Button fullWidth onClick={logout}>Logout</Button>
+                    <Button fullWidth onClick={() => navigate("/profile")}>My Account</Button>
+                    <Button fullWidth onClick={handleLogout}>Logout</Button>
                 </Box>
             ) : (
                 <Box sx={{ mt: "auto", pb: 2 }}>
@@ -73,8 +76,8 @@ const NavDrawer: React.FC<NavDrawerProps> = ({ mobileOpen, handleDrawerToggle, t
     return (
         <Drawer
             variant="temporary"
-            open={mobileOpen}
-            onClose={handleDrawerToggle}
+            open={!isMobileNavOpen}
+            onClose={() => setIsMobileNavOpen(true)}
             ModalProps={{ keepMounted: true }}
             sx={{
                 display: { xs: "block", md: "none" },

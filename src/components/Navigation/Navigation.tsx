@@ -26,15 +26,11 @@ import {useAppSelector} from "../../app/hooks";
 import logo from "../../icons/logo.png";
 
 const Navigation = () => {
-    const token = useAppSelector((state) => state.token);
     const {pathname} = useLocation();
 
     // States
     const [mobileOpen, setMobileOpen] = useState(false);
     const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-    // const [searchQuery, setSearchQuery] = useState("");
-    const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null);
-    const [ setLogoutConfirmOpen] = useState(false);
     const [showAppBar, setShowAppBar] = useState(true);
     const [lastScrollPos, setLastScrollPos] = useState(0);
     const [themeMode, setThemeMode] = useState<"light" | "dark">("light");
@@ -69,14 +65,6 @@ const Navigation = () => {
         return () => window.removeEventListener("scroll", handleScroll);
     }, [lastScrollPos]);
 
-    // Handlers
-    const handleDrawerToggle = () => setMobileOpen(!mobileOpen);
-    const handleOpenUserMenu = (event: React.MouseEvent<HTMLElement>) =>
-        setAnchorElUser(event.currentTarget);
-    const handleCloseUserMenu = () => setAnchorElUser(null);
-    // @ts-ignore
-    const handleClickLogout = () => setLogoutConfirmOpen(true);
-
     const toggleTheme = () => setThemeMode((prev) => (prev === "light" ? "dark" : "light"));
 
     return (
@@ -104,7 +92,7 @@ const Navigation = () => {
                                     color="inherit"
                                     aria-label="open drawer"
                                     edge="start"
-                                    onClick={handleDrawerToggle}
+                                    onClick={() => setMobileOpen(!mobileOpen)}
                                     sx={{mr: 2, display: {md: "none"}}}
                                 >
                                     <MenuIcon/>
@@ -120,9 +108,7 @@ const Navigation = () => {
                             <DesktopNavigation/>
 
                             {/* Search and Utility Section */}
-                            <Box sx={{display: "flex", alignItems: "center", ml: "auto"}}
-
-                            >
+                            <Box sx={{display: "flex", alignItems: "center", ml: "auto"}}>
                                 {/* Desktop Search */}
 
                                 <Box onClick={() => {
@@ -161,14 +147,7 @@ const Navigation = () => {
                                 <ThemeToggle toggleTheme={toggleTheme}/>
 
                                 {/* User/Auth Buttons on Desktop */}
-                                <UserMenu
-                                    // user={user}
-                                    // token={token}
-                                    anchorElUser={anchorElUser}
-                                    handleOpenUserMenu={handleOpenUserMenu}
-                                    handleCloseUserMenu={handleCloseUserMenu}
-                                    // handleClickLogout={handleClickLogout}
-                                />
+                                <UserMenu/>
                             </Box>
                         </Toolbar>
                     </Container>
@@ -176,21 +155,8 @@ const Navigation = () => {
             </Slide>
 
             {/* Mobile Navigation Drawer */}
-            <NavDrawer
-                mobileOpen={mobileOpen}
-                handleDrawerToggle={handleDrawerToggle}
-                token={token}
-                logout={handleClickLogout}
-            />
+            <NavDrawer/>
 
-            {/* Logout Confirmation Modal */}
-            {/*<LogoutConfirmationModal*/}
-            {/*    open={logoutConfirmOpen}*/}
-            {/*    onConfirm={confirmLogout}*/}
-            {/*    onCancel={cancelLogout}*/}
-            {/*/>*/}
-
-            {/*/!* Search Modal for Mobile *!/*/}
             <SearchModal
                 open={isSearchModalOpen}
                 onClose={() => setIsSearchModalOpen(false)}

@@ -7,7 +7,7 @@ const DesktopNavigation = () => {
     return (
         <Box sx={{ display: { xs: "none", md: "flex" }, alignItems: "center", ml: 2 }}>
             {navItems.map((item) => (
-                <NavItem route={item.route} title={item.title}/>
+                <NavItem key={item.route} route={item.route} title={item.title}/>
 
             ))}
         </Box>

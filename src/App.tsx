@@ -16,11 +16,13 @@ function App() {
     const [isGridView, setIsGridView] = useState(true);
     const [isSideBarOpen, setIsSideBarOpen] = useState(true);
     const [isEditing, setIsEditing] = useState(false);
+    const [isUserManu, setIsUserManu] = useState(false);
+    const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
 
     useEffect(() => {
         // fetchPosts().then(setPosts).catch(console.error);
         // fetchPosts().then(setPosts).catch(console.error);
-        fetchAllUsers().then(setMembers).catch(console.error);
+        // fetchAllUsers().then(setMembers).catch(console.error);
          // fetchPosts().then(searchResults).catch(console.error);
        // searchPost('title', true, {}).then(setSearchResults).catch(console.error);
     }, []);
@@ -33,6 +35,8 @@ function App() {
                 isGridView,setIsGridView,
                 isSideBarOpen,setIsSideBarOpen,
                 isEditing, setIsEditing,
+                isUserManu, setIsUserManu,
+                isMobileNavOpen,setIsMobileNavOpen,
                 searchResults,setSearchResults
             }}>
                 <Header/>
