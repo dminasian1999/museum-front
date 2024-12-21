@@ -6,6 +6,7 @@ import {deleteToken} from "../../features/slices/tokenSlice";
 import {useAppDispatch, useAppSelector} from "../../app/hooks";
 import MuiModal from "../ModalMui";
 import {MuzContext} from "../../utils/context";
+import LogoutConfirmationModal from './LogoutConfirmationModal';
 
 interface UserMenuProps {
     // user: { firstName?: string };
@@ -28,24 +29,30 @@ const UserMenu: React.FC<UserMenuProps> = () => {
         onConfirm: () => {},
         onCancel: () => {},
     });
+    const [isModalOpen, setModalOpen] = useState(false);
 
+    const openModal = () => setModalOpen(true);
+    const closeModal = () => setModalOpen(false);
     const handleClickLogout = () => {
-        setIsUserManu(false);
-        setModalData({
-            isOpen: true,
-            title: "Logout Confirmation",
-            message: "Are you sure you want to log out?",
-            onConfirm: async () => {
-                dispatch(deleteUser());
-                dispatch(deleteToken());
-                setModalData({ ...modalData, isOpen: false });
-                navigate("/login"); // Redirect after logout
-            },
-            onCancel: () => {
-                setModalData({ ...modalData, isOpen: false });
-            },
-        });
+        // setModalData({
+        //     isOpen: true,
+        //     title: "Logout Confirmation",
+        //     message: "Are you sure you want to log out?",
+        //     onConfirm:  () => {
+        //         // dispatch(deleteUser());
+        //         // dispatch(deleteToken());
+        //         // setIsUserManu(false);
+        //
+        //         // setModalData({ ...modalData, isOpen: false });
+        //         // navigate(-1); // Redirect after logout
+        //     },
+        //     onCancel: () => {
+        //         setModalData({ ...modalData, isOpen: false });
+        //     },
+        // });
+        setModalOpen(true)
     };
+
 
     const handleClickSettings = () => {
         navigate("/settings");
@@ -53,13 +60,15 @@ const UserMenu: React.FC<UserMenuProps> = () => {
 
     return (
         <>
-            <MuiModal
-                isOpen={modalData.isOpen}
-                title={modalData.title}
-                message={modalData.message}
-                onConfirm={modalData.onConfirm}
-                onCancel={modalData.onCancel}
-            />
+            <LogoutConfirmationModal open={isModalOpen} onCancel={closeModal} />
+
+            {/*<MuiModal*/}
+            {/*    isOpen={modalData.isOpen}*/}
+            {/*    title={modalData.title}*/}
+            {/*    message={modalData.message}*/}
+            {/*    onConfirm={modalData.onConfirm}*/}
+            {/*    onCancel={modalData.onCancel}*/}
+            {/*/>*/}
             {token ? (
                 <Box sx={{ flexGrow: 0, ml: 2, display: { xs: "none", md: "block" } }}>
                     <IconButton
@@ -82,6 +91,8 @@ const UserMenu: React.FC<UserMenuProps> = () => {
                                 borderRadius: 1,
                                 p: 1,
                             }}
+
+                            onMouseLeave={() => setIsUserManu(!isUserManu)}
                         >
                             <Button
                                 fullWidth

@@ -8,7 +8,7 @@ interface MuT {
     isOpen: boolean;
     title?: string;
     message?: any;
-    onConfirm: () => void;
+    onConfirm?: () => void;
     onCancel?: () => void;
 }
 
@@ -43,10 +43,11 @@ const MuiModal = ({ isOpen, title, message, onConfirm, onCancel }:MuT) => {
                 </Typography>
                 <Box sx={{ mt: 3, display: 'flex', gap: 2, justifyContent: 'center' }}>
                     <Button variant="contained" color="primary" onClick={()=>{
-                        // dispatch(deleteToken());
-                        // dispatch(deleteUser());
-                        onConfirm()
+                        dispatch(deleteToken());
+                        dispatch(deleteUser());
+                        // onConfirm()
                     }}>
+                    {/*<Button variant="contained" color="primary" onClick={onConfirm}>*/}
                         Confirm
                     </Button>
                     <Button variant="outlined" color="secondary" onClick={onCancel}>
