@@ -44,6 +44,7 @@ export const categories = [
 export const navItems: NavItemT[] = [
     {title: 'Home', route: 'home'},
     {title: 'Collections', route: 'collections'},
+    {title: 'Events And Exhibitions', route: 'eventsandexhibitions'},
     {title: 'Gallery', route: 'gallery'},
     {title: 'About', route: 'about'},
     {title: 'Contact', route: 'contact'}

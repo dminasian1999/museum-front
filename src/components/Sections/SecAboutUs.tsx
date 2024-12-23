@@ -1,6 +1,6 @@
 import React from "react";
 import {useNavigate} from "react-router-dom";
-import {Button} from "@mui/material";
+import {Button, Typography} from "@mui/material";
 import {secAboutUs} from "../../utils/constants";
 
 const SecAboutUs = () => {
@@ -24,9 +24,9 @@ const SecAboutUs = () => {
                     {secAboutUs.title}
                 </h1>
                 <hr />
-                <p className="fs-5 fw-lighter py-3 overflow-hidden text-break">
+                <Typography variant="h5" className="fw-lighter py-3 overflow-hidden text-break">
                     {secAboutUs.text}
-                </p>
+                </Typography>
                 <Button
                     variant="contained"
                     color="error"

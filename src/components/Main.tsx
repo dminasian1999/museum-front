@@ -28,8 +28,9 @@ const Main = () => {
             {/*<Route path={`/${navItems[1].route}/:id`} element={<PostPage/>}/>*/}
             <Route path={`/${navItems[1].route}`} element={<NavCollections/>}/>
             <Route path={`/${navItems[2].route}`} element={<NavGallery/>}/>
-            <Route path={`/${navItems[3].route}`} element={<NavAboutUs/>}/>
-            <Route path={`/${navItems[4].route}`} element={<NavContactUs/>}/>
+            <Route path={`/${navItems[3].route}`} element={<NavGallery/>}/>
+            <Route path={`/${navItems[4].route}`} element={<NavAboutUs/>}/>
+            <Route path={`/${navItems[5].route}`} element={<NavContactUs/>}/>
 
             <Route path={`/post/:id`} element={<PostPage/>}/>
             <Route path={`/search`} element={<SearchPage/>}/>

@@ -31,13 +31,13 @@ export interface NewPostT {
     description?: string;
     dateFrom?: string;  // Dates in ISO format "yyyy-MM-dd"
     dateTo?: string;
-    category: string;
+    category?: string;
     gallery?: string[];
     creator?: string;
-    shape:string;
-    provenance:string
+    shape?:string;
+    provenance?:string
     dimensions?: string;
-    materials: string[];
+    materials?: string[];
     comments?: CommentT[];
     // period?: string;
 

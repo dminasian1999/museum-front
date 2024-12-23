@@ -1,4 +1,4 @@
-import {createContext} from "react";
+import {createContext, useState} from "react";
 import {PostT, UserProfile} from "./types";
 
 
@@ -19,6 +19,9 @@ export const MuzContext = createContext({
 
     isEditing: false,
     setIsEditing: (e: boolean) => {},
+
+    darkMode: false,
+    setDarkMode: (e: boolean) => {},
     isUserManu: false,
     setIsUserManu: (e: boolean) => {},
     searchResults: [] as PostT[], // Default empty array

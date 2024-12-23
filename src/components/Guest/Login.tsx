@@ -3,14 +3,14 @@ import {Link, useNavigate} from 'react-router-dom';
 import {Spinner} from 'react-bootstrap';
 import {Button, Checkbox, IconButton, InputAdornment, TextField} from '@mui/material';
 import {Visibility, VisibilityOff} from '@mui/icons-material';
-import {useAppDispatch, useAppSelector} from "../../app/hooks";
+import {useAppDispatch} from "../../app/hooks";
 import {fetchUser} from "../../features/api/accountActions";
 import {createToken, defaultPic} from "../../utils/constants";
 
 
 const Login = () => {
     const [login, setLogin] = useState('');
-    const [password,setPassword] = useState('');
+    const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const [rememberMe, setRememberMe] = useState(false); // Add state for "Remember me"
     const dispatch = useAppDispatch();
@@ -18,24 +18,11 @@ const Login = () => {
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
 
-    const handleSignIn = async (e:any) => {
+    const handleSignIn = (e: any) => {
         e.preventDefault();
-        //
-        // if (!login || !password) {
-        //     alert('Please fill in all fields.');
-        //     return;
-        // }
-        // try {
-        //     setLoading(true)
-          await  dispatch(fetchUser(createToken(login, password)));
-
-        // }catch (error) {
-        //     setErrorMessage("Error fetching post data.");
-        // } finally {
-        //     setLoading(false);
-        // }
-        // Navigate to the default page after login
+        dispatch(fetchUser(createToken(login, password)));
         navigate(-1);
+
     };
 
     const handleRememberMeChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -124,7 +111,7 @@ const Login = () => {
 
                                 {/* Submit Button with Spinner */}
                                 <Button type="submit" color={"info"} variant={"contained"} className="mb-4">
-                                    {loading ? <Spinner animation="border" size="sm" /> : 'Sign in'}
+                                    {loading ? <Spinner animation="border" size="sm"/> : 'Sign in'}
                                 </Button>
 
                                 {/* Error Message */}
@@ -134,7 +121,7 @@ const Login = () => {
                                     </div>
                                 )}
 
-                                <hr />
+                                <hr/>
                                 {/* Footer Links */}
                                 <div className="modal-footer justify-content-center">
                                     <p className="me-1">Forgot</p>

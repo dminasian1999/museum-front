@@ -3,9 +3,9 @@ import './App.css';
 import {MuzContext} from "./utils/context";
 import {PostT, UserProfile} from "./utils/types";
 import Main from "./components/Main";
-import {fetchAllUsers} from "./features/api/accountActions";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import {createTheme, responsiveFontSizes, ThemeProvider} from "@mui/material";
 
 function App() {
     const [commentFocused, setCommentFocused] = useState(false);
@@ -18,33 +18,53 @@ function App() {
     const [isEditing, setIsEditing] = useState(false);
     const [isUserManu, setIsUserManu] = useState(false);
     const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+    const [darkMode, setDarkMode] = useState(false);
+
+    let theme = createTheme({
+        palette: {
+            mode: darkMode ? "dark" : "light",
+            ...(darkMode && {
+                background: {
+                    default: "#121212",
+                    paper: "#1e1e1e",
+                },
+            }),
+        },
+    });
+    theme = responsiveFontSizes(theme);
+
 
     useEffect(() => {
         // fetchPosts().then(setPosts).catch(console.error);
         // fetchPosts().then(setPosts).catch(console.error);
         // fetchAllUsers().then(setMembers).catch(console.error);
-         // fetchPosts().then(searchResults).catch(console.error);
-       // searchPost('title', true, {}).then(setSearchResults).catch(console.error);
+        // fetchPosts().then(searchResults).catch(console.error);
+        // searchPost('title', true, {}).then(setSearchResults).catch(console.error);
     }, []);
 
     return (
-        <div className="container-fluid">
-            <MuzContext.Provider value={{commentFocused, setCommentFocused,
-                members,setMembers,
-                filterVertical,setFilterVertical,
-                isGridView,setIsGridView,
-                isSideBarOpen,setIsSideBarOpen,
-                isEditing, setIsEditing,
-                isUserManu, setIsUserManu,
-                isMobileNavOpen,setIsMobileNavOpen,
-                searchResults,setSearchResults
-            }}>
-                <Header/>
-                <Main/>
-            </MuzContext.Provider>
+        <ThemeProvider theme={theme}>
+            <div className="container-fluid">
+                <MuzContext.Provider value={{
+                    commentFocused, setCommentFocused,
+                    members, setMembers,
+                    filterVertical, setFilterVertical,
+                    isGridView, setIsGridView,
+                    isSideBarOpen, setIsSideBarOpen,
+                    isEditing, setIsEditing,
+                    isUserManu, setIsUserManu,
+                    isMobileNavOpen, setIsMobileNavOpen,
+                    searchResults, setSearchResults,
+                    darkMode, setDarkMode,
+                }}>
+                    <Header/>
+                    <Main/>
+                </MuzContext.Provider>
 
-            <Footer/>
-        </div>
+                <Footer/>
+            </div>
+        </ThemeProvider>
+
     );
 }
 

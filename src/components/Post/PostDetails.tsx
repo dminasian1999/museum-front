@@ -20,13 +20,12 @@ const PostDetails = () => {
     const [post, setPost] = useState({category:categories[0].cat} as PostT);
     const [materials, setMaterials] = useState<string[]>([]);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
-    const [ setLoading] = useState(true);
+    const [ loading,setLoading] = useState(true);
 
     // Fetch post data when editing
     useEffect(() => {
         const fetchPost = async () => {
             try {
-                // @ts-ignore
                 setLoading(true);
                 const data = await getPostById(id);
                 setPost(data);
@@ -34,7 +33,6 @@ const PostDetails = () => {
             } catch (error) {
                 setErrorMessage("Error fetching post data.");
             } finally {
-                // @ts-ignore
                 setLoading(false);
             }
         };

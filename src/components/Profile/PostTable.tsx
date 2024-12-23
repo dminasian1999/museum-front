@@ -25,9 +25,10 @@ const PostTable = () => {
     };
 
     useEffect(() => {
-        searchPost(field,asc, {title:query}).then(setPosts).catch(console.error);
 
-        getPosts().catch(console.error);
+        searchPost(field,asc, {title:query}).then(setPosts).catch(console.error);
+        setLoading(false)
+        // getPosts().catch(console.error);
     }, [asc, field, query]);
 
     const handleDelete = async () => {

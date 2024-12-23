@@ -42,12 +42,8 @@ const MuiModal = ({ isOpen, title, message, onConfirm, onCancel }:MuT) => {
                     {message}
                 </Typography>
                 <Box sx={{ mt: 3, display: 'flex', gap: 2, justifyContent: 'center' }}>
-                    <Button variant="contained" color="primary" onClick={()=>{
-                        dispatch(deleteToken());
-                        dispatch(deleteUser());
-                        // onConfirm()
-                    }}>
-                    {/*<Button variant="contained" color="primary" onClick={onConfirm}>*/}
+
+                    <Button variant="contained" color="primary" onClick={onConfirm}>
                         Confirm
                     </Button>
                     <Button variant="outlined" color="secondary" onClick={onCancel}>
