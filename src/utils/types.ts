@@ -8,7 +8,6 @@ export interface CommentT {
     author: string;
     message: string;
     dateCreated: string; // Use string for ISO date format
-    likes?: number;
 }
 
 export interface ArtT {

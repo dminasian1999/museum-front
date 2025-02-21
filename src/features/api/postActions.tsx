@@ -106,8 +106,8 @@ export const addComment = async (comment: CommentT, token: string) => {
 };
 
 
-export const deleteComment = async (comment: CommentT, token: string) => {
-    const response = await fetch(`${baseUrlBlog}/post/${comment.postId}/comment`, {
+export const deleteComment = async (comment: CommentT, id: string, token: string) => {
+    const response = await fetch(`${baseUrlBlog}/post/${id}/comment`, {
         method: 'DELETE',
         headers: {
             "Content-Type": "application/json",
@@ -117,7 +117,7 @@ export const deleteComment = async (comment: CommentT, token: string) => {
 
     })
     if (!response.ok) {
-        throw new Error(`Failed to add post: ${response.statusText}`);
+        throw new Error(`Failed to delete comment: ${response.statusText}`);
     }
 
     const res: PostT = await response.json()

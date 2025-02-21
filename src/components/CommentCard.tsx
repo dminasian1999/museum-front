@@ -1,28 +1,28 @@
-import React, { useContext, useEffect, useState } from 'react';
-import { formatDistanceToNow } from 'date-fns';
+import React, {useContext, useEffect, useState} from 'react';
+import {formatDistanceToNow} from 'date-fns';
 import EmojiPicker from 'emoji-picker-react';
-import { useNavigate } from "react-router-dom";
-import { FaHeart, FaRegHeart } from 'react-icons/fa';
+import {useNavigate} from "react-router-dom";
 import {CommentT, PostT, UserProfile} from "../utils/types";
 import {useAppDispatch, useAppSelector} from "../app/hooks";
 import {MuzContext} from "../utils/context";
 import {addComment, deleteComment} from "../features/api/postActions";
 
-const CommentCard = ({ post }: { post: PostT }) => {
+const CommentCard = ({post}: { post: PostT }) => {
     const [message, setMessage] = useState('');
     const [showModal, setShowModal] = useState(false);
     const [showEmojiPicker, setShowEmojiPicker] = useState(false);
     const [comments, setComments] = useState([] as CommentT[]);
     const [visibleComments, setVisibleComments] = useState(3); // Show 3 comments by default
+    const [error, setError] = useState<string | null>(null); // Added for error display
     const nav = useNavigate();
     const user = useAppSelector(state => state.user.profile);
     const token = useAppSelector(state => state.token);
     const dispatch = useAppDispatch();
-    const { members } = useContext(MuzContext);
+    const {members} = useContext(MuzContext);
 
     useEffect(() => {
-        if (post) {
-            setComments(post.comments || []);
+        if (post && post.comments && post.comments.length > 0) {
+            setComments(post.comments);
         }
     }, [post]);
 
@@ -30,13 +30,12 @@ const CommentCard = ({ post }: { post: PostT }) => {
         e.preventDefault();
         if (token) {
             const newCom: CommentT = {
-                postId: post.id!,
+                postId: post.id,
                 author: user.login,
                 message,
                 dateCreated: new Date().toISOString(),
-                likes: 0,
             };
-            await addComment(newCom, token).then((newCom: PostT) => setComments(newCom.comments || []));
+            await addComment(newCom, token).then((newPost: PostT) => setComments(newPost.comments || []));
             setMessage('');
             setShowEmojiPicker(false);
         } else {
@@ -44,8 +43,15 @@ const CommentCard = ({ post }: { post: PostT }) => {
         }
     };
 
-    const handleDelete = (com: CommentT) => {
-        deleteComment(com, token).then((p: PostT) => setComments(p.comments || []));
+    const handleDelete = async (comment: CommentT) => {
+        try {
+            setError(null); // Clear previous errors
+            const updatedPost = await deleteComment(comment, post.id, token);
+            setComments(updatedPost.comments || []);
+        } catch (error: any) {
+            console.error("Error deleting comment:", error.message);
+            setError("Failed to delete comment. Please try again.");
+        }
     };
 
     const getAuthorName = (author: string, members: UserProfile[]) => {
@@ -62,6 +68,9 @@ const CommentCard = ({ post }: { post: PostT }) => {
     return (
         <div className="card shadow-lg rounded-4 bg-light px-3">
             <div className="card-body">
+                {/* Error Display */}
+                {error && <div className="alert alert-danger">{error}</div>}
+
                 {/* Comment Form */}
                 <form onSubmit={handleSubmit} className="input-group mb-4">
                     <input
@@ -103,7 +112,8 @@ const CommentCard = ({ post }: { post: PostT }) => {
                             <li key={index} className="mb-3">
                                 <div className="d-flex justify-content-between align-items-center mb-1">
                                     <small className="text-muted">
-                                        By: <span className="text-primary">{getAuthorName(comment.author, members)}</span>
+                                        By: <span
+                                        className="text-primary">{getAuthorName(comment.author, members)}</span>
                                     </small>
                                     {user.roles?.includes("MODERATOR") && (
                                         <button
@@ -116,9 +126,9 @@ const CommentCard = ({ post }: { post: PostT }) => {
                                 </div>
                                 <p className="mb-1">{comment.message}</p>
                                 <small className="text-muted">
-                                    {formatDistanceToNow(new Date(comment.dateCreated), { addSuffix: true })}
+                                    {formatDistanceToNow(new Date(comment.dateCreated), {addSuffix: true})}
                                 </small>
-                                <hr />
+                                <hr/>
                             </li>
                         ))}
                 </ul>
