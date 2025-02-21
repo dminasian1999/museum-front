@@ -12,6 +12,7 @@ import {
     Slide,
     ThemeProvider,
     Toolbar,
+    Typography,
 } from "@mui/material";
 
 import MenuIcon from "@mui/icons-material/Menu";
@@ -19,14 +20,12 @@ import SearchIcon from "@mui/icons-material/Search";
 
 import {deleteUser} from "../../features/slices/userSlice";
 import {deleteToken} from "../../features/slices/tokenSlice";
-import SearchModal from "../Search/SearchModal";
 import ScrollTopButton from "./ScrollTopButton";
 import NavDrawer from "./NavDrawer";
-import DesktopNavigation from "./DesktopNavigation";
 import UserMenu from "./UserMenu";
 import ThemeToggle from "./ThemeToggle";
 import {useAppDispatch, useAppSelector} from "../../app/hooks";
-import logo from "../../icons/logo.png";
+import {logoBrand, navItems} from "../../utils/constants";
 
 const Navigation = () => {
     const dispatch = useAppDispatch();
@@ -92,7 +91,6 @@ const Navigation = () => {
     const toggleTheme = () => setThemeMode((prev) => (prev === "light" ? "dark" : "light"));
 
     return (
-
         <ThemeProvider theme={theme}>
             <CssBaseline/>
             <Slide appear={false} direction="down" in={showAppBar}>
@@ -105,11 +103,9 @@ const Navigation = () => {
                         borderBottom: "1px solid",
                         borderColor: "divider",
                         boxShadow: 3,
-                    }}
-                >
+                    }}>
                     <Container maxWidth="xl">
                         <Toolbar sx={{display: "flex", alignItems: "center", justifyContent: "space-between"}}>
-                            {/* Logo Section */}
                             <Box sx={{display: "flex", alignItems: "center"}}>
                                 {/* Mobile Menu Button */}
                                 <IconButton
@@ -117,103 +113,86 @@ const Navigation = () => {
                                     aria-label="open drawer"
                                     edge="start"
                                     onClick={handleDrawerToggle}
-                                    sx={{mr: 2, display: {md: "none"}}}
-                                >
+                                    sx={{mr: 2, display: {md: "none"}}}>
                                     <MenuIcon/>
                                 </IconButton>
-
-                                {/* Logo */}
                                 <Link to="/home" style={{textDecoration: "none", display: "flex"}}>
-                                    <img height={50} src={logo} alt="Museum" style={{objectFit: "contain"}}/>
+                                    <img height={50} src={logoBrand} alt="Museum"/>
                                 </Link>
                             </Box>
-
-                            {/* Desktop Navigation */}
-                            <DesktopNavigation/>
-
-                            {/* Search and Utility Section */}
-                            <Box sx={{display: "flex", alignItems: "center", ml: "auto"}}
-
-                            >
-                                {/* Desktop Search */}
-
-                                <Box onClick={() => {
-                                    setIsSearchModalOpen(true);
-                                }} sx={{flexGrow: 1, display: {xs: "none", md: "flex"}, alignItems: "center"}}>
-                                    <input className="form-control me-2"
-                                           type="text"
-                                           placeholder="Search for posts..."
-                                           aria-label="Search for posts"
-                                    />
-                                    <SearchIcon sx={{color: "error.main", cursor: "pointer"}}/>
-
+                            {/*<DesktopNavigation/>*/}
+                            <Box sx={{display: {xs: "none", md: "flex"}, alignItems: "center"}}>
+                                {navItems.map((item) => (
+                                    <Link
+                                        key={item.route}
+                                        to={`/${item.route}`}
+                                        style={{textDecoration: "none", color: "inherit"}}
+                                    >
+                                        <Typography
+                                            variant="h5"
+                                            sx={{
+                                                mx: 2,
+                                                fontWeight: "bold",
+                                                cursor: "pointer",
+                                                "&:hover": {color: "orange"},
+                                            }}
+                                        >
+                                            {item.title}
+                                        </Typography>
+                                    </Link>
+                                ))}
+                                <Box sx={{display: "flex", alignItems: "center", ml: "auto"}}>
+                                    <Box sx={{flexGrow: 1, display: {xs: "none", md: "flex"}, alignItems: "center"}}
+                                         onClick={() => {
+                                             navigate(`/blog`);
+                                         }}>
+                                        <SearchIcon sx={{color: "error.main", cursor: "pointer"}}/>
+                                    </Box>
+                                    <IconButton sx={{color: "error.main", display: {xs: "flex", md: "none"}, ml: 2}}
+                                                onClick={() => {
+                                                    navigate(`/blog`)
+                                                }}>
+                                        <SearchIcon/>
+                                    </IconButton>
+                                    <ThemeToggle toggleTheme={toggleTheme}/>
+                                    <UserMenu
+                                        anchorElUser={anchorElUser}
+                                        handleOpenUserMenu={handleOpenUserMenu}
+                                        handleCloseUserMenu={handleCloseUserMenu}/>
                                 </Box>
 
-                                {/* Mobile Search Icon */}
-                                <IconButton
-                                    onClick={() => {
-                                        setIsSearchModalOpen(true);
-                                    }}
-                                    sx={{color: "error.main", display: {xs: "flex", md: "none"}, ml: 2}}
-                                >
-                                    <SearchIcon
-
-                                    />
+                            </Box>
+                            <Box sx={{display: {xs: "flex", md: "none"}, alignItems: "center", ml: "auto"}}>
+                                <Box sx={{flexGrow: 1, display: {xs: "none", md: "flex"}, alignItems: "center"}}
+                                     onClick={() => {
+                                         navigate(`/blog`);
+                                     }}>
+                                    <SearchIcon sx={{color: "error.main", cursor: "pointer"}}/>
+                                </Box>
+                                <IconButton sx={{color: "error.main", display: {xs: "flex", md: "none"}, ml: 2}}
+                                            onClick={() => {
+                                                navigate(`/blog`)
+                                            }}>
+                                    <SearchIcon/>
                                 </IconButton>
-
-                                <SearchModal
-                                    open={isSearchModalOpen}
-                                    onClose={() => setIsSearchModalOpen(false)}
-                                    // onChange={setSearchQuery}
-
-                                />
-
-
-                                {/* Dark Mode Toggle */}
                                 <ThemeToggle toggleTheme={toggleTheme}/>
-
-                                {/* User/Auth Buttons on Desktop */}
                                 <UserMenu
-                                    // user={user}
-                                    // token={token}
                                     anchorElUser={anchorElUser}
                                     handleOpenUserMenu={handleOpenUserMenu}
-                                    handleCloseUserMenu={handleCloseUserMenu}
-                                    // handleClickLogout={handleClickLogout}
-                                />
+                                    handleCloseUserMenu={handleCloseUserMenu}/>
                             </Box>
+
                         </Toolbar>
                     </Container>
                 </AppBar>
             </Slide>
-
-            {/* Mobile Navigation Drawer */}
             <NavDrawer
                 mobileOpen={mobileOpen}
                 handleDrawerToggle={handleDrawerToggle}
                 token={token}
-                logout={handleClickLogout}
-            />
-
-            {/* Logout Confirmation Modal */}
-            {/*<LogoutConfirmationModal*/}
-            {/*    open={logoutConfirmOpen}*/}
-            {/*    onConfirm={confirmLogout}*/}
-            {/*    onCancel={cancelLogout}*/}
-            {/*/>*/}
-
-            {/*/!* Search Modal for Mobile *!/*/}
-            <SearchModal
-                open={isSearchModalOpen}
-                onClose={() => setIsSearchModalOpen(false)}
-
-            />
-
-            {/* Back to Top Button */}
+                logout={handleClickLogout}/>
             <ScrollTopButton/>
         </ThemeProvider>
-
-
     );
 };
 

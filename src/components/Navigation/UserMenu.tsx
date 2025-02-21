@@ -60,7 +60,7 @@ const UserMenu: React.FC<UserMenuProps> = ({
             },
         });
     };
-    const handleClickSettings=()=>{
+    const handleClickSettings = () => {
 
     }
     // const handleClickLogout=()=>{
@@ -76,13 +76,13 @@ const UserMenu: React.FC<UserMenuProps> = ({
                 onConfirm={modalData.onConfirm}
                 onCancel={modalData.onCancel}/>
             {token ? (
-                <Box sx={{ flexGrow: 0, ml: 2, display: { xs: "none", md: "block" } }}>
-                        <IconButton onClick={handleOpenUserMenu} sx={{ p: 0, cursor: "pointer" }}>
-                            <Avatar
-                                alt={user?.firstName || "Profile"}
-                                sx={{ bgcolor: "transparent", color: "error.main" }}
-                            />
-                        </IconButton>
+                <Box sx={{flexGrow: 0, ml: 2}}>
+                    <IconButton onClick={handleOpenUserMenu} sx={{p: 0, cursor: "pointer"}}>
+                        <Avatar
+                            alt={user?.firstName || "Profile"}
+                            sx={{bgcolor: "transparent", color: "error.main"}}
+                        />
+                    </IconButton>
                     {anchorElUser && (
                         <Box
                             sx={{
@@ -111,11 +111,11 @@ const UserMenu: React.FC<UserMenuProps> = ({
                     )}
                 </Box>
             ) : (
-                <Box  sx={{  display: { xs: "none", md: "flex" }, gap: 1, py: 2 }}>
-                    <Button  variant="outlined" color="error" onClick={() => navigate("/login")}>
+                <Box sx={{display: {xs: "none", md: "flex"}, gap: 1, py: 2}}>
+                    <Button variant="outlined" color="error" onClick={() => navigate("/login")}>
                         Login
                     </Button>
-                    <Button  variant="contained" color="error" onClick={() => navigate("/register")}>
+                    <Button variant="contained" color="error" onClick={() => navigate("/register")}>
                         Sign Up
                     </Button>
 

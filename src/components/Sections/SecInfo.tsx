@@ -5,13 +5,6 @@ import {infoCards} from "../../utils/constants";
 const SecInfo = () => {
     return (
         <section className="container py-5 text-center">
-            {/* Section Heading */}
-            <h2 className="mb-4 fw-bold">Museum Information</h2>
-            <p className="text-muted mb-5">
-                Explore our collection, learn more about our exhibits, and stay updated with the latest events.
-            </p>
-
-             Cards Grid
             <div className="row">
                 {infoCards.map((item) => (
                     <div

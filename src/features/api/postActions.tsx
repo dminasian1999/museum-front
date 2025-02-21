@@ -16,7 +16,6 @@ export const fetchPosts = async (filters?: any) => {
 };
 
 
-
 export const getPostById = async (postId: string) => {
     const response = await fetch(`${baseUrlBlog}/post/${postId}`);
     if (!response.ok) throw new Error(`Failed: ${response.statusText}`);
@@ -75,6 +74,19 @@ export const deletePost = async (id: string, token: string) => {
     const res: PostT = await response.json()
     return res;
 };
+export const searchPost = async (sortField: string, asc: boolean, query: QueryT) => {
+    const response = await fetch(`${baseUrlBlog}/post/search/${sortField}/${asc}`, {
+        method: 'POST',
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(query),
+
+    });
+    if (!response.ok) throw new Error(`Failed: ${response.statusText}`);
+    const res: PostT[] = await response.json();
+    return res;
+};
 export const addComment = async (comment: CommentT, token: string) => {
     const response = await fetch(`${baseUrlBlog}/post/${comment.postId}/comment/${comment.author}`, {
         method: 'PUT',
@@ -90,19 +102,6 @@ export const addComment = async (comment: CommentT, token: string) => {
     }
 
     const res: PostT = await response.json()
-    return res;
-};
-export const searchPost = async (sortField: string,asc : boolean, query:QueryT) => {
-    const response = await fetch(`${baseUrlBlog}/post/search/${sortField}/${asc}`,{
-        method:'POST',
-        headers: {
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify(query),
-
-    });
-    if (!response.ok) throw new Error(`Failed: ${response.statusText}`);
-    const res: PostT[] = await response.json();
     return res;
 };
 

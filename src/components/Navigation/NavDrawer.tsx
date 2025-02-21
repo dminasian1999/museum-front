@@ -1,6 +1,6 @@
 import React from 'react';
 import {Box, Button, Divider, Drawer, MenuItem} from "@mui/material";
-import { Link, useNavigate } from "react-router-dom";
+import {Link, useNavigate} from "react-router-dom";
 import logo from "../../icons/logo.png";
 import {navItems} from "../../utils/constants";
 
@@ -13,57 +13,54 @@ interface NavDrawerProps {
 
 const drawerWidth = 240;
 
-const NavDrawer: React.FC<NavDrawerProps> = ({ mobileOpen, handleDrawerToggle, token, logout }) => {
+const NavDrawer: React.FC<NavDrawerProps> = ({mobileOpen, handleDrawerToggle, token, logout}) => {
     const navigate = useNavigate();
 
     const drawer = (
         <Box
             onClick={handleDrawerToggle}
-            sx={{ textAlign: "center", height: "100%", display: "flex", flexDirection: "column" }}
+            sx={{textAlign: "center", height: "100%", display: "flex", flexDirection: "column"}}
         >
-            <Box sx={{ my: 2 }}>
-                <Link to="/home" style={{ textDecoration: "none", display: "inline-flex" }}>
-                    <img height={50} src={logo} alt="Museum" style={{ objectFit: "contain" }} />
+            <Box sx={{my: 2}}>
+                <Link to="/home" style={{textDecoration: "none", display: "inline-flex"}}>
+                    <img height={50} src={logo} alt="Museum" style={{objectFit: "contain"}}/>
                 </Link>
             </Box>
-            <Divider />
-            <Box sx={{ mt: 2 }}>
+            <Divider/>
+            <Box sx={{mt: 2}}>
                 {navItems.map((item) => (
                     <MenuItem
                         key={item.route}
                         onClick={() => navigate(`/${item.route}`)}
-                        sx={{ justifyContent: "center" }}
+                        sx={{justifyContent: "center"}}
                     >
                         {item.title}
                     </MenuItem>
                 ))}
             </Box>
-            <Divider sx={{ my: 2 }} />
-            {token ? (
-                <Box sx={{ mt: "auto", pb: 2 }}>
-                    <Button fullWidth onClick={() => navigate("/profile")}>
-                        My Account
-                    </Button>
-                    <Button fullWidth onClick={logout}>Logout</Button>
-                </Box>
-            ) : (
-                <Box sx={{ mt: "auto", pb: 2 }}>
+            <Divider sx={{my: 2}}/>
+            {!token && (
+                <Box sx={{mt: "auto", pb: 2}}>
                     <Button
+                        className={'w-100'}
                         variant="outlined"
                         color="error"
                         fullWidth
-                        sx={{ mb: 1 }}
+                        sx={{mb: 1}}
                         onClick={() => navigate("/login")}
                     >
-                        Login
+                        <span className={'w-100'}>Login</span>
                     </Button>
                     <Button
+                        className={'w-100'}
                         variant="contained"
                         color="error"
                         fullWidth
                         onClick={() => navigate("/register")}
                     >
-                        Sign Up
+                        <span className={'w-100'}> Sign Up</span>
+
+
                     </Button>
                 </Box>
             )}
@@ -75,10 +72,10 @@ const NavDrawer: React.FC<NavDrawerProps> = ({ mobileOpen, handleDrawerToggle, t
             variant="temporary"
             open={mobileOpen}
             onClose={handleDrawerToggle}
-            ModalProps={{ keepMounted: true }}
+            ModalProps={{keepMounted: true}}
             sx={{
-                display: { xs: "block", md: "none" },
-                "& .MuiDrawer-paper": { width: drawerWidth },
+                display: {xs: "block", md: "none"},
+                "& .MuiDrawer-paper": {width: drawerWidth},
             }}
         >
             {drawer}

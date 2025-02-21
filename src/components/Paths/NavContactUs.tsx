@@ -1,7 +1,6 @@
 import React from 'react';
-import { APIProvider, Map, Marker } from "@vis.gl/react-google-maps";
 import HeaderEntry from "../HeaderEntry";
-import SecInfo from "../Sections/SecInfo";
+import MuzLocation from '../MuzLocation';
 
 const NavContactUs = () => {
     const mapStyles = {
@@ -15,29 +14,100 @@ const NavContactUs = () => {
 
     return (
         <div className="contact-us">
-            <HeaderEntry />
-            <div className="map-container" style={{ textAlign: 'center', padding: '20px 0' }}>
-                <APIProvider apiKey={"AIzaSyDWlTX_dCXtkpsd2ep1qpt2Myg5VQbCOeE"}>
-                    <Map
-                        style={mapStyles}
-                        defaultCenter={{ lat: 31.773479, lng: 35.229051 }}
-                        defaultZoom={17}
-                        gestureHandling="cooperative"  // Enable scroll + Ctrl only
-                        zoomControl={true}  // Enable zoom control
-                        fullscreenControl={true}  // Enable fullscreen control
-                        streetViewControl={true}  // Enable Street View control
-                        mapTypeControl={true}  // Enable map type control (Satellite/Map)
-                    >
-                        <Marker
-                            position={{ lat: 31.773479, lng: 35.229051 }}
-                            icon={{
-                                url: "https://maps.google.com/mapfiles/ms/icons/red-dot.png",
-                            }}
-                        />
-                    </Map>
-                </APIProvider>
+            <HeaderEntry/>
+
+            <div className="contact-area py-3">
+                <div className="container">
+                    <div className="contact-wrapper">
+                        <div className="row">
+                            <div className="col-lg-4">
+                                <div className="contact-content">
+                                    <div className="contact-info">
+                                        <div className="contact-info-icon">
+                                            <i className="fal fa-map-marker-alt"></i>
+                                        </div>
+                                        <div className="contact-info-content">
+                                            <h5>Address</h5>
+                                            <p>Armenian Patriarchate st. 68, Jlm, Israel</p>
+                                        </div>
+                                    </div>
+                                    <div className="contact-info">
+                                        <div className="contact-info-icon">
+                                            <i className="fal fa-phone"></i>
+                                        </div>
+                                        <div className="contact-info-content">
+                                            <h5>Call Us</h5>
+                                            <p>+972 58-602-2015</p>
+                                        </div>
+                                    </div>
+                                    <div className="contact-info">
+                                        <div className="contact-info-icon">
+                                            <i className="fal fa-envelope"></i>
+                                        </div>
+                                        <div className="contact-info-content">
+                                            <h5>Email Us</h5>
+                                            <p>museum@example.com</p>
+                                        </div>
+                                    </div>
+                                    <div className="contact-info">
+                                        <div className="contact-info-icon">
+                                            <i className="fal fa-clock"></i>
+                                        </div>
+                                        <div className="contact-info-content">
+                                            <h5>Open Time</h5>
+                                            <p>Mon - Sat (10.00AM - 03.00PM)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="col-lg-8 align-self-center">
+                                <div className="contact-form">
+                                    <div className="contact-form-header">
+                                        <h2>Get In Touch</h2>
+                                        <p>It is a long established fact that a reader will be distracted by the
+                                            readable
+                                            content of a page randomised words which don't look even slightly when
+                                            looking at its layout. </p>
+                                    </div>
+                                    <form method="post" action="/mozex/assets/php/contact.php" id="contact-form">
+                                        <div className="row">
+                                            <div className="col-md-6">
+                                                <div className="form-group">
+                                                    <input type="text" className="form-control" name="name"
+                                                           placeholder="Your Name" required/>
+                                                </div>
+                                            </div>
+                                            <div className="col-md-6">
+                                                <div className="form-group">
+                                                    <input type="email" className="form-control" name="email"
+                                                           placeholder="Your Email" required/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="form-group">
+                                            <input type="text" className="form-control" name="subject"
+                                                   placeholder="Your Subject" required/>
+                                        </div>
+                                        <div className="form-group">
+                                        <textarea name="message" cols={30} rows={5} className="form-control"
+                                                  placeholder="Write Your Message"></textarea>
+                                        </div>
+                                        <button type="submit" className="theme-btn">Send
+                                            Message <i className="far fa-paper-plane"></i></button>
+                                        <div className="col-md-12 mt-3">
+                                            <div className="form-messege text-success"></div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <SecInfo />
+
+            <div className="map-container" style={{textAlign: 'center', padding: '20px 0'}}>
+                <MuzLocation/>
+            </div>
         </div>
     );
 };

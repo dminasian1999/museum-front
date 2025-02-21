@@ -1,10 +1,13 @@
-@import url("https://fonts.googleapis.com/css2?family=Marcellus&display=swap");
-@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css");
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/*@import 'assets/css/all-fontawesome.min.css';*/
 
+/*body {*/
+/*    font-family: 'Roboto', sans-serif;*/
+/*    font-style: normal;*/
+/*    font-size: 16px;*/
+/*    font-weight: normal;*/
+/*    color: #757F95;*/
+/*    line-height: 1.8;*/
+/*}*/
+/*@import 'assets/css/all-fontawesome.min.css';*/
+/*@import 'assets/css/font-awesome.min.css';*/
 
-body{
-  font-family: "Marcellus", serif;
-}

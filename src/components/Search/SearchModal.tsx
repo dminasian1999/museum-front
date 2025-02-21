@@ -1,6 +1,5 @@
 import React, {useContext, useEffect, useState} from 'react';
 import {useNavigate} from 'react-router-dom';
-import {PostT} from '../../utils/types';
 import {searchPost} from '../../features/api/postActions';
 import {MuzContext} from "../../utils/context";
 
@@ -9,7 +8,7 @@ interface SearchModalProps {
     onClose: () => void;
 }
 
-const SearchModal: React.FC<SearchModalProps> = ({ open, onClose }) => {
+const SearchModal: React.FC<SearchModalProps> = ({open, onClose}) => {
     const [searchQuery, setSearchQuery] = useState('');
     // const [searchResults, setSearchResults] = useState<PostT[]>([]);
     const [loading, setLoading] = useState(false);
@@ -39,7 +38,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ open, onClose }) => {
         setError(null);
 
         try {
-            const results = await searchPost('title', true, {title:searchQuery});
+            const results = await searchPost('title', true, {title: searchQuery});
             setSearchResults(results);
         } catch (err) {
             console.error('Search Error:', err);
@@ -60,7 +59,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ open, onClose }) => {
             role="dialog"
             aria-labelledby="search-modal-title"
             aria-hidden={!open}
-            style={{ backgroundColor: 'rgba(0, 0, 0, 0.5)' }}
+            style={{backgroundColor: 'rgba(0, 0, 0, 0.5)'}}
             onClick={onClose} // Close modal when clicking on the backdrop
         >
             <div
@@ -97,7 +96,7 @@ const SearchModal: React.FC<SearchModalProps> = ({ open, onClose }) => {
                             <button
                                 className="btn btn-outline-primary w-100 rounded-pill"
                                 onClick={() => {
-                                    nav(`/search`);
+                                    nav(`/blog`);
                                     onClose();
                                 }}
                             >

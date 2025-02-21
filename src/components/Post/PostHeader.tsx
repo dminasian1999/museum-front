@@ -2,13 +2,13 @@ import React, {useContext, useState} from 'react';
 import {defaultPic} from "../../utils/constants";
 import {MuzContext} from "../../utils/context";
 import {useAppSelector} from "../../app/hooks";
-import {deletePost, updatePost} from "../../features/api/postActions";
+import {deletePost} from "../../features/api/postActions";
 import {PostT} from "../../utils/types";
 import {useNavigate, useParams} from "react-router-dom";
 import MuiModal from "../ModalMui";
 
 const PostHeader = ({post, setPost}: { post: PostT, setPost: any }) => {
-    const { isEditing, setIsEditing} = useContext(MuzContext);
+    const {isEditing, setIsEditing} = useContext(MuzContext);
     const user = useAppSelector((state) => state.user.profile);
     const token = useAppSelector((state) => state.token);
     const {id} = useParams<{ id: string }>();
@@ -47,7 +47,7 @@ const PostHeader = ({post, setPost}: { post: PostT, setPost: any }) => {
     };
     const handleEdit = async () => {
         setIsEditing(true);
-        navigate(`/post/details/${post.id}`)
+        navigate(`/post/edit/${post.id}`)
     };
 
 
@@ -71,7 +71,7 @@ const PostHeader = ({post, setPost}: { post: PostT, setPost: any }) => {
                     <div className="d-flex justify-content-between align-items-center px-5">
                         <div>
                             <div className="btn btn-light btn-lg me-2"
-                                onClick={handleEdit}
+                                 onClick={handleEdit}
                             >
 
                                 {isEditing ? "Cancel" : "Edit"}

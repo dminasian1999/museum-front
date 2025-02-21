@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {Link, useNavigate} from 'react-router-dom';
 import {Spinner} from 'react-bootstrap';
-import {TextField, Button, InputAdornment, IconButton} from '@mui/material';
+import {Button, IconButton, InputAdornment, TextField} from '@mui/material';
 import {Visibility, VisibilityOff} from "@mui/icons-material";
 import {useAppDispatch, useAppSelector} from "../../app/hooks";
 import {registerUser} from "../../features/api/accountActions";
@@ -101,15 +101,8 @@ const Register = () => {
                                     />
                                 </div>
 
-                                <div className="form-check d-flex justify-content-center mb-4">
-                                    <TextField className="form-check-input me-2 p-0" type="checkbox" value=""
-                                               id="form2Example33"/>
-                                    {/*<label className="form-check-label fs-6 text-dark fw-light text-capitalize" htmlFor="form2Example33">*/}
-                                    Subscribe to our newsletter
-                                    {/*</label>*/}
-                                </div>
-
-                                <Button type="submit" className="btn btn-primary btn-block mb-4"  variant={"contained"} disabled={loading}>
+                                <Button type="submit" className="btn btn-primary btn-block mb-4" variant={"contained"}
+                                        disabled={loading}>
                                     {loading ? <Spinner animation="border" size="sm"/> : 'Sign up'}
                                 </Button>
 
@@ -118,7 +111,7 @@ const Register = () => {
 
                                 <hr/>
                                 <div className="modal-footer">
-                                    Already have an account?
+                                    <p className="mx-1">Already have an account?</p>
                                     <Link to="/login"> Sign in</Link>
                                 </div>
                             </form>

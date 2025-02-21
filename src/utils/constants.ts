@@ -1,4 +1,4 @@
-import {InfoCardT, NavItemT} from "./types";
+import {NavItemT} from "./types";
 import enterancPic from "../images/enterance.jpg";
 import aboutMuseum from "../images/logo2.jpg";
 import secAboutUsPic from "../images/img3.jpg";
@@ -20,24 +20,32 @@ import TextilesClothing from "../images/categ/TextilesClothing.webp";
 import VesselsDishes from "../images/categ/VesselsDishes2.webp";
 import location from "../icons/location.png";
 import degrees360 from "../icons/360-degrees.png";
-import houres from "../icons/houres.png";
+import houres from "../assets/icons/houres.png";
+import auth1 from "../assets/img/authority/01.png";
+import auth2 from "../assets/img/authority/02.png";
+import logo from "../assets/icons/logo.png";
 
+
+export const logoBrand = logo;
+export const authorities = [
+    {name: "Fr Arshak", role: "Director", pic: auth1},
+    {name: "Tzoghig Karakashian", role: "Manager", pic: auth2},
+]
 
 export const categories = [
-    { cat: "Events And Exhibitions", pic: eventExhibition },
-    { cat: "Architecture And Decoration", pic: architectureDecoration },
-    { cat: "Books And Writings", pic: ArtsoftheBook },
-    { cat: "Jewellery And Finery", pic: JewelleryFinery },
-    { cat: "Drawings And Paintings", pic: DrawingsAndPaintings },
-    { cat: "Coins And Medals", pic: CoinsMedals },
-    { cat: "Monuments And Objects of Worship", pic: MonumentsObjectsWorship },
-    { cat: "Tools And Instruments", pic: ToolsInstruments },
-    { cat: "Sculptures", pic: Sculptures },
-    { cat: "Textiles And Clothing", pic: TextilesClothing },
-    { cat: "Vessels And Dishes", pic: VesselsDishes },
+    {cat: "Events And Exhibitions", pic: eventExhibition},
+    {cat: "Architecture And Decoration", pic: architectureDecoration},
+    {cat: "Books And Writings", pic: ArtsoftheBook},
+    {cat: "Jewellery And Finery", pic: JewelleryFinery},
+    {cat: "Drawings And Paintings", pic: DrawingsAndPaintings},
+    {cat: "Coins And Medals", pic: CoinsMedals},
+    {cat: "Monuments And Objects of Worship", pic: MonumentsObjectsWorship},
+    {cat: "Tools And Instruments", pic: ToolsInstruments},
+    {cat: "Sculptures", pic: Sculptures},
+    {cat: "Textiles And Cloths", pic: TextilesClothing},
+    {cat: "Vessels And Dishes", pic: VesselsDishes},
     // { cat: "Other", pic: null }
 ];
-
 
 
 export const POST_FIELDS = [
@@ -56,10 +64,11 @@ export const POST_FIELDS = [
 
 export const navItems: NavItemT[] = [
     {title: 'Home', route: 'home'},
+    {title: 'Blog', route: 'blog'},
     {title: 'Collections', route: 'collections'},
-    {title: 'Gallery', route: 'gallery'},
+    {title: 'Events', route: 'events'},
     {title: 'About', route: 'about'},
-    {title: 'Contact', route: 'contact'}
+    {title: 'Contact', route: 'contact'},
 ];
 
 export let calendarIcon = calendar;
@@ -101,16 +110,16 @@ export const baseUrlBlog = "http://localhost:8080/museum/blog";
 export const createToken = (login: string, password: string) => `Basic ${window.btoa(login + ':' + password)}`
 
 
-export const infoCards: InfoCardT[] = [
+export const infoCards = [
     {
         logo: location,
-        title: 'Find Location',
+        title: 'Location',
         subtitle: 'Armenian patriarchate st., Jerusalem Old-City, Israel',
         btn: {title: 'Our Venue', route: `contact`}
     },
     {
         logo: houres,
-        title: 'Open Hours',
+        title: 'Opening  Hours',
         subtitle: 'Daily: 9.30 AM–6.00 PM Sunday And Holidays: Closed',
         btn: {title: 'Our Events', route: `events`}
     },

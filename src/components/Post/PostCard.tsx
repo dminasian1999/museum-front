@@ -1,16 +1,16 @@
-import React, { useContext } from "react";
-import { FaRegComments } from "react-icons/fa";
-import { Link, useNavigate } from "react-router-dom";
-import { PostT } from "../../utils/types";
-import { MuzContext } from "../../utils/context";
-import { defaultPic } from "../../utils/constants";
+import React, {useContext} from "react";
+import {FaRegComments} from "react-icons/fa";
+import {Link, useNavigate} from "react-router-dom";
+import {PostT} from "../../utils/types";
+import {MuzContext} from "../../utils/context";
+import {defaultPic} from "../../utils/constants";
 
 interface PostCardProps {
     post: PostT;
 }
 
-const PostCard: React.FC<PostCardProps> = ({ post }) => {
-    const { members, setCommentFocused, filterVertical, isGridView } =
+const PostCard: React.FC<PostCardProps> = ({post}) => {
+    const {members, setCommentFocused, filterVertical, isGridView} =
         useContext(MuzContext);
     const navigate = useNavigate();
 
@@ -26,7 +26,7 @@ const PostCard: React.FC<PostCardProps> = ({ post }) => {
 
     // Render Grid View
     const renderGridView = () => (
-        <div className={`${filterVertical ? "col-md-3" : "col-md-4"}`}>
+        <div className={`${filterVertical ? "col-md-3" : "col-md-4"} col-sm-6`} style={{height: "200px"}}>
             <div className="card hover-effect shadow-lg overflow-hidden h-100">
                 {/* Image Section */}
                 <div className="position-relative overflow-hidden">
@@ -50,7 +50,7 @@ const PostCard: React.FC<PostCardProps> = ({ post }) => {
                     <Link
                         to={`/post/${post.id}`}
                         className="btn btn-outline-primary rounded-pill align-self-start mt-auto"
-                        style={{ fontSize: "2.5vh" }}
+                        style={{fontSize: "2.5vh"}}
                     >
                         Read More
                     </Link>
@@ -66,7 +66,7 @@ const PostCard: React.FC<PostCardProps> = ({ post }) => {
                                 navigate(`/post/${post.id}`);
                             }}
                         >
-                            <FaRegComments />
+                            <FaRegComments/>
                         </button>
                         <div className="avatar-group d-flex">
                             {post.comments?.slice(0, 3).map((comment, index) => {
@@ -77,7 +77,7 @@ const PostCard: React.FC<PostCardProps> = ({ post }) => {
                                         alt={user.firstName || user.lastName || user.login}
                                         src={user.avatar || defaultPic}
                                         className="rounded-circle"
-                                        style={{ width: "24px", height: "24px" }}
+                                        style={{width: "24px", height: "24px"}}
                                     />
                                 ) : null;
                             })}
@@ -133,7 +133,7 @@ const PostCard: React.FC<PostCardProps> = ({ post }) => {
                                         navigate(`/post/${post.id}`);
                                     }}
                                 >
-                                    <FaRegComments />
+                                    <FaRegComments/>
                                 </button>
                                 <small className="text-muted">
                                     {post.comments && post.comments?.length > 0

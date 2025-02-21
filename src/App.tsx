@@ -2,12 +2,11 @@ import React, {useEffect, useState} from 'react';
 import './App.css';
 import {useAppDispatch, useAppSelector} from "./app/hooks";
 import {MuzContext} from "./utils/context";
-import {PostT, QueryT, UserProfile} from "./utils/types";
+import {PostT, UserProfile} from "./utils/types";
 import Main from "./components/Main";
-import {fetchAllUsers} from "./features/api/accountActions";
 import Header from "./components/Header";
-import Footer from "./components/Footer";
-import {fetchPosts, searchPost} from "./features/api/postActions";
+import Footer1 from "./components/Footer1";
+import {searchPost} from "./features/api/postActions";
 
 function App() {
     const dispatch = useAppDispatch();
@@ -24,26 +23,27 @@ function App() {
     useEffect(() => {
         // fetchPosts().then(setPosts).catch(console.error);
         // fetchPosts().then(setPosts).catch(console.error);
-        fetchAllUsers().then(setMembers).catch(console.error);
-         // fetchPosts().then(searchResults).catch(console.error);
-       // searchPost('title', true, {}).then(setSearchResults).catch(console.error);
+        // fetchAllUsers().then(setMembers).catch(console.error);
+        // fetchPosts().then(searchResults).catch(console.error);
+        searchPost('dateFrom', true, {}).then(setSearchResults).catch(console.error);
     }, []);
 
     return (
         <div className="container-fluid">
-            <MuzContext.Provider value={{commentFocused, setCommentFocused,
-                members,setMembers,
-                filterVertical,setFilterVertical,
-                isGridView,setIsGridView,
-                isSideBarOpen,setIsSideBarOpen,
+            <MuzContext.Provider value={{
+                commentFocused, setCommentFocused,
+                members, setMembers,
+                filterVertical, setFilterVertical,
+                isGridView, setIsGridView,
+                isSideBarOpen, setIsSideBarOpen,
                 isEditing, setIsEditing,
-                searchResults,setSearchResults
+                searchResults, setSearchResults
             }}>
                 <Header/>
                 <Main/>
             </MuzContext.Provider>
 
-            <Footer/>
+            <Footer1/>
         </div>
     );
 }
