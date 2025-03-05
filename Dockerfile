@@ -1,4 +1,4 @@
-FROM ubuntu:latest
-LABEL authors="LENOVO"
+FROM nginx:stable-alpine-slim
 
-ENTRYPOINT ["top", "-b"]
+COPY build /usr/share/nginx/html
+

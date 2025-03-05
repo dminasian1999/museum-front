@@ -1,5 +1,4 @@
 import React, {useContext} from "react";
-import {FaRegComments} from "react-icons/fa";
 import {Link, useNavigate} from "react-router-dom";
 import {PostT} from "../../utils/types";
 import {MuzContext} from "../../utils/context";
@@ -66,7 +65,7 @@ const PostCard: React.FC<PostCardProps> = ({post}) => {
                                 navigate(`/post/${post.id}`);
                             }}
                         >
-                            <FaRegComments/>
+                            <span className="fa fa-comment"></span>
                         </button>
                         <div className="avatar-group d-flex">
                             {post.comments?.slice(0, 3).map((comment, index) => {
@@ -133,7 +132,7 @@ const PostCard: React.FC<PostCardProps> = ({post}) => {
                                         navigate(`/post/${post.id}`);
                                     }}
                                 >
-                                    <FaRegComments/>
+                                    <span className="fa fa-comment"></span>
                                 </button>
                                 <small className="text-muted">
                                     {post.comments && post.comments?.length > 0

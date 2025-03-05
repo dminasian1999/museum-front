@@ -17,6 +17,7 @@ import TermsOfService from "./TermsOfService";
 import Faqs from "./Faqs";
 import SearchPage from "./Search/SearchPage";
 import NavEvents from "./Paths/NavEvents";
+import ErrorPage from './ErrorPage';
 
 const Main = () => {
     const token = useAppSelector(state => state.token)
@@ -44,7 +45,7 @@ const Main = () => {
                 <Route path={'/login'} element={token ? <Navigate to={'/profile'}/> : <Login/>}></Route>
                 <Route path={'/register'} element={token ? <Navigate to={'/profile'}/> : <Register/>}></Route>
 
-                {/*<Route path={'*'} element={<ErrorPage message={""}/>}/>*/}
+                <Route path={'*'} element={<ErrorPage message={""}/>}/>
                 {[`/post/edit`, `/post/edit/:id`].map(path =>
                     // <Route key={path} path={path} element={<CrBlog/>}/>)}
                     <Route key={path}
