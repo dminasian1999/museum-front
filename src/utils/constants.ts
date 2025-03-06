@@ -105,8 +105,12 @@ export const supportLinks = [
     {title: "FAQ", route: "#"},
 ];
 
-export const baseUrl = "http://localhost:8080/museum";
-export const baseUrlBlog = "http://localhost:8080/museum/blog";
+// export const baseUrl = "http://localhost:8080/museum";
+export const baseUrl = "https://museum-back-gnxf.onrender.com/museum";
+// export const baseUrl = "https://localhost:216.24.60.0/24/museum";
+// export const baseUrlBlog = "http://localhost:8080/museum/blog";
+export const baseUrlBlog = "https://museum-back-gnxf.onrender.com/museum/blog";
+// export const baseUrlBlog = "https://localhost:216.24.60.0/24/museum/blog";
 export const createToken = (login: string, password: string) => `Basic ${window.btoa(login + ':' + password)}`
 
 
