@@ -2,11 +2,6 @@ import React, {useContext, useState} from 'react';
 import {MuzContext} from "../../utils/context";
 import {searchPost} from "../../features/api/postActions";
 
-interface SearchBarProps {
-    query: string
-    setQuery: (value: string) => void;
-}
-
 const SearchPMInput = () => {
     const [searchValue, setSearchValue] = useState('');
     const {setSearchResults} = useContext(MuzContext);
@@ -14,7 +9,6 @@ const SearchPMInput = () => {
     const handleSearchClick = () => {
         searchPost("title", true, {title: searchValue})
             .then(setSearchResults);
-
     };
 
 

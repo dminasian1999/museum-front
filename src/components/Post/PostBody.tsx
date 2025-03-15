@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {defaultPic} from "../../utils/constants";
 import ModalPic from "../ModalPic";
-import calendarIcon from "../../icons/calendar.png";
+import calendarIcon from "../../assets/icons/calendar.png";
 import {PostT} from "../../utils/types";
 import {useAppSelector} from "../../app/hooks";
 import {useNavigate, useParams} from "react-router-dom";
@@ -28,10 +28,14 @@ const PostBody = ({post}: { post: PostT }) => {
     return (
         <div className="card-body">
             {errorMessage && <p className="text-danger text-center">{errorMessage}</p>}
-            <section className="post-main p-5 bg-secondary-subtle clearfix">
+            <section className="post-main p-1 bg-secondary-subtle clearfix"
+            >
                 {/* Image Section */}
-                <div className="float-end w-50 ms-2 mb-2 zoomable">
+                <div className="float-end col-md-6  col-12 ms-2 mb-2 zoomable"
+                >
                     <img
+                        style={{cursor: "pointer"}}
+
                         className="w-100 rounded"
                         src={defaultPic}
                         alt="Post"
@@ -52,6 +56,8 @@ const PostBody = ({post}: { post: PostT }) => {
                             {post.gallery?.map((img, index) => (
                                 <SwiperSlide key={index}>
                                     <img
+                                        style={{cursor: "pointer"}}
+
                                         height={100}
                                         className="w-100 rounded shadow-lg object-fit-cover"
                                         src={img}
@@ -75,7 +81,7 @@ const PostBody = ({post}: { post: PostT }) => {
                 </div>
 
                 {/* Rest of your component remains the same */}
-                <h1 className="title text-center text-danger-emphasis">{post.title}</h1>
+                <h1 className="title text-center text-danger-emphasis text-uppercase">{post.title}</h1>
                 <div className="detail-item gap-5 mb-2 text-center">
                     {post.category}
                 </div>
@@ -92,7 +98,7 @@ const PostBody = ({post}: { post: PostT }) => {
                     {formatDate(post.dateTo)}
                 </div>
                 <hr/>
-                <p className="ls-widest mb-4">{post.description}</p>
+                <p className="ls-widest m-2">{post.description}</p>
                 <hr/>
                 <div className="details-section border-top pt-4 d-flex flex-column">
                     {post.creator && (

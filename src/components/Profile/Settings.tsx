@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
-import { Button } from 'react-bootstrap';
-import EditUser from "./EditUser";
+import {useState} from "react";
+import {Button, Card} from "react-bootstrap";
 import ChangePassword from "./ChangePassword";
+import EditUser from "./EditUser";
 import {UpdateMode} from "../../utils/types";
 
-const Settings = () => {
+const SettingsNew = () => {
     const [updateMode, setUpdateMode] = useState(UpdateMode.default);
 
     const close = () => {
@@ -12,29 +12,35 @@ const Settings = () => {
     };
 
     return (
-        <div className="settings-container p-4">
-            <h3 className="text-primary mb-4">Settings</h3>
-
-            {updateMode === UpdateMode.default ? (
-                <>
-                    <Button variant="outline-secondary" onClick={() => setUpdateMode(UpdateMode.editUser)} className="w-100 mb-3">
-                        Edit Profile
-                    </Button>
-                    {/*<Button variant="outline-secondary" onClick={() => setUpdateMode(UpdateMode.editAddress)} className="w-100 mb-3">*/}
-                    {/*    Edit Address*/}
-                    {/*</Button>*/}
-                    <Button variant="outline-primary" onClick={() => setUpdateMode(UpdateMode.changePassword)} className="w-100">
-                        Change Password
-                    </Button>
-                </>
-            ) : (
-                <>
-                    {updateMode === UpdateMode.editUser && <EditUser close={close} />}
-                    {updateMode === UpdateMode.changePassword && <ChangePassword close={close} />}
-                </>
-            )}
-        </div>
+        <Card className="shadow-sm">
+            <Card.Header className="bg-primary text-white">Settings</Card.Header>
+            <Card.Body>
+                {updateMode === UpdateMode.default ? (
+                    <>
+                        <Button
+                            variant="outline-secondary"
+                            onClick={() => setUpdateMode(UpdateMode.editUser)}
+                            className="w-100 mb-3"
+                        >
+                            Edit Account
+                        </Button>
+                        <Button
+                            variant="outline-primary"
+                            onClick={() => setUpdateMode(UpdateMode.changePassword)}
+                            className="w-100"
+                        >
+                            Change Password
+                        </Button>
+                    </>
+                ) : (
+                    <>
+                        {updateMode === UpdateMode.editUser && <EditUser close={close}/>}
+                        {updateMode === UpdateMode.changePassword && <ChangePassword close={close}/>}
+                    </>
+                )}
+            </Card.Body>
+        </Card>
     );
 };
 
-export default Settings;
+export default SettingsNew;

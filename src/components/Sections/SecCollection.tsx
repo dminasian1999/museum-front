@@ -1,11 +1,7 @@
-import {useContext} from "react";
-import {Link, useNavigate} from "react-router-dom";
-import {MuzContext} from "../../utils/context";
+import {Link} from "react-router-dom";
 import {categories} from "../../utils/constants";
 
 const SecCollection = () => {
-    const nav = useNavigate();
-    const {setSearchResults} = useContext(MuzContext);
 
     return (
         <div className="about-area py-120">
@@ -34,11 +30,11 @@ const SecCollection = () => {
                                     ))}
                                 </ul>
                             </div>
-                            <Link to={`/collections`} className="theme-btn mt-4">Discover More <i
-                                className="far fa-arrow-right"></i></Link>
+                            <Link to={`/collections`} className="theme-btn m-4">Discover More <i
+                                className="far fa-arrow-right m-4"></i></Link>
                         </div>
                     </div>
-                    <div className="col-lg-6  d-flex align-items-center justify-content-center">
+                    <div className="col-lg-6 p-5 d-flex align-items-center justify-content-center">
                         <div className="about-left m-3">
                             <div className="about-img">
 
@@ -51,8 +47,6 @@ const SecCollection = () => {
                 </div>
             </div>
         </div>
-
-
     );
 };
 

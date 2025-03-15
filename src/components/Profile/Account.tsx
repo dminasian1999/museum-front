@@ -7,8 +7,8 @@ import Members from "./Members";
 import {deleteUser} from "../../features/slices/userSlice";
 import {useAppDispatch, useAppSelector} from "../../app/hooks";
 import {deleteToken} from "../../features/slices/tokenSlice";
-import PostTable1 from "./PostTable1";
-import SettingsNew from "./SettingsNewComponent";
+import PostTable1 from "./PostTable";
+import SettingsNew from "./Settings";
 
 const Account = () => {
     const user = useAppSelector((state) => state.user.profile);

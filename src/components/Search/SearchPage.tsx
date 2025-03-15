@@ -11,27 +11,11 @@ const SearchPage = () => {
     const [field, setField] = useState('title');
     const [asc, setAsc] = useState(true);
     const [query, setQuery] = useState({} as QueryT);
-
     const {filterVertical, isSideBarOpen, setSearchResults} = useContext(MuzContext);
-    // const [searchResults, setSearchResults] = useState<PostT[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const navigate = useNavigate();
 
-    const highlightMatches = (text: string, query: string) => {
-        if (!query) return text;
-
-        const regex = new RegExp(`(${query})`, 'gi');
-        return text.split(regex).map((part, index) =>
-            part.toLowerCase() === query.toLowerCase() ? (
-                <span key={index} className="highlighted-match">
-                    {part}
-                </span>
-            ) : (
-                <span key={index}>{part}</span>
-            )
-        );
-    };
 
     const fetchResults = () => {
         setLoading(true);
@@ -61,10 +45,9 @@ const SearchPage = () => {
                 >
                     <SearchPSideBar/>
                 </div>
-
-                {/* Main Content */}
-                <div className={`mainBar ${filterVertical ? 'col-md-11' : 'col-md-9'}`}
-                ><SearchPMain/></div>
+                <div className={`mainBar ${filterVertical ? 'col-md-11' : 'col-md-9'}`}>
+                    <SearchPMain/>
+                </div>
             </div>
         </div>
     );

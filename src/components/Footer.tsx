@@ -1,129 +1,101 @@
-import React, { useState } from "react";
-import { contactInfo, infoLinks, supportLinks } from "../utils/constants";
-
-import { Button, TextField } from "@mui/material";
+import {logoBrand} from "../utils/constants";
 
 const Footer = () => {
-    const [isInfoOpen, setIsInfoOpen] = useState(false);
-    const [isSupportOpen, setIsSupportOpen] = useState(false);
-    const [email, setEmail] = useState("");
-
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        // Handle email submission logic here
-    };
-
     return (
-        <div>
-            <footer className="row p-5 bg-dark text-light text-opacity-75">
-                {/* Newsletter Section */}
-                <form className="col-lg-3 col-md-6 mb-4" onSubmit={handleSubmit}>
-                    <h4 className="fs-4 text-center">OUR NEWSLETTER</h4>
-                    <div className="subscribe py-3">
-                        <p className="mt-4 opacity-75">
-                            Get updates on special discounts.
-                        </p>
-                        <TextField
-                            className="form-control mt-3 px-3 text-bg-secondary border-danger"
-                            placeholder="Email..."
-                            required
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                        />
-                        <Button
-                            type="submit"
-                            className="mt-3 w-100 text-bg-danger"
-                        >
-                            SEND MESSAGE
-                        </Button>
+        <footer className="footer-area">
+            <div className="footer-widget">
+                <div className="row px-5 footer-widget-wrapper pt-100 pb-70">
+                    <div className="col-md-6 col-lg-4">
+                        <div className="footer-widget-box about-us">
+                            <a href="#" className="footer-logo">
+                                <img src={logoBrand} alt=""/>
+                            </a>
+                            <p className="mb-3">
+                                We are many variations of passages available but the majority have suffered
+                                alteration
+                                in some form by injected humour words believable.
+                            </p>
+                            <ul className="footer-contact">
+                                <li><a href="tel:+972585011021"><i className="far fa-phone"></i>+972 - 585 - 011 -
+                                    021</a>
+                                </li>
+                                <li><i className="far fa-map-marker-alt"></i>Armenian Patriarchate st. 68, Jlm,
+                                    Israel
+                                </li>
+                                <li><a href="mailto:dev.davidmin@gmail.com"><i
+                                    className="far fa-envelope"></i>dev.davidmin@gmail.com</a></li>
+                            </ul>
+                        </div>
                     </div>
-                </form>
-
-                {/* Welcome Section */}
-                <div className="col-lg-3 col-md-6 mb-4">
-                    <h4 className="fs-5">Welcome to the Leading Museum of Modern Art.</h4>
-                    <div className="contact-info p-3">
-                        {contactInfo.map((info, index) => (
-                            <div key={index} className="d-flex align-items-center mb-2">
-                                <img height={20} src={info.icon} alt={info.text} />
-                                <span className="p-2">{info.text}</span>
+                    <div className="col-md-6 col-lg-2">
+                        <div className="footer-widget-box list">
+                            <h4 className="footer-widget-title">Quick Links</h4>
+                            <ul className="footer-list">
+                                <li><a href="/about"><i className="fas fa-caret-right"></i> About Us</a></li>
+                                <li><a href="/faqs"><i className="fas fa-caret-right"></i> FAQ's</a></li>
+                                <li><a href="/terms"><i className="fas fa-caret-right"></i> Terms Of Service</a></li>
+                                <li><a href="/privacy"><i className="fas fa-caret-right"></i> Privacy policy</a></li>
+                                <li><a href="/collections/Events And Exhibitions"><i
+                                    className="fas fa-caret-right"></i> Our Events</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div className="col-md-6 col-lg-3">
+                        <div className="footer-widget-box list">
+                            <h4 className="footer-widget-title">Opening Time</h4>
+                            <div className="footer-newsletter">
+                                <ul className="opening-hour">
+                                    <li><i className="far fa-clock"></i> Open Day <span>Mon - Sat</span></li>
+                                    <li><i className="far fa-clock"></i> Museum Open <span>10.00 AM</span></li>
+                                    <li><i className="far fa-clock"></i> Exhibits Start <span>10.30 AM</span></li>
+                                    <li><i className="far fa-clock"></i> Exhibits Close <span>04.30 PM</span></li>
+                                    <li><i className="far fa-clock"></i> Museum Close <span>05.30 PM</span></li>
+                                    <li><i className="far fa-clock"></i> Off Day <span>Sunday</span></li>
+                                </ul>
                             </div>
-                        ))}
+                        </div>
+                    </div>
+                    <div className="col-md-6 col-lg-3">
+                        <div className="footer-widget-box list">
+                            <h4 className="footer-widget-title">Newsletter</h4>
+                            <div className="footer-newsletter">
+                                <p>Subscribe Our Newsletter To Get Latest Update And News</p>
+                                <div className="subscribe-form">
+                                    <form action="#">
+                                        <input type="email" className="form-control" placeholder="Your Email"/>
+                                        <button className="theme-btn" type="submit">
+                                            Subscribe Now <i className="far fa-paper-plane"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
+            </div>
+            <div className="copyright">
+                <div className="container">
+                    <div className="row">
+                        <div className="col-md-6 align-self-center">
+                            <p className="copyright-text">
+                                &copy; Copyright <span id="date"></span>2025 Museum All Rights
+                                Reserved.
+                            </p>
+                        </div>
+                        <div className="col-md-6 align-self-center">
+                            <ul className="footer-social">
+                                <li><a href="#"><i className="fab fa-facebook-f"></i></a></li>
+                                <li><a href="#"><i className="fab fa-twitter"></i></a></li>
+                                <li><a href="#"><i className="fab fa-linkedin-in"></i></a></li>
+                                <li><a href="#"><i className="fab fa-youtube"></i></a></li>
+                            </ul>
+                        </div>
 
-                {/* Information Links Section */}
-                <div className="col-lg-3 col-md-6 mb-4">
-                    <Button
-                        className="btn border-0 text-light opacity-75 d-lg-none"
-                        onClick={() => setIsInfoOpen(!isInfoOpen)}
-                        aria-expanded={isInfoOpen}
-                    >
-                        INFORMATION {isInfoOpen ? "▲" : "▼"}
-                    </Button>
-                    <div className={`d-lg-block ${isInfoOpen ? "" : "d-none"}`}>
-                        <h4 className="footer-title d-none d-lg-block">INFORMATION</h4>
-                        <ul className="list-unstyled p-3">
-                            {infoLinks.map((link, index) => (
-                                <li key={index}>
-                                    <a className="text-opacity-75 text-light hover:text-danger" href={link.route}>
-                                        {link.title}
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
                     </div>
                 </div>
+            </div>
+        </footer>
 
-                {/* Support Links Section */}
-                <div className="col-lg-3 col-md-6 mb-4">
-                    <Button
-                        className="btn border-0 text-light opacity-75 d-lg-none"
-                        onClick={() => setIsSupportOpen(!isSupportOpen)}
-                        aria-expanded={isSupportOpen}
-                    >
-                        SUPPORT {isSupportOpen ? "▲" : "▼"}
-                    </Button>
-                    <div className={`d-lg-block ${isSupportOpen ? "" : "d-none"}`}>
-                        <h4 className="footer-title d-none d-lg-block">SUPPORT</h4>
-                        <ul className="list-unstyled p-3">
-                            {supportLinks.map((link, index) => (
-                                <li key={index}>
-                                    <a className="text-opacity-75 text-light hover:text-danger" href={link.route}>
-                                        {link.title}
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </div>
-
-                {/* Social Media & Copyright Section */}
-                <div className="text-center mt-5">
-                    <div className="mb-4">
-                        <a href="https://www.facebook.com/yourmuseum" className="me-3 text-light" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                            <i className="fab fa-facebook hover:text-danger"></i>
-                        </a>
-                        <a href="https://www.google.com/" className="me-3 text-light" target="_blank" rel="noopener noreferrer" aria-label="Google">
-                            <i className="fab fa-google hover:text-danger"></i>
-                        </a>
-                        <a href="https://www.instagram.com/yourmuseum" className="me-3 text-light" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                            <i className="fab fa-instagram hover:text-danger"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/yourmuseum" className="me-3 text-light" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                            <i className="fab fa-linkedin hover:text-danger"></i>
-                        </a>
-                        <a href="https://github.com/yourmuseum" className="text-light" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                            <i className="fab fa-github hover:text-danger"></i>
-                        </a>
-                    </div>
-
-                    <div className="bg-black bg-opacity-25 p-2">
-                        <p>© 2024 Museum. All rights reserved.</p>
-                    </div>
-                </div>
-            </footer>
-        </div>
     );
 };
 

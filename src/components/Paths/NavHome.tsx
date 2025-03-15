@@ -10,14 +10,7 @@ import SecCollection from "../Sections/SecCollection";
 const NavHome = () => {
     return (
         <div className="bg-light">
-            {/* Hero Carousel */}
-            {/*<section className="mb-5" style={{*/}
-            {/*    // backgroundImage: "url('/images/hero-bg.jpg')",*/}
-            {/*    backgroundSize: "cover",*/}
-            {/*    backgroundPosition: "center"*/}
-            {/*}}>*/}
-            <SecSlider/>
-            {/*</section>*/}
+            <SecSlider gallery={[]}/>
             <SecFeature/>
             <SecAbout/>
             <MuzMap/>

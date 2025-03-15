@@ -7,11 +7,8 @@ const SecInfo = () => {
         <section className="container py-5 text-center">
             <div className="row">
                 {infoCards.map((item) => (
-                    <div
-                        key={item.title}
-                        className="col-md-4  col-sm-4"
-                        // className="col-md-4  col-sm-4"
-                    ><InfoCard item={item}/>
+                    <div className="col-sm-6 col-md-4 mb-4" key={item.title}>
+                        <InfoCard item={item}/>
                     </div>
                 ))}
             </div>

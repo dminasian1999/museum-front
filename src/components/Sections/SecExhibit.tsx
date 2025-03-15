@@ -5,17 +5,14 @@ import {searchPost} from "../../features/api/postActions";
 import {Link} from "react-router-dom";
 
 const SecExhibit = () => {
-
-
     const {searchResults, setSearchResults} = useContext(MuzContext);
+    const formatDate = (date: string | undefined) =>
+        date && new Date(date).toLocaleDateString("en-US");
+
 
     useEffect(() => {
         searchPost('dateFrom', true, {}).then(setSearchResults).catch(console.error);
-
-
     }, []);
-    const formatDate = (date: string | undefined) =>
-        date && new Date(date).toLocaleDateString("en-US");
 
     return (
         <div className="exhibition-area py-120">
@@ -29,7 +26,6 @@ const SecExhibit = () => {
                     </div>
                 </div>
                 <div className="row">
-
                     {searchResults[0] && <div className="col-md-6 col-lg-4">
                         <Link to={`/post/${searchResults[0].id}`} className="exhibition-item">
                             <div className="exhibition-item">
@@ -99,9 +95,7 @@ const SecExhibit = () => {
                                 </div>
                             </div>
                         </Link>
-
                     </div>}
-
                 </div>
             </div>
         </div>

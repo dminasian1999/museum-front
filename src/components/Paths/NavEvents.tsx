@@ -2,7 +2,7 @@ import React, {useContext, useEffect, useState} from 'react';
 import {MuzContext} from "../../utils/context";
 import {useParams} from "react-router-dom";
 import {searchPost} from "../../features/api/postActions";
-import PostCard1 from "../Post/PostCard1";
+import PostCard1 from "../Post/PostCard";
 import HeaderEntry from "../HeaderEntry";
 import ViewToggle from "../Navigation/ViewToggle";
 import SearchPMInput from "../Search/SearchPMInput";
@@ -37,7 +37,6 @@ const NavEvents = () => {
         }
     }, [category]);
 
-    // Calculate pagination values
     const totalPosts = searchResults.length;
     const totalPages = Math.ceil(totalPosts / postsPerPage);
     const indexOfLastPost = currentPage * postsPerPage;
@@ -86,7 +85,6 @@ const NavEvents = () => {
                             ))}
                         </div>
 
-                        {/* Pagination with arrows */}
                         {totalPages > 1 && (
                             <nav aria-label="Search results pagination">
                                 <ul className="pagination">
@@ -162,8 +160,6 @@ const NavEvents = () => {
                             </nav>
                         )}
                     </>
-
-
                 )}
             </div>
         </div>

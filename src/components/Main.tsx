@@ -21,10 +21,8 @@ import ErrorPage from './ErrorPage';
 
 const Main = () => {
     const token = useAppSelector(state => state.token)
-
     return (
         <main>
-            {/*<DashboardLayout>*/}
             <Routes>
                 {[`/`, `/${navItems[0].route}`].map(path =>
                     <Route key={path} path={path} element={<NavHome/>}/>)}
@@ -33,38 +31,20 @@ const Main = () => {
                 <Route path={`/${navItems[3].route}`} element={<NavEvents/>}/>
                 <Route path={`/${navItems[4].route}`} element={<NavAboutUs/>}/>
                 <Route path={`/${navItems[5].route}`} element={<NavContactUs/>}/>
-
-
                 <Route path={`/post/:id`} element={<PostPage/>}/>
                 <Route path={`/collections/:category`} element={<SearchPMain/>}/>
-                {/*<Route path={`/post/new`} element={<PostDetails/>}/>*/}
-                {/*<Route path={`/post/details`} element={token ? <PostDetails/> : <Navigate to={'/login'}/>}></Route>*/}
-                {/*<Route path={`/post/details/:id`} element={token ? <PostDetails/> : <Navigate to={'/login'}/>}></Route>*/}
-
-
                 <Route path={'/login'} element={token ? <Navigate to={'/profile'}/> : <Login/>}></Route>
                 <Route path={'/register'} element={token ? <Navigate to={'/profile'}/> : <Register/>}></Route>
-
                 <Route path={'*'} element={<ErrorPage message={""}/>}/>
                 {[`/post/edit`, `/post/edit/:id`].map(path =>
-                    // <Route key={path} path={path} element={<CrBlog/>}/>)}
-                    <Route key={path}
-                           path={path}
-                           element={<PostEdit/>}/>)}
-
+                    <Route key={path} path={path} element={<PostEdit/>}/>)}
                 <Route path={'/profile'} element={token ? <Account/> : <Navigate to={"/login"}/>}></Route>
-                {/*<Route path="/profile" element={token ? <Profile /> : <Login onClose={() => {} }/>}/>*/}
                 <Route path={`/privacy`} element={<PrivacyPolicy/>}/>
                 <Route path={`/terms`} element={<TermsOfService/>}/>
                 <Route path={`/faqs`} element={<Faqs/>}/>
-
             </Routes>
-
-            {/*</DashboardLayout>*/}
         </main>
-
     )
-
 }
 
 export default Main;

@@ -1,0 +1,10 @@
+.bgImage {
+    height: 400px;
+    background-size: cover;
+    background-position: center;
+}
+
+.cardCustom {
+    margin-top: -300px;
+    backdrop-filter: blur(5px);
+}

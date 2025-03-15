@@ -9,8 +9,6 @@ import {PostT} from "../../utils/types";
 import CustomMultiSelect from "./CustomMultiSelect";
 import ImageUpload from "./ImageUpload";
 
-// EXAMPLE: You can use an icon library (e.g., Bootstrap Icons) if desired.
-// import { BsCardText, BsCalendar3, BsLayers, BsImages } from "react-icons/bs";
 
 const PostEdit: React.FC = () => {
     const {id = ""} = useParams();

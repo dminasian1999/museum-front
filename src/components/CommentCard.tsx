@@ -132,8 +132,6 @@ const CommentCard = ({post}: { post: PostT }) => {
                             </li>
                         ))}
                 </ul>
-
-                {/* View More Button */}
                 {comments.length > visibleComments && (
                     <button className="btn btn-link text-primary p-0" onClick={handleViewMore}>
                         View More

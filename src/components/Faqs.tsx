@@ -86,7 +86,6 @@ const Faqs = () => {
                     </div>
                 </div>
             </div>
-
         </div>
     );
 };

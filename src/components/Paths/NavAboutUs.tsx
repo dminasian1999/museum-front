@@ -9,14 +9,12 @@ const NavAboutUs = () => {
         <div>
             <HeaderEntry/>
             <SecInfo/>
-            <section className="post-main px-5  clearfix">
-                {/* Image Section */}
-                <div className="float-end w-50  mb-1 ms-1 zoomable about-lef">
+            <section className="post-main px-1  clearfix">
+                <div className="col-md-6 float-end mb-1 ms-1 zoomable about-lef">
                     <img className="w-100 rounded about-img-1"
                          src={defaultPic}
                          alt="Post"/>
                 </div>
-                {/* Title */}
                 <h1 className="site-title text-center ">Armenian Convent</h1>
                 <hr/>
                 <p className="ls-widest  about-text">The Armenian Convent in Jerusalem is a significant religious
@@ -34,10 +32,9 @@ const NavAboutUs = () => {
                     trial. The current church, built in the 12th century and restored in 1286, features Khatchkars
                     (Armenian crosses) on its walls. The convent also houses the Armenian Sisters of the monastery.
                 </p>
-                {/*<hr/>*/}
             </section>
-            <section className="post-main px-5 bclearfix">
-                <div className="float-start w-25  mb-1 me-3 zoomable ">
+            <section className="post-main px-1 bclearfix">
+                <div className="float-start w-50  mb-1 me-3 zoomable ">
                     <img className="w-100 rounded about-img-1"
                          src={defaultPic}
                          alt="Post"/>
@@ -77,9 +74,9 @@ const NavAboutUs = () => {
 
                 </p>
             </section>
-            <section className="post-main px-5 bclearfix">
+            <section className="post-main px-1 bclearfix">
                 {/* Image Section */}
-                <div className="float-end w-25  mb-1 ms-3 zoomable ">
+                <div className="float-end w-50  mb-1 ms-3 zoomable ">
                     <img className="w-100 rounded about-img-1"
                          src={defaultPic}
                          alt="Post"/>

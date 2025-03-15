@@ -8,12 +8,7 @@ const SecAbout = () => {
                 <div className="row">
                     <div className="col-lg-6  d-flex align-items-center justify-content-center">
                         <div className="about-left m-3">
-                            {/*<div className="about-img">*/}
-
-
                             <img className="about-img-1" src={secAboutMuseum.pic} alt=""/>
-                            {/*<img className="about-img-2" src={secAboutMuseum.pic} alt=""/>*/}
-                            {/*</div>*/}
                         </div>
                     </div>
                     <div className="col-lg-6">
@@ -42,8 +37,8 @@ const SecAbout = () => {
                                     </li>
                                 </ul>
                             </div>
-                            <Link to={`/about`} className="theme-btn mt-4">Discover More <i
-                                className="far fa-arrow-right"></i></Link>
+                            <Link to={`/about`} className="theme-btn m-4">Discover More <i
+                                className="far fa-arrow-right mt-4"></i></Link>
                         </div>
                     </div>
                 </div>

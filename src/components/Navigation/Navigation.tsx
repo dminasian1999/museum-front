@@ -17,9 +17,6 @@ import {
 
 import MenuIcon from "@mui/icons-material/Menu";
 import SearchIcon from "@mui/icons-material/Search";
-
-import {deleteUser} from "../../features/slices/userSlice";
-import {deleteToken} from "../../features/slices/tokenSlice";
 import ScrollTopButton from "./ScrollTopButton";
 import NavDrawer from "./NavDrawer";
 import UserMenu from "./UserMenu";
@@ -30,15 +27,9 @@ import {logoBrand, navItems} from "../../utils/constants";
 const Navigation = () => {
     const dispatch = useAppDispatch();
     const token = useAppSelector((state) => state.token);
-    const user = useAppSelector((state) => state.user.profile);
-
     const navigate = useNavigate();
     const {pathname} = useLocation();
-
-    // States
     const [mobileOpen, setMobileOpen] = useState(false);
-    const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
-    // const [searchQuery, setSearchQuery] = useState("");
     const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null);
     const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
     const [showAppBar, setShowAppBar] = useState(true);
@@ -81,13 +72,6 @@ const Navigation = () => {
         setAnchorElUser(event.currentTarget);
     const handleCloseUserMenu = () => setAnchorElUser(null);
     const handleClickLogout = () => setLogoutConfirmOpen(true);
-    const confirmLogout = () => {
-        dispatch(deleteUser());
-        dispatch(deleteToken());
-        setLogoutConfirmOpen(false);
-        handleCloseUserMenu();
-    };
-    const cancelLogout = () => setLogoutConfirmOpen(false);
     const toggleTheme = () => setThemeMode((prev) => (prev === "light" ? "dark" : "light"));
 
     return (

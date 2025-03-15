@@ -1,13 +1,11 @@
 import React, {useContext, useEffect, useState} from 'react';
-// import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-// import { faMinus, faPlus, faTrash } from '@fortawesome/free-solid-svg-icons';
 import {Modal} from 'react-bootstrap';
 import {useAppDispatch, useAppSelector} from "../../app/hooks";
 import {MuzContext} from "../../utils/context";
 import {addRole, fetchAllUsers, removeRole, removeUser} from "../../features/api/accountActions";
 
 const Members = () => {
-    const { members, setMembers } = useContext(MuzContext);
+    const {members, setMembers} = useContext(MuzContext);
     const [showModal, setShowModal] = useState(false);
     const [modalAction, setModalAction] = useState<(() => void) | null>(null);
     const [modalMessage, setModalMessage] = useState("");
@@ -82,32 +80,20 @@ const Members = () => {
                                 <button
                                     className="btn btn-outline-primary btn-sm me-2"
                                     onClick={() => handleAddRole(m.login)}
-                                    title="Add Role"
-                                >
+                                    title="Add Role">
                                     <div className={"fa fa-plus"}></div>
-                                    {/*<FontAwesomeIcon icon={faPlus} />*/}
                                 </button>
-
-                                {/* Remove Role */}
                                 <button
                                     className="btn btn-outline-warning btn-sm me-2"
                                     onClick={() => handleRemoveRole(m.login)}
-                                    title="Remove Role"
-                                >
+                                    title="Remove Role">
                                     <div className={"fa fa-minus"}></div>
-
-                                    {/*<FontAwesomeIcon icon={faMinus} />*/}
                                 </button>
-
-                                {/* Delete User */}
                                 <button
                                     className="btn btn-outline-danger btn-sm"
                                     onClick={() => handleDeleteUser(m.login)}
-                                    title="Delete User"
-                                >
+                                    title="Delete User">
                                     <div className={"fa fa-trash"}></div>
-
-                                    {/*<FontAwesomeIcon icon={faTrash} />*/}
                                 </button>
                             </td>
                         </tr>
@@ -116,7 +102,6 @@ const Members = () => {
                 </table>
             </div>
 
-            {/* Confirmation Modal */}
             <Modal show={showModal} onHide={() => setShowModal(false)} centered>
                 <Modal.Header closeButton>
                     <Modal.Title>Confirm Action</Modal.Title>

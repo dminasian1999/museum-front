@@ -1,15 +1,12 @@
-import React, {useContext, useEffect, useState} from 'react';
+import React, {useContext, useState} from 'react';
 import {Button, Checkbox, FormControl, InputLabel, ListItemText, MenuItem, Select, TextField,} from "@mui/material";
 import {MuzContext} from "../../utils/context";
 import {allMaterials, categories} from "../../utils/constants";
-import {PostT, QueryT} from "../../utils/types";
+import {QueryT} from "../../utils/types";
 import {searchPost} from "../../features/api/postActions";
-import searchPMResults from "./SearchPMResults";
 
 const SearchPSBFull = () => {
         const {filterVertical, setFilterVertical} = useContext(MuzContext);
-
-        // Individual States for Form Fields
         const [dateFrom, setDateFrom] = useState('');
         const [dateTo, setDateTo] = useState('');
         const [category, setCategory] = useState('');
@@ -18,7 +15,7 @@ const SearchPSBFull = () => {
         const [creator, setCreator] = useState('');
         const [errorMessage, setErrorMessage] = useState<string | null>(null);
         const {searchResults, setSearchResults} = useContext(MuzContext);
-        const [num,setNum]=useState(0);
+        const [num, setNum] = useState(0);
 
         const handleApplyFilter = async () => {
             const query: QueryT = {
@@ -31,21 +28,6 @@ const SearchPSBFull = () => {
             searchPost("title", true, query).then(setSearchResults);
         };
 
-
-        const handleChange = (e: any) => {
-
-            e.preventDefault()
-            const query: QueryT = {
-                dateFrom,
-                dateTo,
-                category,
-                provenance,
-                materials,
-            };
-            searchPost("title", true, query).then(setSearchResults);
-
-
-        }
         const handleCancelFilters = () => {
             setDateFrom('');
             setDateTo('');
@@ -161,7 +143,6 @@ const SearchPSBFull = () => {
                             {`Cancel`}
                         </Button>
                     </div>
-
                     {errorMessage && <p className="text-danger mt-3">{errorMessage}</p>}
                 </div>
             </div>

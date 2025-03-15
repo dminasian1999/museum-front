@@ -1,7 +1,7 @@
 import React from 'react';
 import {Box, Button, Divider, Drawer, MenuItem} from "@mui/material";
 import {Link, useNavigate} from "react-router-dom";
-import logo from "../../icons/logo.png";
+import logo from "../../assets/icons/logo.png";
 import {navItems} from "../../utils/constants";
 
 interface NavDrawerProps {

@@ -60,13 +60,7 @@ const UserMenu: React.FC<UserMenuProps> = ({
             },
         });
     };
-    const handleClickSettings = () => {
 
-    }
-    // const handleClickLogout=()=>{
-    //     dispatch(deleteUser());
-    //     dispatch(deleteToken());
-    // }
     return (
         <>
             <MuiModal
@@ -105,7 +99,6 @@ const UserMenu: React.FC<UserMenuProps> = ({
                             >
                                 My Account
                             </Button>
-                            <Button fullWidth onClick={handleClickSettings}>Settings</Button>
                             <Button color={"error"} fullWidth onClick={handleClickLogout}>Logout</Button>
                         </Box>
                     )}

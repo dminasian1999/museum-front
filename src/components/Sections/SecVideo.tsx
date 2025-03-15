@@ -24,8 +24,7 @@ const SecVideo = () => {
                 justifyContent: "center",
                 alignItems: "center",
                 position: "relative",
-            }}
-        >
+            }}>
             <div className="container">
                 <div className="row align-items-center">
                     <div className="col-lg-12">
@@ -49,12 +48,9 @@ const SecVideo = () => {
                                         justifyContent: "center",
                                         alignItems: "center",
                                         cursor: "pointer",
-                                    }}
-                                >
-                                    <i
-                                        className="fas fa-play"
-                                        style={{color: "#fff", fontSize: "2rem"}}
-                                    ></i>
+                                    }}>
+                                    <i className="fas fa-play"
+                                       style={{color: "#fff", fontSize: "2rem"}}></i>
                                 </button>
                             )}
                             <video
@@ -66,12 +62,10 @@ const SecVideo = () => {
                                     opacity: isPlaying ? 1 : 0,
                                     transition: "opacity 0.5s ease",
                                 }}
-                                onPlay={() => setIsPlaying(true)}
-                            >
+                                onPlay={() => setIsPlaying(true)}>
                                 <source
                                     src="https://cmcterrasanta-eu.s3.amazonaws.com/2022/9cc0d781-6eef-458b-bb2e-3c96d027da06.mp4"
-                                    type="video/mp4"
-                                />
+                                    type="video/mp4"/>
                                 Your browser does not support the video tag.
                             </video>
                         </div>

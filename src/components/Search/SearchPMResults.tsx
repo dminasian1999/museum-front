@@ -2,7 +2,7 @@ import React, {useContext, useEffect, useState} from 'react';
 import {MuzContext} from "../../utils/context";
 import {useParams} from "react-router-dom";
 import {searchPost} from "../../features/api/postActions";
-import PostCard1 from '../Post/PostCard1';
+import PostCard1 from '../Post/PostCard';
 
 const SearchPMResults = () => {
     const {searchResults, setSearchResults} = useContext(MuzContext);
@@ -32,7 +32,6 @@ const SearchPMResults = () => {
         }
     }, [category]);
 
-    // Calculate pagination values
     const totalPosts = searchResults.length;
     const totalPages = Math.ceil(totalPosts / postsPerPage);
     const indexOfLastPost = currentPage * postsPerPage;

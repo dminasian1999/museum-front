@@ -1,6 +1,6 @@
 import React from "react";
-import { useLocation } from "react-router-dom";
-import headerEntryBg from "../images/headerEntryBg.jpg";
+import {useLocation} from "react-router-dom";
+import headerEntryBg from "../assets/images/headerEntryBg.jpg";
 
 const HeaderEntry = () => {
     const pathSegment = useLocation().pathname.split("/")[1];
@@ -9,7 +9,7 @@ const HeaderEntry = () => {
             <img
                 src={headerEntryBg}
                 alt="Header Background"
-                style={{ height: "150px", width: "100%", objectFit: "cover" }}
+                style={{height: "150px", width: "100%", objectFit: "cover"}}
             />
             <p>{pathSegment}</p>
         </div>

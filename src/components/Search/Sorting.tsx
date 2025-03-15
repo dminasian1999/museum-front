@@ -5,14 +5,14 @@ import {QueryT} from "../../utils/types";
 import {searchPost} from "../../features/api/postActions";
 
 const Sorting = () => {
-    const {filterVertical,searchResults,setSearchResults, isSideBarOpen,setIsSideBarOpen} = useContext(MuzContext);
+    const {filterVertical, searchResults, setSearchResults, isSideBarOpen, setIsSideBarOpen} = useContext(MuzContext);
     const [field, setField] = useState('title');
     const [asc, setAsc] = useState(true);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [query, setQuery] = useState({} as QueryT);
 
-    const handleSort = async (sortField:any) => {
+    const handleSort = async (sortField: any) => {
         setField(sortField);
         setAsc(!asc);
         setLoading(true);
@@ -30,22 +30,15 @@ const Sorting = () => {
                             className={`btn btn-sm text-capitalize btn-outline-primary me-2 sorting-button ${
                                 field === fieldN ? 'active-sorting' : ''
                             }`}
-                            onClick={() => {
-                                // if (name === 'rating'){
-                                //
-                                // }
-                                handleSort(fieldN)
-                            }}
+                            onClick={() => handleSort(fieldN)}
                             title={`Sort by ${name}`}
                     >
                         {name}
                         {field === fieldN && (
-                            <svg
-                                width="12"
-                                height="12"
-                                xmlns="http://www.w3.org/2000/svg"
-                                className="ms-1"
-                            >
+                            <svg className="ms-1"
+                                 width="12"
+                                 height="12"
+                                 xmlns="http://www.w3.org/2000/svg">
                                 <path
                                     d={asc ? "M6 2l4 8H2l4-8z" : "M6 10l4-8H2l4 8z"}
                                     fill="currentColor"

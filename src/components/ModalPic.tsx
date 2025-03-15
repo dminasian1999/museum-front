@@ -14,7 +14,6 @@ interface Props {
 }
 
 const ModalPic: React.FC<Props> = ({gallery, active, close}) => {
-    // Find the initial slide index based on the active image
     const initialSlide = gallery.findIndex(img => img === active);
 
     return (
