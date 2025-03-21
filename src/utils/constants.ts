@@ -49,10 +49,10 @@ export const navItems: NavItemT[] = [
     {title: 'Contact', route: 'contact'},
 ];
 
-export const baseUrl = "http://localhost:8080/museum";
-// export const baseUrl = "https://museum-back-gnxf.onrender.com/museum";
-export const baseUrlBlog = "http://localhost:8080/museum/blog";
-// export const baseUrlBlog = "https://museum-back-gnxf.onrender.com/museum/blog";
+// export const baseUrl = "http://localhost:8080/museum";
+export const baseUrl = "https://museum-back-gnxf.onrender.com/museum";
+// export const baseUrlBlog = "http://localhost:8080/museum/blog";
+export const baseUrlBlog = "https://museum-back-gnxf.onrender.com/museum/blog";
 export const createToken = (login: string, password: string) => `Basic ${window.btoa(login + ':' + password)}`
 
 export const infoCards = [
