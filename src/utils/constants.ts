@@ -15,8 +15,8 @@ import VesselsDishes from "../assets/images/categ/VesselsDishes2.webp";
 import location from "../assets/icons/location.png";
 import degrees360 from "../assets/icons/360-degrees.png";
 import houres from "../assets/icons/houres.png";
-import auth1 from "../assets/img/authority/01.png";
-import auth2 from "../assets/img/authority/02.png";
+import auth1 from "../assets/images/authority/01.png";
+import auth2 from "../assets/images/authority/02.png";
 import logo from "../assets/icons/logo.png";
 
 export const logoBrand = logo;
