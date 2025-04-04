@@ -4,19 +4,27 @@ import {PostT, UserProfile} from "./types";
 
 export const MuzContext = createContext({
     commentFocused: false,
-    setCommentFocused: (focused: boolean) => {},
+    setCommentFocused: (focused: boolean) => {
+    },
     members: [] as UserProfile[], // Default empty array
-    setMembers: (mms: UserProfile[]) => {},
+    setMembers: (mms: UserProfile[]) => {
+    },
     filterVertical: false,
-    setFilterVertical: (e: boolean) => {},
+    setFilterVertical: (e: boolean) => {
+    },
     isGridView: false,
-    setIsGridView: (e: boolean) => {},
+    setIsGridView: (e: boolean) => {
+    },
     isSideBarOpen: false,
-    setIsSideBarOpen: (e: boolean) => {},
+    setIsSideBarOpen: (e: boolean) => {
+    },
     isEditing: false,
-    setIsEditing: (e: boolean) => {},
+    setIsEditing: (e: boolean) => {
+    },
     searchResults: [] as PostT[], // Default empty array
-    setSearchResults: (res: PostT[]) => {},
+    setSearchResults: (res: PostT[]) => {
+    },
 
 });
+
 

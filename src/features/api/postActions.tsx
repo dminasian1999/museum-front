@@ -24,6 +24,30 @@ export const getPostById = async (postId: string) => {
 };
 
 
+export const uploadFiles = async (files: File[], token: string) => {
+    const formData = new FormData();
+
+    // Append each file using the same key: "files"
+    for (const file of files) {
+        formData.append("files", file); // multiple entries for the same key
+    }
+
+    const response = await fetch(`${baseUrlBlog}/post/file/upload`, {
+        method: "POST",
+        body: formData, // ✅ don't set Content-Type
+        headers: {
+            // "Content-Type": "application/json",
+            "Authorization": token,
+        },
+    });
+
+    if (!response.ok) {
+        throw new Error("Upload failed");
+    }
+
+    return await response.json(); // should be a list of uploaded file URLs
+};
+
 export const addPost = async (login: string, token: string, newPost: NewPostT) => {
     const response = await fetch(`${baseUrlBlog}/post/${login}`, {
         method: 'POST',

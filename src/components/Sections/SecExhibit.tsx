@@ -30,7 +30,7 @@ const SecExhibit = () => {
                         <Link to={`/post/${searchResults[0].id}`} className="exhibition-item">
                             <div className="exhibition-item">
                                 <div className="exhibition-img">
-                                    <img src={defaultPic} alt="Exhibition"/>
+                                    <img src={searchResults[0].gallery[0] || defaultPic} alt="Exhibition"/>
                                 </div>
                                 <div className="exhibition-content">
                                     <div className="exhibition-meta">Exhibition</div>
@@ -54,7 +54,7 @@ const SecExhibit = () => {
 
                             <div className="exhibition-item mt-lg-5">
                                 <div className="exhibition-img">
-                                    <img src={defaultPic} alt="Exhibition"/>
+                                    <img src={searchResults[1].gallery[0] || defaultPic} alt="Exhibition"/>
                                 </div>
                                 <div className="exhibition-content">
                                     <div className="exhibition-meta">Exhibition</div>
@@ -77,7 +77,7 @@ const SecExhibit = () => {
                         <Link to={`/post/${searchResults[2].id}`} className="exhibition-item">
                             <div className="exhibition-item">
                                 <div className="exhibition-img">
-                                    <img src={defaultPic} alt="Exhibition"/>
+                                    <img src={searchResults[2].gallery[0] || defaultPic} alt="Exhibition"/>
                                 </div>
                                 <div className="exhibition-content">
                                     <div className="exhibition-meta">Exhibition</div>

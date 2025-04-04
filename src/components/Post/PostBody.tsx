@@ -37,7 +37,7 @@ const PostBody = ({post}: { post: PostT }) => {
                         style={{cursor: "pointer"}}
 
                         className="w-100 rounded"
-                        src={defaultPic}
+                        src={post.gallery[1] || defaultPic}
                         alt="Post"
                         onClick={() => {
                             setShowModal(true);
