@@ -16,24 +16,33 @@ const SecAbout = () => {
                             <div className="site-heading mb-3">
                                 <span className="site-title-tagline">About Us</span>
                                 <h3 className="site-title">
-                                    The World's Leading Museum of Histrory
+                                    The History of museum
                                 </h3>
                             </div>
                             <p className="about-text">
-                                There are many variations of passages of Lorem Ipsum available, but the majority have
-                                suffered alteration in some form, by injected humour, or randomised words which don't
-                                look even slightly believable.
+                                The Helen and Edward Mardigian Armenian Museum in Jerusalem is located inside the old
+                                city on the
+                                Armenian Convent Street. When you enter Jaffa gate, follow the street that turns south
+                                (right) and,
+                                after about 5 minutes walk, you’ll find the museum on your left side opposite the
+                                parking lot.
+                                The Armenians
+                                are believed
+                                to have descended from Thracophrygian populations who settled in the region of Urartu
+                                around the
+                                13th century BCE.
+                                became part of the Seleucid Kingdom.
                             </p>
                             <div className="about-list-wrapper">
                                 <ul className="about-list list-unstyled">
                                     <li>
-                                        At vero eos et accusamus et iusto odio
+                                        Historical Transformation
                                     </li>
                                     <li>
-                                        Established fact that a reader will be distracted
+                                        Ancient Armenian Heritage
                                     </li>
                                     <li>
-                                        Sed ut perspiciatis unde omnis iste natus sit
+                                        Origins & Diaspora
                                     </li>
                                 </ul>
                             </div>

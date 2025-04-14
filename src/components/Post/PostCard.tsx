@@ -26,7 +26,7 @@ const PostCard = ({post}: PostCardProps) => {
             <div className="blog-item-img ">
                 <img className={'w-100 object-fit-cover'}
                      height={200}
-                     src={post.gallery?.[0] || defaultPic}
+                     src={post.gallery?.[1] || defaultPic}
                      alt={post.title || "Post Image"}
                 />
             </div>
@@ -91,7 +91,7 @@ const PostCard = ({post}: PostCardProps) => {
             <div className="blog-item-img">
                 <img
                     height={200}
-                    src={post.gallery?.[0] || defaultPic}
+                    src={post.gallery?.[1] || defaultPic}
                     alt={post.title || "Post Image"}
                     className="img-fluid rounded"
                 />

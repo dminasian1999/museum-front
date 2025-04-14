@@ -11,9 +11,7 @@ const Footer = () => {
                                 <img src={logoBrand} alt=""/>
                             </a>
                             <p className="mb-3">
-                                We are many variations of passages available but the majority have suffered
-                                alteration
-                                in some form by injected humour words believable.
+                                Welcome to our museum where every artifact whispers its own timeless story
                             </p>
                             <ul className="footer-contact">
                                 <li><a href="tel:+972585011021"><i className="far fa-phone"></i>+972 - 585 - 011 -
@@ -46,10 +44,10 @@ const Footer = () => {
                             <div className="footer-newsletter">
                                 <ul className="opening-hour">
                                     <li><i className="far fa-clock"></i> Open Day <span>Mon - Sat</span></li>
-                                    <li><i className="far fa-clock"></i> Museum Open <span>10.00 AM</span></li>
-                                    <li><i className="far fa-clock"></i> Exhibits Start <span>10.30 AM</span></li>
-                                    <li><i className="far fa-clock"></i> Exhibits Close <span>04.30 PM</span></li>
-                                    <li><i className="far fa-clock"></i> Museum Close <span>05.30 PM</span></li>
+                                    <li><i className="far fa-clock"></i> Museum Open <span>09:00 AM</span></li>
+                                    <li><i className="far fa-clock"></i> Exhibits Start <span>10:30 AM</span></li>
+                                    <li><i className="far fa-clock"></i> Exhibits Close <span>16.00 PM</span></li>
+                                    <li><i className="far fa-clock"></i> Museum Close <span>17:00 PM</span></li>
                                     <li><i className="far fa-clock"></i> Off Day <span>Sunday</span></li>
                                 </ul>
                             </div>

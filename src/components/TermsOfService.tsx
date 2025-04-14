@@ -10,122 +10,68 @@ const TermsOfService = () => {
                     <div className="row">
                         <div className="col">
                             <div className="terms-content">
-                                <h3>Our Performance</h3>
+                                <h3>Our Service Commitment</h3>
                                 <p>
-                                    Sed ac sollicitudin ipsum. Vivamus vulputate, enim sit amet aliquet lacinia, ex
-                                    mauris
-                                    aliquam elit, vel pharetra augue arcu ultricies magna. Suspendisse justo erat,
-                                    dignissim
-                                    ut imperdiet ut, convallis vitae urna. Vivamus tincidunt lacinia metus sed suscipit.
-                                    Phasellus luctus rhoncus mauris ut euismod. Aliquam elementum malesuada erat, vitae
-                                    bibendum ex rutrum eget. Mauris sed nunc mauris. Curabitur semper sed justo a
-                                    pellentesque. In hac habitasse platea dictumst. Mauris semper volutpat iaculis.
-                                    Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia
-                                    curae;
-                                    Curabitur consectetur dignissim nulla id ornare. Praesent placerat dolor vitae
-                                    tellus
-                                    lacinia, a malesuada est sodales. Praesent at consectetur sem, sed scelerisque arcu.
-                                    Maecenas malesuada lorem id sagittis scelerisque. In hac habitasse platea dictumst.
+                                    Every detail of our operation is crafted to deliver exceptional performance. Our
+                                    dedicated team ensures that our services remain reliable, efficient, and
+                                    customer-focused at all times.
                                 </p>
                             </div>
                             <div className="terms-content">
-                                <h3>Cookie</h3>
+                                <h3>Cookie Usage</h3>
                                 <p>
-                                    Pellentesque sit amet nulla facilisis, lobortis ex at, consequat diam. Pellentesque
-                                    sed
-                                    dui lorem. Aliquam vel euismod nunc. Nulla facilisi. Donec consectetur faucibus
-                                    rutrum.
-                                    Pellentesque ac ultricies sapien, ac iaculis erat. Vivamus posuere eget nulla sit
-                                    amet
-                                    vehicula. Donec finibus maximus eros, at tincidunt ipsum vestibulum ac. Integer vel
-                                    metus vehicula, consequat velit a, eleifend mi. Curabitur erat mauris, luctus non
-                                    dictum
-                                    vel, fringilla dignissim quam. Phasellus eleifend porta fermentum. Pellentesque
-                                    posuere
-                                    massa vitae odio pulvinar feugiat. Fusce a risus sodales, maximus sapien sit amet,
-                                    pharetra ipsum. Vivamus varius eros ac sapien pulvinar, nec tincidunt dui bibendum.
-                                    Proin consectetur nibh tortor, nec vulputate ex posuere eget.
+                                    To enhance your browsing experience, we use cookies to tailor content, analyze site
+                                    traffic, and improve overall performance. By using our website, you agree to our
+                                    cookie practices.
                                 </p>
                             </div>
                             <div className="terms-content">
-                                <h3>Payments</h3>
+                                <h3>Payment Options</h3>
                                 <p>
-                                    Amet nulla facilisis, lobortis ex at, consequat diam. Pellentesque sed dui lorem.
-                                    Aliquam vel euismod nunc. Nulla facilisi. Donec consectetur faucibus rutrum.
-                                    Pellentesque ac ultricies sapien, ac iaculis erat. Vivamus posuere eget nulla sit
-                                    amet
-                                    vehicula. Donec finibus maximus eros, at tincidunt ipsum vestibulum ac. Integer vel
-                                    metus vehicula, consequat velit a, eleifend mi. Curabitur erat mauris, luctus non
-                                    dictum
-                                    vel, fringilla dignissim quam. Phasellus eleifend porta fermentum. Pellentesque
-                                    posuere
-                                    massa vitae odio pulvinar feugiat. Fusce a risus sodales, maximus sapien sit amet,
-                                    pharetra ipsum. Vivamus varius eros ac sapien pulvinar, nec tincidunt dui bibendum.
-                                    Proin consectetur nibh tortor, nec vulputate ex posuere eget.
+                                    We offer a range of secure payment methods to make your transactions convenient and
+                                    safe. Your privacy is our priority, with every transaction encrypted to meet high
+                                    security standards.
                                 </p>
                             </div>
                             <div className="terms-content">
-                                <h3>Refund Policy</h3>
+                                <h3>Refund & Return Policy</h3>
                                 <p>
-                                    Donec ut vestibulum sem, in faucibus mauris. Nulla et luctus nulla. Vestibulum
-                                    consectetur nisi nec lobortis pretium. Fusce dignissim in sem in bibendum. Vivamus
-                                    fermentum massa et egestas gravida. Suspendisse at vulputate ante, id tempus nunc.
-                                    Curabitur sed dolor a elit ornare commodo. Curabitur blandit enim nulla, ornare
-                                    suscipit
-                                    risus pretium ut. Nullam rhoncus, sem eget dapibus elementum, purus dolor rutrum
-                                    magna,
-                                    nec laoreet odio sapien sit amet erat.
+                                    If you are not completely satisfied with your purchase, we offer a clear refund
+                                    policy to address your concerns. Our process is designed to be fair and swift,
+                                    ensuring that valid requests are resolved efficiently.
                                 </p>
                                 <p>
-                                    Proin non ante purus. Donec ante enim, semper vel mauris at, rutrum blandit mauris.
-                                    Vivamus at ante sit amet leo consequat viverra quis at odio. Proin arcu magna,
-                                    placerat
-                                    sed lorem id, rutrum convallis ante.
-                                </p>
-                                <p>
-                                    Nam venenatis vestibulum mauris ut viverra. Ut porta consequat lorem a ullamcorper.
-                                    In
-                                    et arcu quam. Nunc tristique justo nec lectus ornare placerat. Nulla ut fringilla
-                                    mi.
-                                    Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia
-                                    curae.
+                                    We recommend reviewing our detailed refund instructions and contacting our support
+                                    team for any clarification. Your satisfaction and trust remain our top priorities.
                                 </p>
                             </div>
                             <div className="terms-content">
-                                <h3>Hyperlinking to our Content</h3>
-                                <p>Sed ac sollicitudin ipsum ivamus vulputate enim sit amet aliquet lacinia mauris
-                                    aliquam
-                                    elit:</p>
+                                <h3>Linking Guidelines</h3>
+                                <p>
+                                    We welcome the sharing of our content with proper recognition. Please ensure that
+                                    any links to our material maintain the integrity of the original work and include
+                                    appropriate credit.
+                                </p>
                                 <ul className="terms-list ms-4">
-                                    <li>1. Ut scelerisque hendrerit venenatis</li>
-                                    <li>2. Proin fermentum lacus nec augue blandit placerat</li>
-                                    <li>3. Ut vestibulum elit justo suscipit sem ultricies</li>
-                                    <li>4. Integer fermentum vitae magna in condimentum</li>
-                                    <li>5. Aenean ultrices neque id pellentesque tincidunt</li>
-                                    <li>6. Donec ut vestibulum sem, in faucibus mauris.</li>
+                                    <li>Reproduce the content exactly as provided.</li>
+                                    <li>Include a clear attribution to the source.</li>
+                                    <li>Provide a direct link back to our page.</li>
+                                    <li>Ensure that the context of the original material is preserved.</li>
+                                    <li>Consult us if you require any modifications.</li>
                                 </ul>
                             </div>
                             <div className="terms-content">
-                                <h3>Disclaimer</h3>
+                                <h3>Legal Disclaimer</h3>
                                 <p>
-                                    Donec facilisis consequat nisi. Vivamus euismod at ipsum a gravida. Quisque vitae
-                                    augue
-                                    maximus elit iaculis tincidunt. Quisque dapibus dui non justo iaculis volutpat.
-                                    Phasellus vulputate tempus lorem vitae vehicula. Maecenas interdum venenatis ante,
-                                    scelerisque porta nibh mollis vitae. Curabitur in erat porttitor, imperdiet lectus
-                                    non,
-                                    porttitor odio. Donec efficitur efficitur dapibus. Aenean sit amet tortor id lorem
-                                    ultricies rhoncus. Etiam ornare eros eu commodo vehicula. Curabitur vel enim eget
-                                    velit
-                                    tincidunt viverra eu in risus. Aliquam suscipit tellus eu fermentum facilisis.
-                                    Pellentesque volutpat posuere ligula. Fusce et consequat mi.
+                                    All materials on this website are presented "as is" without any guarantees,
+                                    expressed or implied. We are not responsible for any inaccuracies or errors, and you
+                                    agree to use the information at your own risk.
                                 </p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-
         </div>
     );
 };

@@ -17,9 +17,9 @@ const SecCollection = () => {
                                 </h3>
                             </div>
                             <p className="about-text">
-                                There are many variations of passages of Lorem Ipsum available, but the majority have
-                                suffered alteration in some form, by injected humour, or randomised words which don't
-                                look even slightly believable.
+                                Discover a diverse range of artifacts and treasures that reflect the rich cultural,
+                                artistic, and historical heritage of the Armenian people. Each item tells a unique story
+                                and offers insight into centuries of craftsmanship, faith, and daily life.
                             </p>
                             <div className="about-list-wrapper">
                                 <ul className="about-list list-unstyled d-flex flex-wrap">

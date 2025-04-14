@@ -1,11 +1,19 @@
 import React, {useState} from "react";
+import {baseUrlBlog} from "../../utils/constants";
+import {useAppSelector} from "../../app/hooks";
 
 interface ImageUploadProps {
-    galleryUrls: string[];         // existing S3 URLs
-    galleryFiles: File[];          // new files
+    galleryUrls: string[]; // existing S3 URLs
+    galleryFiles: File[]; // new files
     onRemoveUrl: (url: string) => void;
     onChangeFiles: (files: File[]) => void;
 }
+
+// Helper function to extract file name from S3 URL.
+// const extractFileName = (url: string): string => {
+//     return url.split('/').pop();
+//
+// };
 
 const ImageUpload: React.FC<ImageUploadProps> = ({
                                                      galleryUrls,
@@ -14,6 +22,10 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
                                                      onChangeFiles,
                                                  }) => {
     const [hover, setHover] = useState(false);
+    const token = useAppSelector(state => state.token);
+    // Replace these with your actual API base URL and token
+    // const baseUrlBlog = "https://your-api-url.com";
+    // const token = "your-auth-token";
 
     const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files) {
@@ -26,6 +38,27 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
         const updated = [...galleryFiles];
         updated.splice(index, 1);
         onChangeFiles(updated);
+    };
+
+    // New function to delete an image from S3 via API
+    const handleRemoveUrl = async (url: string) => {
+        try {
+            const fileName = url.split('/').pop();
+            console.log(fileName);
+            const response = await fetch(`${baseUrlBlog}/post/file/delete/${fileName}`, {
+                method: "DELETE",
+                headers: {
+                    Authorization: token,
+                },
+            });
+            if (!response.ok) {
+                throw new Error("Failed to delete file from S3");
+            }
+            // Call the parent callback to update state
+            onRemoveUrl(url);
+        } catch (error) {
+            console.error("Error deleting file:", error);
+        }
     };
 
     return (
@@ -58,7 +91,8 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
                         />
                         <button
                             className="btn btn-danger btn-sm position-absolute top-0 end-0"
-                            onClick={() => onRemoveUrl(img)}
+                            onClick={() => handleRemoveUrl(img)}
+
                             style={{fontSize: "12px", padding: "2px 6px"}}
                         >
                             ×

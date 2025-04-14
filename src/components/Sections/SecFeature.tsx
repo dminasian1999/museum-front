@@ -19,7 +19,7 @@ const SecFeature = () => {
                                         />
                                     </div>
                                     <div className={styles.featureContent}>
-                                        <h4 className="mb-2">{item.title}</h4>
+                                        <h4 className="mb-2 text-light">{item.title}</h4>
                                         <p>{item.subtitle}</p>
                                     </div>
                                 </div>

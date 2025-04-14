@@ -36,7 +36,7 @@ const NavContactUs = () => {
                                         </div>
                                         <div className="contact-info-content">
                                             <h5>Call Us</h5>
-                                            <p>+972 58-602-2015</p>
+                                            <p>+972 52-500-5936</p>
                                         </div>
                                     </div>
                                     <div className="contact-info">
@@ -45,7 +45,7 @@ const NavContactUs = () => {
                                         </div>
                                         <div className="contact-info-content">
                                             <h5>Email Us</h5>
-                                            <p>museum@example.com</p>
+                                            <p>mamjerusalem@gmail.com</p>
                                         </div>
                                     </div>
                                     <div className="contact-info">
@@ -54,7 +54,7 @@ const NavContactUs = () => {
                                         </div>
                                         <div className="contact-info-content">
                                             <h5>Open Time</h5>
-                                            <p>Mon - Sat (10.00AM - 03.00PM)</p>
+                                            <p>Mon - Sat (09:00AM - 17:00PM)</p>
                                         </div>
                                     </div>
                                 </div>

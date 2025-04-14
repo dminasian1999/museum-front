@@ -3,6 +3,8 @@ import HeaderEntry from "../HeaderEntry";
 import {defaultPic} from "../../utils/constants";
 import SecInfo from "../Sections/SecInfo";
 import SecAuthority from "../Sections/SecAuthority";
+import main1 from "../../assets/images/main1.jpg";
+import main2 from "../../assets/images/main2.jpg";
 
 const NavAboutUs = () => {
     return (
@@ -12,7 +14,7 @@ const NavAboutUs = () => {
             <section className="post-main px-1  clearfix">
                 <div className="col-md-6 float-end mb-1 ms-1 zoomable about-lef">
                     <img className="w-100 rounded about-img-1"
-                         src={defaultPic}
+                         src={main1 || defaultPic}
                          alt="Post"/>
                 </div>
                 <h1 className="site-title text-center ">Armenian Convent</h1>
@@ -36,7 +38,7 @@ const NavAboutUs = () => {
             <section className="post-main px-1 bclearfix">
                 <div className="float-start w-50  mb-1 me-3 zoomable ">
                     <img className="w-100 rounded about-img-1"
-                         src={defaultPic}
+                         src={main2 || defaultPic}
                          alt="Post"/>
                 </div>
                 <p className="ls-widest  about-text">
