@@ -91,7 +91,7 @@ const PostCard = ({post}: PostCardProps) => {
             <div className="blog-item-img">
                 <img
                     height={200}
-                    src={post.gallery?.[1] || defaultPic}
+                    src={post.gallery?.[0] || defaultPic}
                     alt={post.title || "Post Image"}
                     className="img-fluid rounded"
                 />
@@ -113,7 +113,7 @@ const PostCard = ({post}: PostCardProps) => {
                         </li>
                     </ul>
                 </div>
-                <h4 className="blog-title text-dark fw-bold">
+                <h4 className="blog-title text-dark fw-bold text-capitalize">
                     <Link to={`/post/${post.id}`} className="text-decoration-none">
                         {post.title || "Untitled Post"}
                     </Link>
@@ -150,7 +150,7 @@ const PostCard = ({post}: PostCardProps) => {
 
                     {/* Content Section */}
                     <div className="col-md-8 d-flex flex-column p-3 blog-item-info">
-                        <h4 className="blog-title">
+                        <h4 className="blog-title text-capitalize">
                             <Link to={`/post/${post.id}`}>{post.title || "Untitled Post"}</Link>
                         </h4>
                         <p className="text-muted mb-2">

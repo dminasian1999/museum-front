@@ -81,7 +81,7 @@ const PostBody = ({post}: { post: PostT }) => {
                 </div>
 
                 {/* Rest of your component remains the same */}
-                <h1 className="title text-center text-danger-emphasis text-uppercase">{post.title}</h1>
+                <h1 className="title text-center text-danger-emphasis  text-capitalize">{post.title}</h1>
                 <div className="detail-item gap-5 mb-2 text-center">
                     {post.category}
                 </div>
