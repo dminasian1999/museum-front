@@ -31,29 +31,9 @@ const PostCard = ({post}: PostCardProps) => {
                 />
             </div>
             <div className="blog-item-info">
-                {/*<div className="blog-item-meta">*/}
-                {/*    <ul>*/}
-                {/*        <li>*/}
-                {/*            <a href="#">*/}
-                {/*                <i className="far fa-user-circle"></i> By{" "}*/}
-                {/*                {post.creator || "Unknown"}*/}
-                {/*            </a>*/}
-                {/*        </li>*/}
-                {/*        <li>*/}
-                {/*            <a href="#">*/}
-                {/*                <i className="far fa-calendar-alt"></i> {formatDate(post.dateCreated)}*/}
-                {/*            </a>*/}
-                {/*        </li>*/}
-                {/*    </ul>*/}
-                {/*</div>*/}
                 <h4 className="blog-title">
-                    <Link to={`/post/${post.id}`}>{post.title || "Untitled Post"}</Link>
+                    <Link className={'text-capitalize'} to={`/post/${post.id}`}>{post.title || "Untitled Post"}</Link>
                 </h4>
-                {/*<p>*/}
-                {/*    {post.description && post.description.length > 150*/}
-                {/*        ? `${post.description.substring(0, 150)}...`*/}
-                {/*        : post.description || "No description available"}*/}
-                {/*</p>*/}
                 <Link
                     to={`/post/${post.id}`}
                     className="blog-btn"
@@ -114,7 +94,7 @@ const PostCard = ({post}: PostCardProps) => {
                     </ul>
                 </div>
                 <h4 className="blog-title text-dark fw-bold text-capitalize">
-                    <Link to={`/post/${post.id}`} className="text-decoration-none">
+                    <Link to={`/post/${post.id}`} className="text-decoration-none text-capitalize">
                         {post.title || "Untitled Post"}
                     </Link>
                 </h4>
@@ -151,7 +131,8 @@ const PostCard = ({post}: PostCardProps) => {
                     {/* Content Section */}
                     <div className="col-md-8 d-flex flex-column p-3 blog-item-info">
                         <h4 className="blog-title text-capitalize">
-                            <Link to={`/post/${post.id}`}>{post.title || "Untitled Post"}</Link>
+                            <Link className={'text-capitalize'}
+                                  to={`/post/${post.id}`}>{post.title || "Untitled Post"}</Link>
                         </h4>
                         <p className="text-muted mb-2">
                             {post.description && post.description.length > 150

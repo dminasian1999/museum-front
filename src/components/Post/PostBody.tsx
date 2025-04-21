@@ -37,7 +37,7 @@ const PostBody = ({post}: { post: PostT }) => {
                         style={{cursor: "pointer"}}
 
                         className="w-100 rounded"
-                        src={post.gallery[1] || defaultPic}
+                        src={post.gallery[0] || defaultPic}
                         alt="Post"
                         onClick={() => {
                             setShowModal(true);
@@ -81,7 +81,7 @@ const PostBody = ({post}: { post: PostT }) => {
                 </div>
 
                 {/* Rest of your component remains the same */}
-                <h1 className="title text-center text-danger-emphasis  text-capitalize">{post.title}</h1>
+                <h1 className="title text-center  text-danger-emphasis    ">{post.title}</h1>
                 <div className="detail-item gap-5 mb-2 text-center">
                     {post.category}
                 </div>
