@@ -60,7 +60,7 @@ const PostTable = () => {
 
     // Render
     return (
-        <div className="mt-5">
+        <div className="mt-5 ">
             <div className="d-flex justify-content-between align-items-center mb-3">
                 <h3 className="text-primary">Posts</h3>
                 <button
@@ -83,68 +83,70 @@ const PostTable = () => {
                 ) : posts.length === 0 ? (
                     <p className="text-muted text-center">No posts available.</p>
                 ) : (
-                    <table className="table table-bordered">
-                        <thead className="table-light">
-                        <tr>
-                            <th>Title</th>
-                            <th>Category</th>
-                            <th>Date Created</th>
-                            <th>Actions</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        {posts.map((post) => (
-                            <tr key={post.id}>
-
-                                <td
-                                    onClick={() => navigate(`/post/${post.id}`)}
-                                    style={{cursor: "pointer"}}
-                                >
-                                    {post.title}
-                                </td>
-                                <td
-                                    onClick={() => navigate(`/post/${post.id}`)}
-                                    style={{cursor: "pointer"}}
-                                >
-                                    {post.category || "N/A"}
-                                </td>
-                                <td
-                                    onClick={() => navigate(`/post/${post.id}`)}
-                                    style={{cursor: "pointer"}}
-                                >
-                                    {post.dateCreated
-                                        ? new Date(post.dateCreated).toLocaleString("en-US", {
-                                            year: "numeric",
-                                            month: "numeric",
-                                            day: "numeric",
-                                            hour: "2-digit",
-                                            minute: "2-digit",
-                                            hour12: false,
-                                        })
-                                        : "N/A"}
-                                </td>
-
-                                <td>
-                                    <button
-                                        className="btn btn-outline-primary me-2"
-                                        onClick={() => handleEdit(post.id)}
-                                    >
-                                        Edit
-                                    </button>
-                                    <button
-                                        className="btn btn-outline-danger"
-                                        onClick={() => {
-                                            setPostToDelete(post);
-                                            setShowDeleteModal(true);
-                                        }}
-                                    >
-                                        Delete
-                                    </button>
-                                </td>
+                    <div className="table-responsive ">
+                        <table className="table table-hover table-bordered">
+                            <thead className="table-light">
+                            <tr>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Date Created</th>
+                                <th>Actions</th>
                             </tr>
-                        ))}
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody>
+                            {posts.map((post) => (
+                                <tr key={post.id}>
+
+                                    <td
+                                        onClick={() => navigate(`/post/${post.id}`)}
+                                        style={{cursor: "pointer"}}
+                                    >
+                                        {post.title}
+                                    </td>
+                                    <td
+                                        onClick={() => navigate(`/post/${post.id}`)}
+                                        style={{cursor: "pointer"}}
+                                    >
+                                        {post.category || "N/A"}
+                                    </td>
+                                    <td
+                                        onClick={() => navigate(`/post/${post.id}`)}
+                                        style={{cursor: "pointer"}}
+                                    >
+                                        {post.dateCreated
+                                            ? new Date(post.dateCreated).toLocaleString("en-US", {
+                                                year: "numeric",
+                                                month: "numeric",
+                                                day: "numeric",
+                                                hour: "2-digit",
+                                                minute: "2-digit",
+                                                hour12: false,
+                                            })
+                                            : "N/A"}
+                                    </td>
+
+                                    <td className="d-flex justify-content-center">
+                                        <button
+                                            className="btn btn-outline-primary me-2"
+                                            onClick={() => handleEdit(post.id)}
+                                        >
+                                            Edit
+                                        </button>
+                                        <button
+                                            className="btn btn-outline-danger"
+                                            onClick={() => {
+                                                setPostToDelete(post);
+                                                setShowDeleteModal(true);
+                                            }}
+                                        >
+                                            Delete
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))}
+                            </tbody>
+                        </table>
+                    </div>
                 )
             }
 
