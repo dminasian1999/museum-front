@@ -1,63 +1,62 @@
+// src/components/ImageUpload.tsx
 import React, {useState} from "react";
 import {baseUrlBlog} from "../../utils/constants";
 import {useAppSelector} from "../../app/hooks";
 
 interface ImageUploadProps {
-    galleryUrls: string[]; // existing S3 URLs
-    galleryFiles: File[]; // new files
-    onRemoveUrl: (url: string) => void;
-    onChangeFiles: (files: File[]) => void;
+    galleryUrls: string[];              // current gallery URLs
+    onChange: (updatedGallery: string[]) => void;
 }
-
-// Helper function to extract file name from S3 URL.
-// const extractFileName = (url: string): string => {
-//     return url.split('/').pop();
-//
-// };
 
 const ImageUpload: React.FC<ImageUploadProps> = ({
                                                      galleryUrls,
-                                                     galleryFiles,
-                                                     onRemoveUrl,
-                                                     onChangeFiles,
+                                                     onChange,
                                                  }) => {
+    const token = useAppSelector((s) => s.token);
     const [hover, setHover] = useState(false);
-    const token = useAppSelector(state => state.token);
-    // Replace these with your actual API base URL and token
-    // const baseUrlBlog = "https://your-api-url.com";
-    // const token = "your-auth-token";
 
-    const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-        if (e.target.files) {
-            const files = Array.from(e.target.files);
-            onChangeFiles([...galleryFiles, ...files]);
+    // 1) Upload immediately
+    const handleFileUpload = async (
+        e: React.ChangeEvent<HTMLInputElement>
+    ) => {
+        if (!e.target.files) return;
+        const files = Array.from(e.target.files);
+        const formData = new FormData();
+        files.forEach((f) => formData.append("files", f));
+
+        try {
+            const res = await fetch(`${baseUrlBlog}/post/file/upload`, {
+                method: "POST",
+                body: formData,
+                headers: {Authorization: token},
+            });
+            if (!res.ok) throw new Error("Upload failed");
+            const urls: string[] = await res.json();
+            onChange([...galleryUrls, ...urls]);
+        } catch (err) {
+            console.error(err);
+            // TODO: surface an error message if you want
         }
     };
 
-    const removeFile = (index: number) => {
-        const updated = [...galleryFiles];
-        updated.splice(index, 1);
-        onChangeFiles(updated);
-    };
+    // 2) Delete immediately
+    const handleRemove = async (url: string) => {
+        const fileName = url.split("/").pop();
+        if (!fileName) return;
 
-    // New function to delete an image from S3 via API
-    const handleRemoveUrl = async (url: string) => {
         try {
-            const fileName = url.split('/').pop();
-            console.log(fileName);
-            const response = await fetch(`${baseUrlBlog}/post/file/delete/${fileName}`, {
-                method: "DELETE",
-                headers: {
-                    Authorization: token,
-                },
-            });
-            if (!response.ok) {
-                throw new Error("Failed to delete file from S3");
-            }
-            // Call the parent callback to update state
-            onRemoveUrl(url);
-        } catch (error) {
-            console.error("Error deleting file:", error);
+            const res = await fetch(
+                `${baseUrlBlog}/post/file/delete/${fileName}`,
+                {
+                    method: "DELETE",
+                    headers: {Authorization: token},
+                }
+            );
+            if (!res.ok) throw new Error("Delete failed");
+            onChange(galleryUrls.filter((u) => u !== url));
+        } catch (err) {
+            console.error(err);
+            // TODO: surface an error message if you want
         }
     };
 
@@ -73,46 +72,38 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
                 onDragEnter={() => setHover(true)}
                 onDragLeave={() => setHover(false)}
             >
-                <input type="file" multiple hidden onChange={handleFileUpload}/>
+                <input
+                    type="file"
+                    multiple
+                    hidden
+                    onChange={handleFileUpload}
+                />
                 <span className="fw-bold">
           Drag & Drop or <u>Click</u> to Upload
         </span>
             </label>
 
             <div className="mt-3 d-flex flex-wrap gap-2 justify-content-center">
-                {/* Existing URLs */}
-                {galleryUrls.map((img, idx) => (
-                    <div key={`url-${idx}`} className="position-relative">
+                {galleryUrls.map((url) => (
+                    <div
+                        key={url}
+                        className="position-relative"
+                        style={{width: 100, height: 100}}
+                    >
                         <img
-                            src={img}
-                            alt={`Uploaded ${idx}`}
+                            src={url}
+                            alt="gallery"
                             className="rounded shadow-sm"
-                            style={{width: "100px", height: "100px", objectFit: "cover"}}
+                            style={{
+                                width: "100%",
+                                height: "100%",
+                                objectFit: "cover",
+                            }}
                         />
                         <button
                             className="btn btn-danger btn-sm position-absolute top-0 end-0"
-                            onClick={() => handleRemoveUrl(img)}
-
-                            style={{fontSize: "12px", padding: "2px 6px"}}
-                        >
-                            ×
-                        </button>
-                    </div>
-                ))}
-
-                {/* New files */}
-                {galleryFiles.map((file, idx) => (
-                    <div key={`file-${idx}`} className="position-relative">
-                        <img
-                            src={URL.createObjectURL(file)}
-                            alt={`New ${idx}`}
-                            className="rounded shadow-sm"
-                            style={{width: "100px", height: "100px", objectFit: "cover"}}
-                        />
-                        <button
-                            className="btn btn-danger btn-sm position-absolute top-0 end-0"
-                            onClick={() => removeFile(idx)}
-                            style={{fontSize: "12px", padding: "2px 6px"}}
+                            style={{fontSize: 12, padding: "2px 6px"}}
+                            onClick={() => handleRemove(url)}
                         >
                             ×
                         </button>

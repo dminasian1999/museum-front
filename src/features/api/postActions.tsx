@@ -62,7 +62,7 @@ export const addPost = async (login: string, token: string, newPost: NewPostT) =
         throw new Error(`Failed to add post: ${response.statusText}`);
     }
 
-    return response.json(); // Parse and return the JSON response
+    return await response.json(); // Parse and return the JSON response
 };
 
 
@@ -78,8 +78,7 @@ export const updatePost = async (login: string, token: string, newPost: PostT) =
     if (!response.ok) {
         throw new Error(`Failed to add post: ${response.statusText}`);
     }
-
-    return response.json();
+    return await response.json();
 };
 
 

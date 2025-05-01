@@ -13,8 +13,9 @@ const Members = () => {
     const dispatch = useAppDispatch();
 
     useEffect(() => {
+
         fetchAllUsers().then(setMembers).catch(console.error);
-    }, [members]);
+    }, []);
 
     const handleActionWithConfirmation = (action: () => void, message: string) => {
         setModalAction(() => action);
