@@ -3519,9 +3519,6 @@ breadcrumb css
 /* ===================
 pagination css
 ====================== */
-.modal-90w {
-    max-width: 90%;
-}
 
 .modal-gallery-swiper {
     --swiper-navigation-color: #fff;
@@ -3549,7 +3546,7 @@ pagination css
     border-radius: 50%;
     width: 40px;
     height: 40px;
-    margin-top: -20px;
+    /*margin-top: -20px;*/
 }
 
 .modal-gallery-swiper .swiper-button-next:after,

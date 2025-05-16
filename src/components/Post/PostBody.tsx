@@ -51,7 +51,7 @@ const PostBody = ({post}: { post: PostT }) => {
                             slidesPerView={3}
                             navigation
                             pagination={{clickable: true}}
-                            className="gallery-swiper p-2"
+                            className="gallery-swiper p2"
                         >
                             {post.gallery?.map((img, index) => (
                                 <SwiperSlide key={index}>

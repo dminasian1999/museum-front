@@ -27,7 +27,7 @@ const ModalPic: React.FC<Props> = ({gallery, active, close}) => {
             <Modal.Header closeButton>
                 {/*<Modal.Title>Gallery Preview</Modal.Title>*/}
             </Modal.Header>
-            <Modal.Body style={{padding: 0, overflow: 'hidden'}}>
+            <Modal.Body style={{padding: 0, margin: 0, overflow: 'hidden'}}>
                 <Swiper
                     modules={[Navigation, Pagination, Keyboard, Zoom]}
                     initialSlide={initialSlide >= 0 ? initialSlide : 0}
@@ -35,8 +35,8 @@ const ModalPic: React.FC<Props> = ({gallery, active, close}) => {
                     pagination={{clickable: true}}
                     keyboard={{enabled: true}}
                     zoom={true}
-                    style={{height: '500px'}}
-                    className="modal-gallery-swiper rounded-bottom-3"
+                    style={{height: '800px'}}
+                    className="modal-gallery-swiper rounded-bottom-3 w-100"
                 >
                     {gallery.map((img, index) => (
                         <SwiperSlide key={index}>
