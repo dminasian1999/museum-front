@@ -143,7 +143,6 @@ const PostCard = ({post}: PostCardProps) => {
                             <Link
                                 to={`/post/${post.id}`}
                                 className="blog-btn"
-                                onClick={() => setCommentFocused(true)}
                             >
                                 Read More <i className="far fa-arrow-right"></i>
                             </Link>
