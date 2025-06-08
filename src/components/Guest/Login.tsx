@@ -25,8 +25,8 @@ const Login = () => {
             return;
         }
 
-        dispatch(fetchUser(createToken(login, password)));
-        navigate(-1);
+        dispatch(fetchUser(createToken(login, password))).then(() => navigate(-1));
+        // navigate(-1);
     };
 
     const handleRememberMeChange = (event: React.ChangeEvent<HTMLInputElement>) => {
