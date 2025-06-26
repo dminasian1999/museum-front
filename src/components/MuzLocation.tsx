@@ -11,6 +11,7 @@ const MuzLocation = () => {
         border: '1px solid #ddd',
     };
     return (
+        
         <APIProvider apiKey={"AIzaSyDWlTX_dCXtkpsd2ep1qpt2Myg5VQbCOeE"}>
             <Map
                 style={mapStyles}

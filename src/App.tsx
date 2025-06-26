@@ -16,11 +16,52 @@ function App() {
     const [isEditing, setIsEditing] = useState(false);
 
     useEffect(() => {
-        searchPost('dateFrom', true, {}).then(setSearchResults).catch(console.error);
+        let activityTimeout: ReturnType<typeof setTimeout>;
+        let interval: ReturnType<typeof setInterval>;
+
+        const handleUserActivity = () => {
+            // User is active: reset inactivity timeout and clear polling interval
+            clearTimeout(activityTimeout);
+            clearInterval(interval);
+
+            // Start a new inactivity timer (5 minutes)
+            activityTimeout = setTimeout(() => {
+                // User has been inactive for 5 minutes
+                // Start polling every 5 minutes
+                interval = setInterval(() => {
+                    searchPost('dateFrom', true, {})
+                        .then(setSearchResults)
+                        .catch(console.error);
+                }, 300000); // 5 minutes
+
+                // Also trigger once immediately when going inactive
+                searchPost('dateFrom', true, {})
+                    .then(setSearchResults)
+                    .catch(console.error);
+
+            }, 300000); // Wait 5 minutes of inactivity before starting
+        };
+
+        // Set up activity listeners
+        window.addEventListener("mousemove", handleUserActivity);
+        window.addEventListener("keydown", handleUserActivity);
+        window.addEventListener("click", handleUserActivity);
+
+        // Trigger initial activity handler on mount
+        handleUserActivity();
+
+        // Cleanup on unmount
+        return () => {
+            clearTimeout(activityTimeout);
+            clearInterval(interval);
+            window.removeEventListener("mousemove", handleUserActivity);
+            window.removeEventListener("keydown", handleUserActivity);
+            window.removeEventListener("click", handleUserActivity);
+        };
     }, []);
 
     return (
-        <div className="container-fluid p-0 m-0 ">
+        <div className="container-fluid p-0 m-0">
             <MuzContext.Provider value={{
                 commentFocused, setCommentFocused,
                 members, setMembers,
