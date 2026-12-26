@@ -1,22 +1,19 @@
 import {NavItemT} from "./types";
-import aboutMuseum from "../assets/images/logo2.jpg";
-import gen from '../assets/images/gen.jpg';
-import eventExhibition from "../assets/images/categ/eventExhibition.webp";
-import architectureDecoration from "../assets/images/categ/ArchitectureDecoration.webp";
-import ArtsoftheBook from "../assets/images/categ/ArtsoftheBook1.webp";
-import JewelleryFinery from "../assets/images/categ/JewelleryFinery1.webp";
-import DrawingsAndPaintings from "../assets/images/categ/DrawingsAndPaintings1.webp";
-import CoinsMedals from "../assets/images/categ/CoinsMedals.webp";
-import MonumentsObjectsWorship from "../assets/images/categ/MonumentsObjectsWorship3.webp";
-import ToolsInstruments from "../assets/images/categ/ToolsInstruments.webp";
-import Sculptures from "../assets/images/categ/Sculptures.webp";
-import TextilesClothing from "../assets/images/categ/TextilesClothing.webp";
-import VesselsDishes from "../assets/images/categ/VesselsDishes2.webp";
-import location from "../assets/icons/location.png";
-import degrees360 from "../assets/icons/360-degrees.png";
-import houres from "../assets/icons/houres.png";
-import auth1 from "../assets/images/authority/01.png";
-import auth2 from "../assets/images/authority/02.png";
+import gen from "../assets/web/atrium.webp";
+export {default as bookArt} from "../assets/web/bookArt.webp";
+import eventExhibition from "../assets/web/eventExhibition.webp";
+import architectureDecoration from "../assets/web/ArchitectureDecoration.webp";
+import ArtsoftheBook from "../assets/web/ArtsoftheBook1.webp";
+import JewelleryFinery from "../assets/web/JewelleryFinery1.webp";
+import DrawingsAndPaintings from "../assets/web/DrawingsAndPaintings1.webp";
+import CoinsMedals from "../assets/web/CoinsMedals.webp";
+import MonumentsObjectsWorship from "../assets/web/MonumentsObjectsWorship3.webp";
+import ToolsInstruments from "../assets/web/ToolsInstruments.webp";
+import Sculptures from "../assets/web/Sculptures.webp";
+import TextilesClothing from "../assets/web/TextilesClothing.webp";
+import VesselsDishes from "../assets/web/VesselsDishes2.webp";
+import auth1 from "../assets/web/director.webp";
+import auth2 from "../assets/web/manager.webp";
 import logo from "../assets/icons/logo.png";
 
 export const logoBrand = logo;
@@ -37,70 +34,37 @@ export const categories = [
     {cat: "Sculptures", pic: Sculptures},
     {cat: "Textiles And Cloths", pic: TextilesClothing},
     {cat: "Vessels And Dishes", pic: VesselsDishes},
-    // { cat: "Other", pic: null }
 ];
 
 export const navItems: NavItemT[] = [
-    {title: 'Home', route: 'home'},
-    {title: 'Blog', route: 'blog'},
+    {title: 'Home', route: ''},
     {title: 'Collections', route: 'collections'},
     {title: 'Events', route: 'events'},
+    {title: 'Blog', route: 'blog'},
     {title: 'About', route: 'about'},
     {title: 'Contact', route: 'contact'},
 ];
 
-// export const baseUrl = "http://localhost:8080/museum";
-export const baseUrl = "https://museum-back-gnxf.onrender.com/museum";
-// export const baseUrlBlog = "http://localhost:8080/museum/blog";
-export const baseUrlBlog = "https://museum-back-gnxf.onrender.com/museum/blog";
-export const createToken = (login: string, password: string) => `Basic ${window.btoa(login + ':' + password)}`
+const defaultApi = import.meta.env.DEV ? "/museum" : "https://museum-back-gnxf.onrender.com/museum";
+export const baseUrl = (import.meta.env.VITE_API_URL || defaultApi).replace(/\/+$/, "");
+export const baseUrlBlog = baseUrl + "/blog";
 
-export const infoCards = [
-    {
-        logo: location,
-        title: 'Location',
-        subtitle: 'Armenian patriarchate st., Jerusalem Old-City, Israel',
-        btn: {title: 'Our Venue', route: `contact`}
-    },
-    {
-        logo: houres,
-        title: 'Opening  Hours',
-        subtitle: 'Daily: 9.30 AM–6.00 PM Sunday And Holidays: Closed',
-        btn: {title: 'Our Events', route: `events`}
-    },
-    {
-        logo: degrees360,
-        title: 'View',
-        subtitle: 'Museum view 360 degree',
-        btn: {title: 'Our Blog', route: `gallery`}
-    },
-];
+export const createToken = (login: string, password: string) => {
+    const bytes = new TextEncoder().encode(login + ":" + password);
+    return "Basic " + btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(""));
+};
 
-export const secAboutMuseum = {
-    pic: aboutMuseum,
-    title: 'Welcome Museum Categories***',
-    text: 'The modern Art Museum is pleased to present a special weekend spotlight on the work of Calvert richard Jones featuring his iconic sculpture duomo calvert richard Jones is a renowned artist who has been at the forefront of the contemporary art scene for decades.\n',
-    categories: [
-        "Paintings",
-        "Sculptures",
-        "Photographs",
-        "Installations",
-        "Drawings",
-        "Conceptual art",
-        "Collages",
-        "Prints",
-        "Multimedia works"
-    ]
-}
+export const visit = {
+    address: "68 Armenian Patriarchate St, Old City, Jerusalem",
+    hours: "Mon–Sat, 9:00 am – 5:00 pm",
+    phone: "+972 52-500-5936",
+    email: "mamjerusalem@gmail.com",
+    directions: "https://www.google.com/maps/dir/?api=1&destination=31.773479,35.229051",
+    tour: "https://my.matterport.com/show/?m=AcbGucPMBXK",
+    film: "https://cmcterrasanta-eu.s3.amazonaws.com/2022/9cc0d781-6eef-458b-bb2e-3c96d027da06.mp4"
+};
 
-export const periodMinute = 10000 * 60 * 30;
 export const defaultPic = gen;
-
-export const sortingFields = [
-    {name: 'title', fieldN: "title"},
-    {name: 'recent', fieldN: "dateCreated"},
-    {name: 'date', fieldN: "dateFrom"},
-];
 
 export const allMaterials = [
     "Wood",
@@ -127,4 +91,3 @@ export const allMaterials = [
     "Bamboo",
     "Porcelain",
 ];
-

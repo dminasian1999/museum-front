@@ -1,133 +1,51 @@
-import React, {useState} from 'react';
-import {Avatar, Box, Button, IconButton} from "@mui/material";
-import {useNavigate} from "react-router-dom";
-import {deleteUser} from "../../features/slices/userSlice";
-import {deleteToken} from "../../features/slices/tokenSlice";
-import {useAppDispatch, useAppSelector} from "../../app/hooks";
-import MuiModal from "../ModalMui";
+import {useEffect, useRef, useState} from 'react';
+import {ChevronDown} from 'lucide-react';
+import {Link, useLocation} from 'react-router-dom';
+import {useAppDispatch, useAppSelector} from '../../app/hooks';
+import {signOut} from '../../features/slices/userSlice';
+import '../Guest/account.css';
 
-interface UserMenuProps {
-    // user: { firstName?: string };
-    // token: string | null;
-    anchorElUser: HTMLElement | null;
-    handleOpenUserMenu: (event: React.MouseEvent<HTMLElement>) => void;
-    handleCloseUserMenu: () => void;
-    // handleClickLogout: () => void;
-}
-
-const UserMenu: React.FC<UserMenuProps> = ({
-                                               // user,
-                                               // token,
-                                               anchorElUser,
-                                               handleOpenUserMenu,
-                                               handleCloseUserMenu,
-                                               // handleClickLgout,
-                                           }) => {
-    const navigate = useNavigate();
+export default function UserMenu() {
+    const [open, setOpen] = useState(false);
+    const menu = useRef<HTMLDivElement>(null);
+    const trigger = useRef<HTMLButtonElement>(null);
     const dispatch = useAppDispatch();
-    const token = useAppSelector((state) => state.token);
-    const user = useAppSelector((state) => state.user.profile);
-    const [modalData, setModalData] = useState({
-        isOpen: false,
-        title: "",
-        message: "",
-        onConfirm: () => {
-        },
-        onCancel: () => {
-        },
-    });
+    const token = useAppSelector(state => state.token);
+    const {pathname} = useLocation();
 
-    const handleClickLogout = async () => {
-        setModalData({
-            isOpen: true,
-            title: "Delete Confirmation",
-            message: "Are you sure you want to delete this post?",
-            onConfirm: async () => {
-                // setLoading(true);
-                try {
-                    dispatch(deleteUser());
-                    dispatch(deleteToken());
-                    setModalData({...modalData, isOpen: false});
-                    // navigate("/profile");
-                } catch {
-                    // setErrorMessage("Failed to delete the post");
-                } finally {
-                    // setLoading(false);
-                }
-            },
-            onCancel: () => {
-                setModalData({...modalData, isOpen: false});
-            },
-        });
-    };
+    useEffect(() => setOpen(false), [pathname, token]);
+    useEffect(() => {
+        if (!open) return;
+        function closeOutside(event: PointerEvent | FocusEvent) {
+            if (!menu.current?.contains(event.target as Node)) setOpen(false);
+        }
+        function escape(event: KeyboardEvent) {
+            if (event.key === 'Escape') {
+                setOpen(false);
+                trigger.current?.focus();
+            }
+        }
+        document.addEventListener('pointerdown', closeOutside);
+        document.addEventListener('focusin', closeOutside);
+        document.addEventListener('keydown', escape);
+        return () => {
+            document.removeEventListener('pointerdown', closeOutside);
+            document.removeEventListener('focusin', closeOutside);
+            document.removeEventListener('keydown', escape);
+        };
+    }, [open]);
 
+    if (!token) return <Link className="account-link" to="/login">Sign in</Link>;
     return (
-        <>
-            <MuiModal
-                isOpen={modalData.isOpen}
-                title={modalData.title}
-                message={modalData.message}
-                onConfirm={modalData.onConfirm}
-                onCancel={modalData.onCancel}/>
-            {token ? (
-                <Box sx={{flexGrow: 0, ml: 2}}>
-                    <IconButton onClick={handleOpenUserMenu} sx={{p: 0, cursor: "pointer"}}>
-                        <Avatar
-                            alt={user?.firstName || "Profile"}
-                            sx={{bgcolor: "transparent", color: "error.main"}}
-                        />
-                    </IconButton>
-                    {anchorElUser && (
-                        <Box
-                            sx={{
-                                position: "absolute",
-                                top: 64,
-                                right: 0,
-                                bgcolor: "background.paper",
-                                boxShadow: 1,
-                                borderRadius: 1,
-                                p: 1,
-                            }}
-                            onMouseLeave={handleCloseUserMenu}
-                        >
-                            <Button
-                                fullWidth
-                                onClick={() => {
-                                    navigate("/profile");
-                                    handleCloseUserMenu();
-                                }}
-                            >
-                                My Account
-                            </Button>
-                            <Button color={"error"} fullWidth onClick={handleClickLogout}>Logout</Button>
-                        </Box>
-                    )}
-                </Box>
-            ) : (
-                <Box sx={{display: {xs: "none", md: "flex"}, gap: 1, py: 2}}>
-                    <Button variant="outlined" color="error" onClick={() => navigate("/login")}>
-                        Login
-                    </Button>
-                    <Button variant="contained" color="error" onClick={() => navigate("/register")}>
-                        Sign Up
-                    </Button>
-
-                </Box>
-                //     <div className={`d-flex d-xs-none py-2 gap-2 justify-content-center align-items-center  `} >
-                //         <div className="btn btn-danger"
-                //              onClick={() => navigate("/login")}
-                //         >
-                //             {`Login`}
-                //         </div>
-                //         <div className="btn btn-outline-danger"
-                //              onClick={() => navigate("/register")}
-                //         >
-                //             {`Sign Up`}
-                //         </div>
-                //     </div>
-            )}
-        </>
+        <div className="account-menu" ref={menu}>
+            <button ref={trigger} type="button" className="account-link" aria-expanded={open}
+                    onClick={() => setOpen(!open)}>
+                Account <ChevronDown aria-hidden="true" size={16}/>
+            </button>
+            {open && <div className="account-dropdown">
+                <Link to="/profile" onClick={() => setOpen(false)}>My account</Link>
+                <button type="button" onClick={() => dispatch(signOut())}>Sign out</button>
+            </div>}
+        </div>
     );
-};
-
-export default UserMenu;
+}

@@ -1,93 +1,25 @@
-import React from 'react';
-import HeaderEntry from "./HeaderEntry";
+import {Link} from "react-router-dom";
+import {visit} from "../utils/constants";
 
-const Faqs = () => {
-    return (
-        <div>
-            <HeaderEntry/>
-            <div className="faq-area py-120">
-                <div className="container">
-                    <div className="row">
-                        <div className="col-lg-6">
-                            <div className="faq-right">
-                                <div className="site-heading mb-3">
-                                    <span className="site-title-tagline">Faq's</span>
-                                    <h2 className="site-title my-3">General frequently asked questions</h2>
-                                </div>
-                                <p className="about-text">There are many variations of passages of Lorem Ipsum
-                                    available,
-                                    but the majority have suffered alteration in some form, by injected humour, or
-                                    randomised words which don't look even.</p>
-                                <a href="#" className="theme-btn mt-5">Ask Your Question <i
-                                    className="far fa-arrow-right"></i></a>
-                            </div>
-                        </div>
-                        <div className="col-lg-6">
-                            <div className="accordion" id="accordionExample">
-                                <div className="accordion-item">
-                                    <h2 className="accordion-header" id="headingOne">
-                                        <button className="accordion-button" type="button" data-bs-toggle="collapse"
-                                                data-bs-target="#collapseOne" aria-expanded="true"
-                                                aria-controls="collapseOne">
-                                            <span><i className="far fa-question"></i></span> How To Buy Ticket In Online
-                                            ?
-                                        </button>
-                                    </h2>
-                                    <div id="collapseOne" className="accordion-collapse collapse show"
-                                         aria-labelledby="headingOne" data-bs-parent="#accordionExample">
-                                        <div className="accordion-body">
-                                            We denounce with righteous indignation and dislike men who
-                                            are so beguiled and demoralized by the charms of pleasure of the moment, so
-                                            blinded by desire.
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="accordion-item">
-                                    <h2 className="accordion-header" id="headingTwo">
-                                        <button className="accordion-button collapsed" type="button"
-                                                data-bs-toggle="collapse"
-                                                data-bs-target="#collapseTwo" aria-expanded="false"
-                                                aria-controls="collapseTwo">
-                                            <span><i className="far fa-question"></i></span> How Can I Become A Member
-                                            ?
-                                        </button>
-                                    </h2>
-                                    <div id="collapseTwo" className="accordion-collapse collapse"
-                                         aria-labelledby="headingTwo"
-                                         data-bs-parent="#accordionExample">
-                                        <div className="accordion-body">
-                                            We denounce with righteous indignation and dislike men who
-                                            are so beguiled and demoralized by the charms of pleasure of the moment, so
-                                            blinded by desire.
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="accordion-item">
-                                    <h2 className="accordion-header" id="headingThree">
-                                        <button className="accordion-button collapsed" type="button"
-                                                data-bs-toggle="collapse"
-                                                data-bs-target="#collapseThree" aria-expanded="false"
-                                                aria-controls="collapseThree">
-                                            <span><i className="far fa-question"></i></span> What Payment Gateway You
-                                            Support ?
-                                        </button>
-                                    </h2>
-                                    <div id="collapseThree" className="accordion-collapse collapse"
-                                         aria-labelledby="headingThree" data-bs-parent="#accordionExample">
-                                        <div className="accordion-body">
-                                            We denounce with righteous indignation and dislike men who
-                                            are so beguiled and demoralized by the charms of pleasure of the moment, so
-                                            blinded by desire.
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
-};
-
-export default Faqs;
+export default function Faqs() {
+    return <section className="reading section">
+        <h1>Visitor questions</h1>
+        <details>
+            <summary>Where is the museum?</summary>
+            <p>{visit.address}. It’s about a five-minute walk from Jaffa Gate. <Link to="/contact">Get directions</Link></p>
+        </details>
+        <details>
+            <summary>When can I visit?</summary>
+            <p>{visit.hours}. The museum is closed on Sundays. <Link to="/contact">Contact the museum</Link> to confirm holiday hours, admission or group visits.</p>
+        </details>
+        <details>
+            <summary>Can I explore the galleries online?</summary>
+            <p>Yes. <Link to="/#tour">Start the 360° tour</Link> or <Link to="/collections">browse by collection</Link>. Both are open to everyone.</p>
+        </details>
+        <details>
+            <summary>What can I do with an account?</summary>
+            <p><Link to="/register">Create an account</Link> or <Link to="/login">sign in</Link> to comment on collection items. A page refresh signs you out.</p>
+        </details>
+        <p className="more">Another question? <a href={"mailto:" + visit.email}>Email the museum</a></p>
+    </section>;
+}

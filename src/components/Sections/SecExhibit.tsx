@@ -1,106 +1,54 @@
-import React, {useContext, useEffect} from "react";
-import {MuzContext} from "../../utils/context";
-import {defaultPic} from "../../utils/constants";
-import {searchPost} from "../../features/api/postActions";
+import {useEffect, useRef, useState} from "react";
 import {Link} from "react-router-dom";
+import {ArrowRight} from "lucide-react";
+import {searchPost} from "../../features/api/postActions";
+import type {PostT} from "../../utils/types";
+import PostCard from "../Post/PostCard";
+import "../catalog.css";
 
-const SecExhibit = () => {
-    const {searchResults, setSearchResults} = useContext(MuzContext);
-    const formatDate = (date: string | undefined) =>
-        date && new Date(date).toLocaleDateString("en-US");
-
+export default function SecExhibit() {
+    const section = useRef<HTMLElement>(null);
+    const [posts, setPosts] = useState<PostT[]>();
+    const [error, setError] = useState("");
+    const [retry, setRetry] = useState(0);
 
     useEffect(() => {
-        searchPost('dateFrom', true, {}).then(setSearchResults).catch(console.error);
-    }, []);
+        const controller = new AbortController();
+        const load = async () => {
+            try {
+                const results = await searchPost("dateCreated", false, {}, controller.signal, 3);
+                if (!controller.signal.aborted) setPosts(results.slice(0, 3));
+            } catch {
+                if (!controller.signal.aborted) setError("The latest posts are unavailable right now.");
+            }
+        };
+        let observer: IntersectionObserver | undefined;
+        if ("IntersectionObserver" in window && section.current) {
+            observer = new IntersectionObserver(([entry]) => {
+                if (entry.isIntersecting) {
+                    observer?.disconnect();
+                    void load();
+                }
+            }, {rootMargin: "200px"});
+            observer.observe(section.current);
+        } else void load();
+        return () => {
+            observer?.disconnect();
+            controller.abort();
+        };
+    }, [retry]);
 
-    return (
-        <div className="exhibition-area py-120">
-            <div className="container">
-                <div className="row">
-                    <div className="col-lg-6 mx-auto">
-                        <div className="site-heading text-center">
-                            <span className="site-title-tagline">Our Blog</span>
-                            <h2 className="site-title text-white">Latest News</h2>
-                        </div>
-                    </div>
-                </div>
-                <div className="row">
-                    {searchResults[0] && <div className="col-md-6 col-lg-4">
-                        <Link to={`/post/${searchResults[0].id}`} className="exhibition-item">
-                            <div className="exhibition-item">
-                                <div className="exhibition-img">
-                                    <img src={searchResults[0].gallery[0] || defaultPic} alt="Exhibition"/>
-                                </div>
-                                <div className="exhibition-content">
-                                    <div className="exhibition-meta">Exhibition</div>
-                                    <h4 className="exhibition-title">
-                                        <a href="#">{searchResults[0].title}
-                                            {/*The Exhibits Cover All Time Of The Egyptian Civilization*/}
-                                        </a>
-                                    </h4>
-                                    <div className="exhibition-date">
-                                        {formatDate(searchResults[0].dateFrom)}{" "}
-                                        {searchResults[0].dateFrom && searchResults[0].dateTo &&
-                                            <span className="mx-1"> - </span>}{" "}
-                                        {formatDate(searchResults[0].dateTo)}
-                                    </div>
-                                </div>
-                            </div>
-                        </Link>
-                    </div>}
-                    {searchResults[1] && <div className="col-md-6 col-lg-4">
-                        <Link to={`/post/${searchResults[1].id}`} className="exhibition-item">
-
-                            <div className="exhibition-item mt-lg-5">
-                                <div className="exhibition-img">
-                                    <img src={searchResults[1].gallery[0] || defaultPic} alt="Exhibition"/>
-                                </div>
-                                <div className="exhibition-content">
-                                    <div className="exhibition-meta">Exhibition</div>
-                                    <h4 className="exhibition-title">
-                                        <a href="#">{searchResults[1].title}
-                                            {/*The Exhibits Cover All Time Of The Egyptian Civilization*/}
-                                        </a>
-                                    </h4>
-                                    <div className="exhibition-date">
-                                        {formatDate(searchResults[1].dateFrom)}{" "}
-                                        {searchResults[1].dateFrom && searchResults[1].dateTo &&
-                                            <span className="mx-1"> - </span>}{" "}
-                                        {formatDate(searchResults[1].dateTo)}
-                                    </div>
-                                </div>
-                            </div>
-                        </Link>
-                    </div>}
-                    {searchResults[2] && <div className="col-md-6 col-lg-4">
-                        <Link to={`/post/${searchResults[2].id}`} className="exhibition-item">
-                            <div className="exhibition-item">
-                                <div className="exhibition-img">
-                                    <img src={searchResults[2].gallery[0] || defaultPic} alt="Exhibition"/>
-                                </div>
-                                <div className="exhibition-content">
-                                    <div className="exhibition-meta">Exhibition</div>
-                                    <h4 className="exhibition-title">
-                                        <a href="#">{searchResults[2].title}
-                                            {/*The Exhibits Cover All Time Of The Egyptian Civilization*/}
-                                        </a>
-                                    </h4>
-                                    <div className="exhibition-date">
-                                        {formatDate(searchResults[2].dateFrom)}{" "}
-                                        {searchResults[2].dateFrom && searchResults[2].dateTo &&
-                                            <span className="mx-1"> - </span>}{" "}
-                                        {formatDate(searchResults[2].dateTo)}
-                                    </div>
-                                </div>
-                            </div>
-                        </Link>
-                    </div>}
-                </div>
-            </div>
+    return <section ref={section} className="wrap section">
+        <div className="section-title">
+            <h2>Latest from the museum</h2>
+            <Link className="text-link" to="/blog?sort=-dateCreated">All posts <ArrowRight/></Link>
         </div>
-
-    );
-};
-
-export default SecExhibit;
+        {error ? <div role="alert">{error} <button className="text-link" onClick={() => {
+            setError("");
+            setRetry(count => count + 1);
+        }}>Try again</button></div> : !posts ? <p role="status">Loading posts…</p>
+            : posts.length ? <div className="home-posts">
+                {posts.map(post => <PostCard key={post.id} post={post}/>)}
+            </div> : <p>There are no posts yet. <Link to="/about">Read about the museum</Link></p>}
+    </section>;
+}

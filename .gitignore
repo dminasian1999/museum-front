@@ -1,0 +1,12 @@
+node_modules/
+build/
+dist/
+coverage/
+.env*
+!.env.example
+.idea/
+*.local
+*.log
+test-results/
+playwright-report/
+.e2e-build/

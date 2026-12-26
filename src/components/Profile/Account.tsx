@@ -1,86 +1,40 @@
-// Account.tsx
-import {useState} from "react";
-import {Button, Card, Col, Row, Tab, Tabs} from "react-bootstrap";
-import Info from "./Info";
-import Members from "./Members";
+import {Link, useSearchParams} from 'react-router-dom';
+import {useAppDispatch, useAppSelector} from '../../app/hooks';
+import {signOut} from '../../features/slices/userSlice';
+import {canManagePosts} from '../Post/postHelpers';
+import Settings from './Settings';
+import Members from './Members';
+import PostTable from './PostTable';
+import '../Guest/account.css';
 
-import {deleteUser} from "../../features/slices/userSlice";
-import {useAppDispatch, useAppSelector} from "../../app/hooks";
-import {deleteToken} from "../../features/slices/tokenSlice";
-import PostTable1 from "./PostTable";
-import SettingsNew from "./Settings";
-
-const Account = () => {
-    const user = useAppSelector((state) => state.user.profile);
-    const [logOut, setLogOut] = useState(false);
-    const [activeKey, setActiveKey] = useState('posts');
+export default function Account() {
     const dispatch = useAppDispatch();
-
-    const confirmLogout = () => {
-        dispatch(deleteUser());
-        dispatch(deleteToken());
-        setLogOut(false);
-    };
+    const roles = useAppSelector(state => state.user.profile.roles);
+    const [params] = useSearchParams();
+    const sections = [
+        {id: 'profile', name: 'Profile', content: <Settings/>},
+        ...(canManagePosts(roles) ? [{id: 'posts', name: 'Posts', content: <PostTable/>}] : []),
+        ...(roles.includes('ADMINISTRATOR') ? [{id: 'members', name: 'Members', content: <Members/>}] : []),
+    ];
+    const active = sections.find(section => section.id === params.get('view')) || sections[0];
 
     return (
-        <div className="container py-5">
-            <h2 className="text-center text-primary my-4">Account</h2>
-
-            <Tabs
-                id="account-tabs"
-                activeKey={activeKey}
-                onSelect={(k) => setActiveKey(k as string)}
-                className="mb-3"
-            >
-
-
-                {user.roles.includes("MODERATOR") && (
-                    <Tab eventKey="posts" title="All Posts">
-                        <Card className="mb-4 shadow-sm">
-                            <Card.Header className="bg-secondary text-white">All Posts</Card.Header>
-                            <Card.Body>
-                                <PostTable1/>
-                            </Card.Body>
-                        </Card>
-                    </Tab>
-                )}
-
-                {user.roles.includes("ADMINISTRATOR") && (
-                    <Tab eventKey="members" title="Members">
-                        <Card className="mb-4 shadow-sm">
-                            <Card.Header className="bg-secondary text-white">Members</Card.Header>
-                            <Card.Body>
-                                <Members/>
-                            </Card.Body>
-                        </Card>
-                    </Tab>
-                )}
-                <Tab eventKey="info" title="Info">
-                    <Card className="mb-4 shadow-sm">
-                        <Card.Header className="bg-primary text-white">
-                            Welcome, {user.firstName}
-                        </Card.Header>
-                        <Card.Body>
-                            <Row>
-                                <Col md={7}>
-                                    <Info/>
-                                </Col>
-                                <Col md={{span: 4, offset: 1}}>
-                                    <SettingsNew/>
-                                </Col>
-                            </Row>
-                        </Card.Body>
-                    </Card>
-                </Tab>
-            </Tabs>
-
-            <div className="text-center mt-4">
-                <Button variant="danger" onClick={confirmLogout}>
-                    Logout
-                </Button>
+        <section className="account-page">
+            <div className="account-overview">
+                <div className="account-heading">
+                    <h1>My account</h1>
+                    <button className="account-button" type="button" onClick={() => dispatch(signOut())}>
+                        Sign out
+                    </button>
+                </div>
+                {sections.length > 1 && <nav className="account-sections" aria-label="Account sections">
+                    {sections.map(({id, name}) => (
+                        <Link key={id} to={id === 'profile' ? '/profile' : `/profile?view=${id}`}
+                              aria-current={id === active.id ? 'page' : undefined}>{name}</Link>
+                    ))}
+                </nav>}
+                <div className="account-panel">{active.content}</div>
             </div>
-        </div>
+        </section>
     );
-};
-
-export default Account;
+}

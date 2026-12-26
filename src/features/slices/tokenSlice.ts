@@ -1,26 +1,8 @@
-import {createSlice} from "@reduxjs/toolkit";
-import {changePassword, fetchUser, registerUser} from "../api/accountActions";
+import {createReducer} from '@reduxjs/toolkit';
+import {setSession, signOut} from './userSlice';
 
-const tokenSlice=createSlice({
-    name:"token",
-    initialState:"",
-    reducers:{
-        deleteToken:state =>{
-            return "";
-        }
-    },
-    extraReducers:builder => {
-        builder
-            .addCase(registerUser.fulfilled,(state, action)=>{
-                return action.payload.token
-            })
-            .addCase(fetchUser.fulfilled,(state, action)=>{
-                    return action.payload.token
-            })
-            .addCase(changePassword.fulfilled,(state, action)=>{
-                return action.payload
-            })
-    }
-})
-export const {deleteToken} =tokenSlice.actions
-export default tokenSlice.reducer
+export default createReducer('', builder => {
+    builder
+        .addCase(setSession, (_, action) => action.payload.token)
+        .addCase(signOut, () => '');
+});

@@ -1,58 +1,28 @@
-import React, {useState} from 'react';
-import {Button, TextField} from "@mui/material";
-import {useAppDispatch} from "../../app/hooks";
-import {updateUser} from "../../features/api/accountActions";
+import {useAppDispatch, useAppSelector} from '../../app/hooks';
+import {updateUser} from '../../features/api/accountActions';
+import {setSession} from '../../features/slices/userSlice';
+import {AccountForm, NameFields, readNames} from '../Guest/AccountForm';
 
-interface Props {
-    close: () => void;
-}
-
-const EditUser = ({close}: Props) => {
-    const [firstName, setFirstName] = useState("");
-    const [lastName, setLastName] = useState("");
+export default function EditUser({close}: {close: (message?: string) => void}) {
     const dispatch = useAppDispatch();
+    const user = useAppSelector(state => state.user.profile);
+    const token = useAppSelector(state => state.token);
 
-    const handleClickClear = () => {
-        setFirstName("");
-        setLastName("");
-    };
-
-    const handleClickSave = () => {
-        dispatch(updateUser({firstName, lastName}));
-        close();
-    };
+    async function save(data: FormData, signal: AbortSignal) {
+        const profile = await updateUser(token, readNames(data), signal);
+        if (!signal.aborted) {
+            dispatch(setSession({profile, token}));
+            close('Your profile has been updated.');
+        }
+    }
 
     return (
-        <div className=" ">
-         <form onSubmit={handleClickSave}>
-             <div className="form-group mb-2">
-                 <TextField
-                     onChange={e => setFirstName(e.target.value.trim())}
-                     type="text"
-                     value={firstName}
-                     placeholder={"First Name"}
-                     className="form-control"
-                     required
-                 />
-             </div>
-             <div className="form-group mb-2">
-                 <TextField
-                     onChange={e => setLastName(e.target.value.trim())}
-                     type="text"
-                     value={lastName}
-                     placeholder={"Last Name"}
-                     className="form-control"
-                     required
-                 />
-             </div>
-             <div className="text-center d-flex justify-content-around pt-5">
-                 <Button className="btn btn-outline-secondary" onClick={close}>Cancel</Button>
-                 <Button className="btn btn-outline-primary " type={"submit"} >Save</Button>
-             </div>
-         </form>
-
-        </div>
+        <>
+            <h2>Edit profile</h2>
+            <p>Your full name appears on new comments. Existing comments keep the name you used when posting.</p>
+            <AccountForm onSave={save} onCancel={() => close()} submitLabel="Save changes" pendingLabel="Saving…">
+                <NameFields user={user}/>
+            </AccountForm>
+        </>
     );
-};
-
-export default EditUser;
+}

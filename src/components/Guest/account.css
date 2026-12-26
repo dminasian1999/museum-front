@@ -1,0 +1,288 @@
+.account-menu {
+    position: relative;
+}
+
+.account-dropdown {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + .5rem);
+    right: 0;
+    width: 11rem;
+    padding: .4rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    box-shadow: 0 .6rem 2rem #0002;
+}
+
+.account-dropdown :is(a, button) {
+    display: block;
+    text-align: left;
+    padding: .7rem;
+    width: 100%;
+    color: inherit;
+    background: none;
+    border: none;
+    text-decoration: none;
+}
+
+.account-dropdown :is(a, button):hover {
+    background: var(--cream);
+    color: var(--accent);
+}
+
+.account-page {
+    color: var(--ink);
+    background: var(--cream);
+    padding: clamp(1.5rem, 5vw, 5rem) 4%;
+    overflow-wrap: anywhere;
+}
+
+.account-auth,
+.account-overview {
+    max-width: 63rem;
+    margin: 0 auto;
+}
+
+.account-auth {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+}
+
+.account-auth a {
+    display: inline-block;
+}
+
+.account-art {
+    background: center / cover no-repeat;
+}
+
+.account-panel {
+    min-width: 0;
+    background: var(--paper);
+    padding: clamp(1.25rem, 5vw, 4rem);
+    border: 1px solid var(--rule);
+}
+
+.account-page h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin: 0;
+}
+
+.account-page h2,
+.account-page h3 {
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    margin: 0;
+}
+
+.account-page p {
+    margin: .75rem 0 0;
+    color: var(--muted);
+}
+
+.account-page a:not(.account-button) {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.account-form {
+    max-width: 35rem;
+    margin: 1.75rem 0;
+}
+
+.account-form fieldset {
+    display: grid;
+    gap: 1.15rem;
+}
+
+.account-names {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.account-form label {
+    display: block;
+    font-size: .95rem;
+    font-weight: 600;
+    color: inherit;
+}
+
+.account-form small,
+.account-list small {
+    color: var(--muted);
+}
+
+.account-form input {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--muted);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: .25rem;
+    padding: .7rem .8rem;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    margin-top: .35rem;
+}
+
+.account-form input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.account-password {
+    position: relative;
+}
+
+.account-password input {
+    padding-right: 5rem;
+}
+
+.account-password button {
+    position: absolute;
+    inset: 0 0 0 auto;
+    background: none;
+    border: 0;
+    font-size: .9rem;
+    padding: 0 1rem;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.account-actions,
+.account-heading,
+.account-list li,
+.account-sections {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+}
+
+.account-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+    border-radius: .25rem;
+    background: transparent;
+    font-size: .95rem;
+    font-weight: 600;
+    min-height: 2.8rem;
+    padding: .6rem 1.25rem;
+}
+
+.account-auth .account-button {
+    width: 100%;
+}
+
+.account-button.primary,
+.account-button:hover {
+    background: #853e2b;
+    border-color: #853e2b;
+    color: #fff;
+}
+
+.account-button.primary:hover {
+    background: #6e301f;
+}
+
+.account-button:disabled {
+    opacity: .7;
+    cursor: wait;
+}
+
+.account-page .account-error {
+    margin: 0;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.account-overview {
+    max-width: 57rem;
+}
+
+.account-heading,
+.account-list li {
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.account-sections {
+    gap: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.account-sections a {
+    padding-block: .55rem;
+}
+
+.account-page .account-sections a:not([aria-current]) {
+    text-decoration: none;
+    color: var(--ink);
+}
+
+.account-info {
+    margin: 1.5rem 0;
+}
+
+.account-info dt {
+    font-weight: 500;
+    font-size: .88rem;
+    color: var(--muted);
+}
+
+.account-info dd {
+    font-size: 1.15rem;
+    margin: .25rem 0 1rem;
+}
+
+.account-list {
+    padding-left: 0;
+    margin: 1.25rem 0 0;
+}
+
+.account-list li {
+    border-top: 1px solid var(--rule);
+    margin-bottom: 0;
+    padding: 1.25rem 0;
+}
+
+.account-list p {
+    margin: .2rem 0;
+}
+
+.account-dialog {
+    width: min(92%, 28rem);
+    margin: auto;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 2rem;
+    border: 1px solid var(--rule);
+}
+
+.account-dialog::backdrop {
+    background: rgb(12 15 14 / 60%);
+}
+
+.account-dialog .account-form {
+    margin: 0;
+}
+
+@media (max-width: 48rem) {
+    .account-auth {display: block; max-width: 35rem;}
+    .account-art {display: none;}
+}
+
+@media (max-width: 30rem) {
+    .account-names {grid-template-columns: minmax(0, 1fr);}
+    .account-actions {align-items: stretch; flex-direction: column;}
+    .account-list .account-actions {width: 100%;}
+    .account-dialog {padding: 1.25rem;}
+}

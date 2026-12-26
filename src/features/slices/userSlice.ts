@@ -1,59 +1,18 @@
-import { createSlice } from "@reduxjs/toolkit";
-import { addRole, fetchUser, registerUser, updateUser } from "../api/accountActions";
-import {UserProfile} from "../../utils/types";
+import {createSlice, type PayloadAction} from '@reduxjs/toolkit';
+import type {UserProfile} from '../../utils/types';
+
+const guest: UserProfile = {login: '', firstName: '', lastName: '', roles: []};
+
 const userSlice = createSlice({
-    name: "user",
-    initialState: {
-        profile: {} as UserProfile,
-        loading: false,
-        errorMessage: null as string | null,
-    },
+    name: 'user',
+    initialState: {profile: guest},
     reducers: {
-        deleteUser: (state) => {
-            state.profile = {} as UserProfile;  // Clears the profile data
-            state.loading = false;              // Resets loading to false
-            state.errorMessage = null;          // Clears any error message
-        },
-    },
-
-    extraReducers: (builder) => {
-        builder
-            .addCase(registerUser.fulfilled, (state, action) => {
-                state.profile = action.payload.data;
-                state.loading = false;
-            })
-            .addCase(registerUser.pending, (state) => {
-                state.loading = true;
-            })
-            .addCase(registerUser.rejected, (state, action) => {
-                state.loading = false;
-                state.errorMessage = action.error.message || "Something went wrong!";
-            })
-            .addCase(fetchUser.fulfilled, (state, action) => {
-                state.profile = action.payload.data;
-                state.loading = false;
-            })
-            .addCase(fetchUser.pending, (state) => {
-                state.loading = true;
-            })
-            .addCase(fetchUser.rejected, (state, action) => {
-                state.loading = false;
-                state.errorMessage = action.error.message || "Could not fetch user data.";
-            })
-
-            .addCase(updateUser.fulfilled, (state, action) => {
-                state.profile = action.payload;
-                state.loading = false;
-            })
-            .addCase(updateUser.pending, (state) => {
-                state.loading = true;
-            })
-            .addCase(updateUser.rejected, (state, action) => {
-                state.loading = false;
-                state.errorMessage = action.error.message || "Update failed!";
-            });
+        setSession: (_, {payload}: PayloadAction<{profile: UserProfile; token: string}>) => ({
+            profile: payload.profile,
+        }),
+        signOut: () => ({profile: guest}),
     },
 });
 
-export const { deleteUser } = userSlice.actions;
+export const {setSession, signOut} = userSlice.actions;
 export default userSlice.reducer;

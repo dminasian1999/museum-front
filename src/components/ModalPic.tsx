@@ -1,60 +1,47 @@
-import React from 'react';
-import {Modal} from "react-bootstrap";
-import {Swiper, SwiperSlide} from 'swiper/react';
-import {Keyboard, Navigation, Pagination, Zoom} from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
-import 'swiper/css/zoom';
+import {useEffect, useRef, useState} from "react";
 
 interface Props {
-    gallery: (string | undefined)[];
-    active: string;
+    gallery: string[];
+    active: number;
+    title: string;
     close: () => void;
 }
 
-const ModalPic: React.FC<Props> = ({gallery, active, close}) => {
-    const initialSlide = gallery.findIndex(img => img === active);
+export default function ModalPic({gallery, active, title, close}: Props) {
+    const dialog = useRef<HTMLDialogElement>(null);
+    const [index, setIndex] = useState(active);
+    const [zoomed, setZoomed] = useState(false);
+    useEffect(() => {
+        const element = dialog.current!;
+        element.showModal();
+        return () => element.close();
+    }, []);
+
+    function step(offset: number) {
+        setIndex(current => (current + offset + gallery.length) % gallery.length);
+        setZoomed(false);
+    }
 
     return (
-        <Modal
-            show={!!active}
-            onHide={close}
-            size="lg"
-            centered
-            dialogClassName="modal-90w"
-        >
-            <Modal.Header closeButton>
-                {/*<Modal.Title>Gallery Preview</Modal.Title>*/}
-            </Modal.Header>
-            <Modal.Body style={{padding: 0, margin: 0, overflow: 'hidden'}}>
-                <Swiper
-                    modules={[Navigation, Pagination, Keyboard, Zoom]}
-                    initialSlide={initialSlide >= 0 ? initialSlide : 0}
-                    navigation
-                    pagination={{clickable: true}}
-                    keyboard={{enabled: true}}
-                    zoom={true}
-                    style={{height: '800px'}}
-                    className="modal-gallery-swiper rounded-bottom-3 w-100"
-                >
-                    {gallery.map((img, index) => (
-                        <SwiperSlide key={index}>
-                            <div className="swiper-zoom-container">
-                                <img
-                                    src={img || ""}
-                                    alt={`Gallery item ${index + 1}`}
-                                    className="w-100 h-100 object-fit-contain"
-                                    loading="lazy"
-                                />
-                            </div>
-                        </SwiperSlide>
-                    ))}
-                </Swiper>
-            </Modal.Body>
-
-        </Modal>
+        <dialog ref={dialog} className="catalog-preview" aria-label={title} onCancel={close}
+                onKeyDown={event => {
+                    if (event.key === "ArrowLeft") step(-1);
+                    if (event.key === "ArrowRight") step(1);
+                }}>
+            <div className="catalog-controls">
+                {gallery.length > 1 && (
+                    <>
+                        <button onClick={() => step(-1)} aria-label="Previous image">←</button>
+                        <span aria-live="polite">{index + 1} / {gallery.length}</span>
+                        <button onClick={() => step(1)} aria-label="Next image">→</button>
+                    </>
+                )}
+                <button onClick={() => setZoomed(!zoomed)}>{zoomed ? "Fit" : "Zoom"}</button>
+                <button onClick={close}>Close</button>
+            </div>
+            <div className="catalog-preview-image">
+                <img className={zoomed ? "catalog-zoom" : ""} src={gallery[index]} alt={title} referrerPolicy="no-referrer"/>
+            </div>
+        </dialog>
     );
-};
-
-export default ModalPic;
+}

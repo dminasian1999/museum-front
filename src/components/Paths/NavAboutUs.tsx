@@ -1,120 +1,45 @@
-import React from 'react';
-import HeaderEntry from "../HeaderEntry";
-import {defaultPic} from "../../utils/constants";
-import SecInfo from "../Sections/SecInfo";
-import SecAuthority from "../Sections/SecAuthority";
-import main1 from "../../assets/images/main1.jpg";
-import main2 from "../../assets/images/main2.jpg";
+import {ArrowUpRight, Play} from "lucide-react";
+import {Link} from "react-router-dom";
+import {authorities, visit} from "../../utils/constants";
+import entrance from "../../assets/web/entrance.webp";
+import press from "../../assets/web/press.webp";
 
-const NavAboutUs = () => {
-    return (
-        <div>
-            <HeaderEntry/>
-            <SecInfo/>
-            <section className="post-main px-1  clearfix">
-                <div className="col-md-6 float-end mb-1 ms-1 zoomable about-lef">
-                    <img className="w-100 rounded about-img-1"
-                         src={main1 || defaultPic}
-                         alt="Post"/>
-                </div>
-                <h1 className="site-title text-center ">Armenian Convent</h1>
-                <hr/>
-                <p className="ls-widest  about-text">The Armenian Convent in Jerusalem is a significant religious
-                    and cultural
-                    site. Located on the southwestern corner of St. James Cathedral, it includes various buildings and
-                    institutions. The Patriarch's residence and administrative offices are accessible via a staircase
-                    from the cathedral's courtyard. The convent's printing press, established in 1833, publishes
-                    Armenian religious and liturgical books and the official bimonthly magazine Sion.
-                    The Gulbenkian Library, founded in 1929, houses 50,000 volumes, including Armenian texts and rare
-                    old books. The Theological Seminary, established in 1843, trains future priests and accommodates
-                    over 50 seminarians. The Patriarchate has also founded various educational institutions, including
-                    St. Targmantchats School, which serves over 300 Armenian students.
-                    The Convent of St. Archangels, or Deir-el-Zeituneh, is a historic site dating back to the 4th
-                    century. It is named after a tree believed to have been the one to which Christ was tied before his
-                    trial. The current church, built in the 12th century and restored in 1286, features Khatchkars
-                    (Armenian crosses) on its walls. The convent also houses the Armenian Sisters of the monastery.
-                </p>
-            </section>
-            <section className="post-main px-1 bclearfix">
-                <div className="float-start w-50  mb-1 me-3 zoomable ">
-                    <img className="w-100 rounded about-img-1"
-                         src={main2 || defaultPic}
-                         alt="Post"/>
-                </div>
-                <p className="ls-widest  about-text">
-                    In recent years the Armenian Museum underwent a complete renovation. Housed in a pilgrims hostel
-                    turned priest seminary turned orphanage turned museum (all that in a century and a half), the museum
-                    gives an insight into the history of the Armenian people and the Armenians in Jerusalem.
-
-                    The Helen and Edward Mardigian Armenian Museum in Jerusalem is located inside the old city on the
-                    Armenian Convent Street. When you enter Jaffa gate, follow the street that turns south (right) and,
-                    after about 5 minutes walk, you’ll find the museum on your left side opposite the parking lot.
-                    The history of the Armenian people spans thousands of years, beginning with their ancestral figure,
-                    Hayk, and the founding of the country of Hayastan, according to legend. The Armenians are believed
-                    to have descended from Thracophrygian populations who settled in the region of Urartu around the
-                    13th century BCE. The Armenians first appeared in historical records around 600 BCE, when their
-                    kingdom of Van fell to invading forces. Over time, Armenia faced numerous invasions, including by
-                    the Medes, Persians, and Greeks. It was Hellenized by Alexander the Great in 331 BCE and later
-                    became part of the Seleucid Kingdom.
-                    Armenia reached its peak during the reign of Tigranes the Great (95-55 BCE), but eventually fell to
-                    the Romans. The Arsacid dynasty ruled Armenia from 53-430 CE, and during this period, Armenia
-                    converted to Christianity and developed its unique alphabet. After facing invasions from the
-                    Sassanian Persians, the Armenians fought to preserve their identity, notably at the Battle of
-                    Avarayr in 451 CE. In the 7th century, Arabs invaded Armenia, and the region later experienced its
-                    Golden Age (952-1064), with the city of Ani becoming a cultural and political hub.
-                    Armenians later established Lesser Armenia in Cilicia, which was influenced by the Crusades and
-                    ruled by Western powers. The region eventually fell to the Turks in 1375. Greater Armenia was also
-                    invaded by the Mongols and Turks, with the Armenians forced to move to Persia in the early 17th
-                    century. By the 18th century, Russia took control of eastern Armenia, and many Armenians relocated
-                    to the Russian Empire.
-                    The 19th century saw a resurgence of Armenian nationalism, but the promises of autonomy by Ottoman
-                    rulers led to the massacres of 1894-1896. The Armenian Genocide (1915-1918) during World War I saw
-                    the deaths of one million Armenians, with survivors fleeing to various countries. In 1918, Armenians
-                    hoped for an independent republic but were incorporated into the Soviet Union by 1920. Since 1946,
-                    many Armenians have returned to their homeland, and today, approximately five million Armenians live
-                    worldwide, with large communities in Russia, the Near East, France, and the United States.
-
-                </p>
-            </section>
-            <section className="post-main px-1 bclearfix">
-                {/* Image Section */}
-                <div className="float-end w-50  mb-1 ms-3 zoomable ">
-                    <img className="w-100 rounded about-img-1"
-                         src={defaultPic}
-                         alt="Post"/>
-                </div>
-                <p className="ls-widest  about-text">
-                    The history of the Armenian people spans thousands of years, beginning with their ancestral figure,
-                    Hayk, and the founding of the country of Hayastan, according to legend. The Armenians are believed
-                    to have descended from Thracophrygian populations who settled in the region of Urartu around the
-                    13th century BCE. The Armenians first appeared in historical records around 600 BCE, when their
-                    kingdom of Van fell to invading forces. Over time, Armenia faced numerous invasions, including by
-                    the Medes, Persians, and Greeks. It was Hellenized by Alexander the Great in 331 BCE and later
-                    became part of the Seleucid Kingdom.
-                    Armenia reached its peak during the reign of Tigranes the Great (95-55 BCE), but eventually fell to
-                    the Romans. The Arsacid dynasty ruled Armenia from 53-430 CE, and during this period, Armenia
-                    converted to Christianity and developed its unique alphabet. After facing invasions from the
-                    Sassanian Persians, the Armenians fought to preserve their identity, notably at the Battle of
-                    Avarayr in 451 CE. In the 7th century, Arabs invaded Armenia, and the region later experienced its
-                    Golden Age (952-1064), with the city of Ani becoming a cultural and political hub.
-                    Armenians later established Lesser Armenia in Cilicia, which was influenced by the Crusades and
-                    ruled by Western powers. The region eventually fell to the Turks in 1375. Greater Armenia was also
-                    invaded by the Mongols and Turks, with the Armenians forced to move to Persia in the early 17th
-                    century. By the 18th century, Russia took control of eastern Armenia, and many Armenians relocated
-                    to the Russian Empire.
-                    The 19th century saw a resurgence of Armenian nationalism, but the promises of autonomy by Ottoman
-                    rulers led to the massacres of 1894-1896. The Armenian Genocide (1915-1918) during World War I saw
-                    the deaths of one million Armenians, with survivors fleeing to various countries. In 1918, Armenians
-                    hoped for an independent republic but were incorporated into the Soviet Union by 1920. Since 1946,
-                    many Armenians have returned to their homeland, and today, approximately five million Armenians live
-                    worldwide, with large communities in Russia, the Near East, France, and the United States.
-
-                </p>
-                <hr/>
-            </section>
-            <SecAuthority/>
+export default function NavAboutUs() {
+    return <article className="wrap section story">
+        <div className="split">
+            <div>
+                <p className="eyebrow">Our history</p>
+                <h1>About the museum</h1>
+                <p>The Helen and Edward Mardigian Armenian Museum tells the story of the Armenian people and their place in Jerusalem’s Old City.</p>
+                <p>Over the course of a century and a half, this building served as a pilgrims’ hostel, a seminary and an orphanage. Today, visitors enter through a stone arch into the museum’s glass-roofed courtyard.</p>
+                <Link className="action" to="/contact">Plan your visit <ArrowUpRight/></Link>
+            </div>
+            <img src={entrance} alt="The entrance arch framing the museum courtyard"/>
         </div>
-    );
-};
-
-export default NavAboutUs;
+        <div className="split">
+            <img loading="lazy" src={press} alt="A printing press on display in the museum"/>
+            <div>
+                <h2>The Armenian Convent</h2>
+                <p>Near St. James Cathedral, the Armenian Convent brings together a seminary, a library and a printing press. Since 1833, the press has published Armenian religious and liturgical books. It also prints the bimonthly magazine <em>Sion</em>.</p>
+                <p>The Theological Seminary opened in 1843. The Gulbenkian Library, founded in 1929, holds rare books and Armenian texts among its 50,000 volumes.</p>
+                <a className="text-link" href={visit.film}><Play/> Watch the museum film (60 MB)</a>
+            </div>
+        </div>
+        <section className="reading">
+            <h2>Armenian history</h2>
+            <p>In Armenian tradition, the story of Hayastan begins with the legendary figure Hayk. The kingdom reached its greatest extent under Tigranes the Great, who ruled from 95 to 55 BCE. Under the Arsacid dynasty, Armenia adopted Christianity and developed its own alphabet.</p>
+            <p>In the Middle Ages, Ani became a centre of Armenian art and culture. Later, an Armenian kingdom flourished in Cilicia until 1375. Centuries of conflict and migration took Armenian families far from their homeland.</p>
+            <p>The massacres of 1894–1896 and the Armenian Genocide during the First World War devastated Armenian communities. Survivors found refuge in many countries, including here in Jerusalem.</p>
+            <Link className="text-link" to="/collections">Explore the collections <ArrowUpRight/></Link>
+        </section>
+        <section>
+            <h2>Museum team</h2>
+            <div className="team">
+                {authorities.map(({name, role, pic}) => <div key={name}>
+                    <img loading="lazy" src={pic} alt=""/>
+                    <div><strong>{name}</strong><br/>{role}</div>
+                </div>)}
+            </div>
+        </section>
+    </article>;
+}

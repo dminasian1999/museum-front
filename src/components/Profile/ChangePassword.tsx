@@ -1,80 +1,33 @@
-import React, {useState} from 'react';
-import {Button, TextField} from "@mui/material";
-import {useAppDispatch} from "../../app/hooks";
-import {changePassword} from "../../features/api/accountActions";
+import {useAppDispatch, useAppSelector} from '../../app/hooks';
+import {changePassword} from '../../features/api/accountActions';
+import {setSession} from '../../features/slices/userSlice';
+import {AccountForm, PasswordField, checkNewPassword} from '../Guest/AccountForm';
 
-interface Props {
-    close: () => void;
-}
-
-const ChangePassword = ({ close }: Props) => {
-    const [oldPassword, setOldPassword] = useState("");
-    const [newPassword, setNewPassword] = useState("");
-    const [repeatPassword, setRepeatPassword] = useState("");
+export default function ChangePassword({close}: {close: (message?: string) => void}) {
     const dispatch = useAppDispatch();
+    const profile = useAppSelector(state => state.user.profile);
 
-    const handleClickClear = () => {
-        setOldPassword("");
-        setNewPassword("");
-        setRepeatPassword("");
-    };
-
-    const handleClickSave = () => {
-        if (newPassword === repeatPassword) {
-            dispatch(changePassword({ newPassword, oldPassword }));
+    async function save(data: FormData, signal: AbortSignal) {
+        const current = String(data.get('current') || '');
+        const next = String(data.get('next') || '');
+        checkNewPassword(next);
+        if (next !== data.get('repeat')) throw new Error('The new passwords do not match.');
+        if (next === current) throw new Error('Choose a password different from your current password.');
+        const token = await changePassword(profile.login, current, next, signal);
+        if (!signal.aborted) {
+            dispatch(setSession({profile, token}));
+            close('Your password has been changed.');
         }
-        close();
-    };
+    }
 
     return (
-        <div className="">
-            {/*<h3 className="text-primary text-center mb-4">Change Password</h3>*/}
-
-            {/* Old Password Field */}
-            <div className="form-group mb-2">
-                {/*<h6 className="form-label" >Old Password:</h6>*/}
-                <TextField
-                    id="oldPassword"
-                    onChange={e => setOldPassword(e.target.value.trim())}
-                    type="password"
-                    value={oldPassword}
-                    className="form-control"
-                    placeholder="Old password"
-                />
-            </div>
-
-            {/* New Password Field */}
-            <div className="form-group mb-2">
-                {/*<h6 className="form-label">New Password:</h6>*/}
-                <TextField
-                    id="newPassword"
-                    onChange={e => setNewPassword(e.target.value.trim())}
-                    type="password"
-                    value={newPassword}
-                    className="form-control"
-                    placeholder="New password"
-                />
-            </div>
-
-            {/* Repeat New Password Field */}
-            <div className="form-group mb-3">
-                {/*<h6 className="form-label">Repeat New Password:</h6>*/}
-                <TextField
-                    id="repeatPassword"
-                    onChange={e => setRepeatPassword(e.target.value.trim())}
-                    type="password"
-                    value={repeatPassword}
-                    className="form-control"
-                    placeholder="Repeat new password"
-                />
-            </div>
-
-            <div className="text-center d-flex justify-content-around ">
-                <Button className="btn btn-outline-secondary" onClick={close}>Cancel</Button>
-                <Button className="btn btn-outline-primary " onClick={handleClickSave}>Save</Button>
-            </div>
-        </div>
+        <>
+            <h2>Change password</h2>
+            <AccountForm onSave={save} onCancel={() => close()} submitLabel="Save password" pendingLabel="Saving…">
+                <PasswordField name="current" label="Current password"/>
+                <PasswordField name="next" label="New password" isNew showHint/>
+                <PasswordField name="repeat" label="Confirm new password" isNew/>
+            </AccountForm>
+        </>
     );
-};
-
-export default ChangePassword;
+}

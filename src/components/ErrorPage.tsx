@@ -1,12 +1,10 @@
-import React from 'react';
+import {Link} from "react-router-dom";
 
-const ErrorPage = ({message}: { message: string }) => {
-    return (
-        <div className={`title text-center`}>
-            <h1>Error</h1>
-            <p>{message || 'Something went wrong.'}</p>
-        </div>
-    );
-};
-
-export default ErrorPage;
+export default function ErrorPage() {
+    return <section className="wrap section">
+        <p className="eyebrow">404</p>
+        <h1>Page not found</h1>
+        <p>This link may be out of date. Try browsing the collections or return to the museum home page.</p>
+        <Link className="action" to="/">Back to home</Link>
+    </section>;
+}

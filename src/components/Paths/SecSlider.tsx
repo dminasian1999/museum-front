@@ -1,173 +1,48 @@
-import {Swiper, SwiperSlide} from "swiper/react";
-import {Autoplay, Navigation, Pagination} from "swiper/modules";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/autoplay";
-import "swiper/css/pagination";
-import React, {useState} from "react";
-import {motion} from "framer-motion";
-import {useLocation} from "react-router-dom";
-import slider1 from "../../assets/images/slider/slider-1.jpg";
-import slider2 from "../../assets/images/slider/slider-2.jpg";
-import slider3 from "../../assets/images/slider/slider-3.jpg";
-import ModalPic from "../ModalPic";
+import {useState} from "react";
+import {ArrowLeft, ArrowRight, ArrowUpRight} from "lucide-react";
+import {Link} from "react-router-dom";
+import courtyardSmall from "../../assets/web/courtyard-sm.webp";
+import manuscript from "../../assets/web/manuscript.webp";
+import manuscriptSmall from "../../assets/web/manuscript-sm.webp";
+import mosaic from "../../assets/web/mosaic.webp";
+import mosaicSmall from "../../assets/web/mosaic-sm.webp";
 
-const swiperOptions = {
-    loop: true,
-    autoplay: {delay: 5000, disableOnInteraction: false},
-    navigation: true,
-    slidesPerView: 1,
-    modules: [Autoplay, Navigation],
-};
+const scenes = [
+    {image: "/courtyard.webp", small: courtyardSmall, alt: "Sunlight across the arches of the museum courtyard"},
+    {image: manuscript, small: manuscriptSmall, alt: "An illuminated manuscript open in a museum display case"},
+    {image: mosaic, small: mosaicSmall, alt: "A pair of birds among vines in a mosaic"},
+];
 
-interface propT {
-    gallery: string[];
-}
-
-const SecSlider = ({gallery}: propT) => {
-    const pathSegment = useLocation().pathname.split("/")[1];
-    const isHomePage = pathSegment === '' || pathSegment === 'home';
-    const [showModal, setShowModal] = useState(false);
-    const [active, setActive] = useState("");
+export default function SecSlider() {
+    const [index, setIndex] = useState(0);
+    const scene = scenes[index];
+    const move = (step: number) => setIndex(current => (current + step + scenes.length) % scenes.length);
 
     return (
-        <div className="hero-section">
-            {isHomePage ? (
-                <Swiper {...swiperOptions}>
-                    <SwiperSlide>
-                        <motion.div
-                            className="hero-single"
-                            style={{backgroundImage: `url(${slider1})`}}
-                            initial={{opacity: 0, y: 50}}
-                            animate={{opacity: 1, y: 0}}
-                            transition={{duration: 1}}
-                        >
-                            <div className="container">
-                                <div className="row align-items-center">
-                                    <div className="col-md-10 col-lg-10 mx-auto">
-                                        <motion.div
-                                            className="hero-content text-center"
-                                            initial={{opacity: 0, y: 30}}
-                                            animate={{opacity: 1, y: 0}}
-                                            transition={{delay: 0.5, duration: 1}}
-                                        >
-                                            <motion.h1
-                                                className="hero-title"
-                                                initial={{opacity: 0, y: 20}}
-                                                animate={{opacity: 1, y: 0}}
-                                                transition={{delay: 0.5, duration: 1}}
-                                            >
-                                                Enjoy your journey through time and May the stories of the past ignite
-                                                your curiosity and enrich your spirit!
-                                            </motion.h1>
-                                        </motion.div>
-                                    </div>
-                                </div>
-                            </div>
-                        </motion.div>
-                    </SwiperSlide>
-                    <SwiperSlide>
-                        <motion.div
-                            className="hero-single"
-                            style={{backgroundImage: `url(${slider2})`}}
-                            initial={{opacity: 0, y: 50}}
-                            animate={{opacity: 1, y: 0}}
-                            transition={{duration: 1}}
-                        >
-                            <div className="container">
-                                <div className="row align-items-center">
-                                    <div className="col-md-10 col-lg-10 mx-auto">
-                                        <motion.div
-                                            className="hero-content text-center"
-                                            initial={{opacity: 0, y: 30}}
-                                            animate={{opacity: 1, y: 0}}
-                                            transition={{delay: 0.5, duration: 1}}
-                                        >
-                                            <motion.h1
-                                                className="hero-title"
-                                                initial={{opacity: 0, y: 20}}
-                                                animate={{opacity: 1, y: 0}}
-                                                transition={{delay: 0.5, duration: 1}}
-                                            >
-                                                Explore the vibrant tapestry of Armenian history, let the echoes of
-                                                history inspire you!
-                                            </motion.h1>
-                                        </motion.div>
-                                    </div>
-                                </div>
-                            </div>
-                        </motion.div>
-                    </SwiperSlide>
-                    <SwiperSlide>
-                        <motion.div
-                            className="hero-single"
-                            style={{backgroundImage: `url(${slider3})`}}
-                            initial={{opacity: 0, y: 50}}
-                            animate={{opacity: 1, y: 0}}
-                            transition={{duration: 1}}
-                        >
-                            <div className="container">
-                                <div className="row align-items-center">
-                                    <div className="col-md-10 col-lg-10 mx-auto">
-                                        <motion.div
-                                            className="hero-content text-center"
-                                            initial={{opacity: 0, y: 30}}
-                                            animate={{opacity: 1, y: 0}}
-                                            transition={{delay: 0.5, duration: 1}}
-                                        >
-                                            <motion.h1
-                                                className="hero-title"
-                                                initial={{opacity: 0, y: 20}}
-                                                animate={{opacity: 1, y: 0}}
-                                                transition={{delay: 0.5, duration: 1}}
-                                            >
-                                                Enter a world of art, culture, and heritage, where every piece speaks
-                                                of a timeless legacy!
-                                            </motion.h1>
-                                        </motion.div>
-                                    </div>
-                                </div>
-                            </div>
-                        </motion.div>
-                    </SwiperSlide>
-                </Swiper>
-            ) : (
-                <div className="col-lg-6 mb-4">
-                    <div className="image-section position-relatve">
-                        <Swiper
-                            modules={[Navigation, Pagination]}
-                            spaceBetween={10}
-                            slidesPerView={3}
-                            navigation
-                            pagination={{clickable: true}}
-                            className="gallery-swiper mt-3"
-                        >
-                            {gallery.map((img, index) => (
-                                <SwiperSlide key={index} className="h-50 w-100 object-fit-cover">
-                                    <img
-                                        className="img-fluid rounded shadow-sm  h-100"
-                                        src={img}
-                                        alt={`Gallery ${index + 1}`}
-                                        onClick={() => {
-                                            setShowModal(true);
-                                            setActive(img);
-                                        }}
-                                    />
-                                </SwiperSlide>
-                            ))}
-                        </Swiper>
-                        {showModal && (
-                            <ModalPic
-                                gallery={gallery}
-                                active={active}
-                                close={() => setShowModal(false)}
-                            />
-                        )}
+        <section className="hero" aria-labelledby="museum-title">
+            <picture key={scene.image}>
+                <source media="(max-width: 700px)" srcSet={scene.small}/>
+                <img src={scene.image} alt={scene.alt}/>
+            </picture>
+            <div className="wrap hero-inside">
+                <div>
+                    <p className="eyebrow">Helen &amp; Edward Mardigian</p>
+                    <h1 id="museum-title">Armenian Museum <em>in Jerusalem</em></h1>
+                    <div className="actions">
+                        <Link className="action" to="/contact">Plan your visit <ArrowUpRight/></Link>
+                        <Link className="action outline" to="/collections">Explore collections <ArrowRight/></Link>
                     </div>
                 </div>
-            )}
-        </div>
+                <div className="hero-controls" role="group" aria-label="Museum photographs">
+                    <span className="visually-hidden" aria-live="polite">{scene.alt}</span>
+                    <span className="counter" aria-hidden="true">0{index + 1}
+                        <span className="track"><span style={{width: (index + 1) / scenes.length * 100 + "%"}}/></span>
+                        0{scenes.length}
+                    </span>
+                    <button type="button" className="icon-button" onClick={() => move(-1)} aria-label="Previous photograph"><ArrowLeft/></button>
+                    <button type="button" className="icon-button" onClick={() => move(1)} aria-label="Next photograph"><ArrowRight/></button>
+                </div>
+            </div>
+        </section>
     );
-};
-
-export default SecSlider;
+}

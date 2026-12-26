@@ -1,183 +1,47 @@
-import React, {useEffect, useState} from "react";
-import {Link, useLocation, useNavigate} from "react-router-dom";
+import {useEffect, useRef, useState} from "react";
+import {NavLink, useLocation} from "react-router-dom";
+import {Menu, X} from "lucide-react";
+import {navItems} from "../../utils/constants";
 
+export default function Navigation() {
+    const [open, setOpen] = useState(false);
+    const button = useRef<HTMLButtonElement>(null);
+    const nav = useRef<HTMLElement>(null);
+    const location = useLocation();
 
-import {
-    AppBar,
-    Box,
-    Container,
-    createTheme,
-    CssBaseline,
-    IconButton,
-    Slide,
-    ThemeProvider,
-    Toolbar,
-    Typography,
-} from "@mui/material";
-
-import MenuIcon from "@mui/icons-material/Menu";
-import SearchIcon from "@mui/icons-material/Search";
-import ScrollTopButton from "./ScrollTopButton";
-import NavDrawer from "./NavDrawer";
-import UserMenu from "./UserMenu";
-import ThemeToggle from "./ThemeToggle";
-import {useAppDispatch, useAppSelector} from "../../app/hooks";
-import {logoBrand, navItems} from "../../utils/constants";
-
-const Navigation = () => {
-    const dispatch = useAppDispatch();
-    const token = useAppSelector((state) => state.token);
-    const navigate = useNavigate();
-    const {pathname} = useLocation();
-    const [mobileOpen, setMobileOpen] = useState(false);
-    const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null);
-    const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
-    const [showAppBar, setShowAppBar] = useState(true);
-    const [lastScrollPos, setLastScrollPos] = useState(0);
-    const [themeMode, setThemeMode] = useState<"light" | "dark">("light");
-
-    const theme = createTheme({
-        palette: {
-            mode: themeMode,
-            ...(themeMode === "dark" && {
-                background: {
-                    default: "#121212",
-                    paper: "#1e1e1e",
-                },
-            }),
-        },
-    });
-
+    useEffect(() => setOpen(false), [location]);
     useEffect(() => {
-        window.scrollTo(0, 0);
-    }, [pathname]);
-
-    useEffect(() => {
-        const handleScroll = () => {
-            const currentScrollPos = window.scrollY;
-            if (currentScrollPos > lastScrollPos + 10) {
-                setShowAppBar(false);
-            } else if (currentScrollPos < lastScrollPos - 10) {
-                setShowAppBar(true);
-            }
-            setLastScrollPos(currentScrollPos);
+        if (!open) return;
+        const closeOutside = (event: Event) => {
+            if (!nav.current?.contains(event.target as Node)) setOpen(false);
         };
-        window.addEventListener("scroll", handleScroll, {passive: true});
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, [lastScrollPos]);
-
-    // Handlers
-    const handleDrawerToggle = () => setMobileOpen(!mobileOpen);
-    const handleOpenUserMenu = (event: React.MouseEvent<HTMLElement>) =>
-        setAnchorElUser(event.currentTarget);
-    const handleCloseUserMenu = () => setAnchorElUser(null);
-    const handleClickLogout = () => setLogoutConfirmOpen(true);
-    const toggleTheme = () => setThemeMode((prev) => (prev === "light" ? "dark" : "light"));
+        const onEscape = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                setOpen(false);
+                button.current?.focus();
+            }
+        };
+        document.addEventListener("keydown", onEscape);
+        document.addEventListener("pointerdown", closeOutside);
+        document.addEventListener("focusin", closeOutside);
+        return () => {
+            document.removeEventListener("keydown", onEscape);
+            document.removeEventListener("pointerdown", closeOutside);
+            document.removeEventListener("focusin", closeOutside);
+        };
+    }, [open]);
 
     return (
-        <ThemeProvider theme={theme}>
-            <CssBaseline/>
-            <Slide appear={false} direction="down" in={showAppBar}>
-                <AppBar
-                    position="fixed"
-                    enableColorOnDark
-                    sx={{
-                        bgcolor: "background.paper",
-                        color: "text.primary",
-                        borderBottom: "1px solid",
-                        borderColor: "divider",
-                        boxShadow: 3,
-                    }}>
-                    <Container maxWidth="xl">
-                        <Toolbar sx={{display: "flex", alignItems: "center", justifyContent: "space-between"}}>
-                            <Box sx={{display: "flex", alignItems: "center"}}>
-                                {/* Mobile Menu Button */}
-                                <IconButton
-                                    color="inherit"
-                                    aria-label="open drawer"
-                                    edge="start"
-                                    onClick={handleDrawerToggle}
-                                    sx={{mr: 2, display: {md: "none"}}}>
-                                    <MenuIcon/>
-                                </IconButton>
-                                <Link to="/home" style={{textDecoration: "none", display: "flex"}}>
-                                    <img height={50} src={logoBrand} alt="Museum"/>
-                                </Link>
-                            </Box>
-                            {/*<DesktopNavigation/>*/}
-                            <Box sx={{display: {xs: "none", md: "flex"}, alignItems: "center"}}>
-                                {navItems.map((item) => (
-                                    <Link
-                                        key={item.route}
-                                        to={`/${item.route}`}
-                                        style={{textDecoration: "none", color: "inherit"}}
-                                    >
-                                        <Typography
-                                            variant="h5"
-                                            sx={{
-                                                mx: 2,
-                                                fontWeight: "bold",
-                                                cursor: "pointer",
-                                                "&:hover": {color: "orange"},
-                                            }}
-                                        >
-                                            {item.title}
-                                        </Typography>
-                                    </Link>
-                                ))}
-                                <Box sx={{display: "flex", alignItems: "center", ml: "auto"}}>
-                                    <Box sx={{flexGrow: 1, display: {xs: "none", md: "flex"}, alignItems: "center"}}
-                                         onClick={() => {
-                                             navigate(`/blog`);
-                                         }}>
-                                        <SearchIcon sx={{color: "error.main", cursor: "pointer"}}/>
-                                    </Box>
-                                    <IconButton sx={{color: "error.main", display: {xs: "flex", md: "none"}, ml: 2}}
-                                                onClick={() => {
-                                                    navigate(`/blog`)
-                                                }}>
-                                        <SearchIcon/>
-                                    </IconButton>
-                                    <ThemeToggle toggleTheme={toggleTheme}/>
-                                    <UserMenu
-                                        anchorElUser={anchorElUser}
-                                        handleOpenUserMenu={handleOpenUserMenu}
-                                        handleCloseUserMenu={handleCloseUserMenu}/>
-                                </Box>
-
-                            </Box>
-                            <Box sx={{display: {xs: "flex", md: "none"}, alignItems: "center", ml: "auto"}}>
-                                <Box sx={{flexGrow: 1, display: {xs: "none", md: "flex"}, alignItems: "center"}}
-                                     onClick={() => {
-                                         navigate(`/blog`);
-                                     }}>
-                                    <SearchIcon sx={{color: "error.main", cursor: "pointer"}}/>
-                                </Box>
-                                <IconButton sx={{color: "error.main", display: {xs: "flex", md: "none"}, ml: 2}}
-                                            onClick={() => {
-                                                navigate(`/blog`)
-                                            }}>
-                                    <SearchIcon/>
-                                </IconButton>
-                                <ThemeToggle toggleTheme={toggleTheme}/>
-                                <UserMenu
-                                    anchorElUser={anchorElUser}
-                                    handleOpenUserMenu={handleOpenUserMenu}
-                                    handleCloseUserMenu={handleCloseUserMenu}/>
-                            </Box>
-
-                        </Toolbar>
-                    </Container>
-                </AppBar>
-            </Slide>
-            <NavDrawer
-                mobileOpen={mobileOpen}
-                handleDrawerToggle={handleDrawerToggle}
-                token={token}
-                logout={handleClickLogout}/>
-            <ScrollTopButton/>
-        </ThemeProvider>
+        <nav ref={nav} aria-label="Main">
+            <button className="icon-button mobile-menu" ref={button} type="button" aria-expanded={open}
+                    aria-controls="main-links" aria-label={open ? "Close navigation" : "Open navigation"}
+                    onClick={() => setOpen(!open)}>
+                {open ? <X/> : <Menu/>}
+            </button>
+            <div className="main-links" id="main-links" data-open={open}>
+                {navItems.map(({route, title}) =>
+                    <NavLink key={route} to={"/" + route} onClick={() => setOpen(false)}>{title}</NavLink>)}
+            </div>
+        </nav>
     );
-};
-
-export default Navigation;
+}

@@ -1,90 +1,27 @@
-import React, {useContext, useState} from 'react';
-import {defaultPic} from "../../utils/constants";
-import {MuzContext} from "../../utils/context";
+import {usePostMutation} from "./usePostMutation";
+import {Link, useNavigate} from "react-router-dom";
 import {useAppSelector} from "../../app/hooks";
 import {deletePost} from "../../features/api/postActions";
-import {PostT} from "../../utils/types";
-import {useNavigate, useParams} from "react-router-dom";
-import MuiModal from "../ModalMui";
+import type {PostT} from "../../utils/types";
+import {canManagePosts} from "./postHelpers";
 
-const PostHeader = ({post, setPost}: { post: PostT, setPost: any }) => {
-    const {isEditing, setIsEditing} = useContext(MuzContext);
-    const user = useAppSelector((state) => state.user.profile);
-    const token = useAppSelector((state) => state.token);
-    const {id} = useParams<{ id: string }>();
+export default function PostHeader({post}: {post: PostT}) {
+    const token = useAppSelector(state => state.token);
+    const roles = useAppSelector(state => state.user.profile.roles);
     const navigate = useNavigate();
-    const [errorMessage, setErrorMessage] = useState<string | null>(null);
-    const [loading, setLoading] = useState(true);
-    const [modalData, setModalData] = useState({
-        isOpen: false,
-        title: "",
-        message: "",
-        onConfirm: () => {
-        },
-        onCancel: () => {
-        },
-    });
-    const handleDelete = async () => {
-        setModalData({
-            isOpen: true,
-            title: "Delete Confirmation",
-            message: "Are you sure you want to delete this post?",
-            onConfirm: async () => {
-                setLoading(true);
-                try {
-                    await deletePost(id!, token);
-                    navigate("/profile");
-                } catch {
-                    setErrorMessage("Failed to delete the post");
-                } finally {
-                    setLoading(false);
-                }
-            },
-            onCancel: () => {
-                setModalData({...modalData, isOpen: false});
-            },
-        });
-    };
-    const handleEdit = async () => {
-        setIsEditing(true);
-        navigate(`/post/edit/${post.id}`)
-    };
+    const {save, error, pending: deleting} = usePostMutation();
 
+    function remove() {
+        if (!window.confirm(`Delete “${post.title}” and all its comments? This cannot be undone.`)) return;
+        save(signal => deletePost(post.id, token, signal), () => navigate("/profile?view=posts", {replace: true}));
+    }
 
+    if (!token || !canManagePosts(roles)) return null;
     return (
-        <><MuiModal
-            isOpen={modalData.isOpen}
-            title={modalData.title}
-            message={modalData.message}
-            onConfirm={modalData.onConfirm}
-            onCancel={modalData.onCancel}/>
-            <div
-                className="bg-img pt-4"
-                style={{
-                    height: "400px",
-                    backgroundImage: `url(${defaultPic})`,
-                    filter: "brightness(60%)",
-                }}
-            >
-
-                {token && user.roles.includes("MODERATOR") && (
-                    <div className="d-flex justify-content-between align-items-center px-5">
-                        <div>
-                            <div className="btn btn-light btn-lg me-2"
-                                 onClick={handleEdit}
-                            >
-
-                                {isEditing ? "Cancel" : "Edit"}
-                            </div>
-                            <button className="btn btn-danger btn-lg" onClick={handleDelete}>
-                                Delete
-                            </button>
-                        </div>
-                    </div>
-                )}
-            </div>
-        </>
+        <div className="catalog-actions">
+            <Link to={`/post/edit/${encodeURIComponent(post.id)}`}>Edit post</Link>
+            <button disabled={deleting} onClick={remove}>{deleting ? "Deleting…" : "Delete post"}</button>
+            {error && <p role="alert">{error}</p>}
+        </div>
     );
-};
-
-export default PostHeader;
+}

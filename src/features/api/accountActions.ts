@@ -1,154 +1,101 @@
-import {RootState} from "../../app/store";
-import {createAsyncThunk} from "@reduxjs/toolkit";
-import {baseUrl, createToken} from "../../utils/constants";
-import {Address, UserEditData, UserRegister, UserUpdatePassword} from "../../utils/types";
+import {baseUrl, createToken} from '../../utils/constants';
+import {fetchWithTimeout} from './fetchWithTimeout';
+import type {UserEditData, UserProfile, UserRegister} from '../../utils/types';
 
-export const registerUser = createAsyncThunk(
-    'user/register',
-    async (user: UserRegister) => {
-        const res = await fetch(`${baseUrl}/register`, {
-            method: 'Post',
-            body: JSON.stringify(user),
-            headers: {
+interface RequestOptions {
+    method: 'POST' | 'GET' | 'PUT' | 'DELETE';
+    signal: AbortSignal;
+    token?: string;
+    data?: object;
+}
 
-                "Content-Type": "application/json",
-            }
-        });
-        if (res.status === 409) {
-            throw new Error(`already exists (${user.login})`)
-        }
-        if (!res.ok) {
-            throw new Error(`Oops,something went wrong!`)
-        }
-        const data = await res.json();
-        const token = createToken(user.login, user.password)
-        return {data, token}
+function failure(status: number, path: string): string {
+    switch (status) {
+        case 400: return 'Check the details you entered and try again.';
+        case 401:
+            if (path === '/password') return 'Your current password is incorrect.';
+            return path === '/login' ? 'Incorrect email, username or password.' : 'Please sign out and sign in again.';
+        case 403: return 'You do not have permission to do that.';
+        case 404: return 'This account could not be found.';
+        case 409: return path === '/register'
+            ? 'An account already uses this email. Sign in or try a different email.'
+            : 'The account has changed. Refresh the list and try again.';
+        case 429: return 'Too many requests. Please wait a moment and try again.';
+        default: return 'The account service is unavailable. Please try again later.';
     }
-)
-export const fetchUser = createAsyncThunk(
-    'user/login',
-    async (token: string) => {
-        const res = await fetch(`${baseUrl}/login`, {
-            method: 'POST',
+}
+
+async function request(path: string, {method, signal, token, data}: RequestOptions): Promise<unknown> {
+    try {
+        const response = await fetchWithTimeout(`${baseUrl}/account${path}`, {
+            method,
+            signal,
+            credentials: 'omit',
+            redirect: 'error',
+            cache: 'no-store',
             headers: {
-                "Authorization": token,
-            }
+                ...(token && {Authorization: token}),
+                ...(data && {'Content-Type': 'application/json'}),
+            },
+            body: data ? JSON.stringify(data) : undefined,
         });
-
-        if (!res.ok) {
-            if (res.status === 404) {
-                throw new Error("Account not found!");
-            } else if (res.status === 403) {
-                throw new Error("Invalid credentials!");
-            } else {
-                throw new Error("An error occurred during login!");
-            }
-        }
-
-        const data = await res.json();
-        return {data, token};
+        if (!response.ok) throw new Error(failure(response.status, path));
+        return response.status === 204 ? undefined : await response.json();
+    } catch (error) {
+        if (error instanceof TypeError) throw new Error('Could not connect. Check your connection and try again.');
+        if (error instanceof SyntaxError) throw new Error('Unexpected response from the account service.');
+        throw error;
     }
-);
-export const fetchAllUsers = async () => {
-    const response =  await fetch(`${baseUrl}/users`,{
-        // method: 'Get',
-        // headers: {
-        //     "Authorization": token,
-        // },
+}
+
+function profile(value: unknown): UserProfile {
+    const user = value as Partial<UserProfile> | null;
+    if (!user || typeof user.login !== 'string' || !user.login
+        || !Array.isArray(user.roles) || !user.roles.every(role => typeof role === 'string')) {
+        throw new Error('The account service returned an incomplete profile.');
+    }
+    return {
+        login: user.login,
+        firstName: typeof user.firstName === 'string' ? user.firstName : '',
+        lastName: typeof user.lastName === 'string' ? user.lastName : '',
+        roles: user.roles,
+    };
+}
+
+export async function registerUser(data: UserRegister, signal: AbortSignal) {
+    const user = profile(await request('/register', {method: 'POST', data, signal}));
+    return {profile: user, token: createToken(user.login, data.password)};
+}
+
+export async function fetchUser(login: string, password: string, signal: AbortSignal) {
+    const token = createToken(login, password);
+    const user = profile(await request('/login', {method: 'POST', token, signal}));
+    return {profile: user, token};
+}
+
+export async function updateUser(token: string, data: UserEditData, signal: AbortSignal) {
+    return profile(await request('/user', {method: 'PUT', token, data, signal}));
+}
+
+export async function changePassword(login: string, current: string, newPassword: string, signal: AbortSignal) {
+    await request('/password', {
+        method: 'PUT', token: createToken(login, current), data: {newPassword}, signal,
     });
-    if (!response.ok) throw new Error(`Failed: ${response.statusText}`);
-    return response.json();
-};
+    return createToken(login, newPassword);
+}
 
+export async function fetchAllUsers(token: string, signal: AbortSignal) {
+    const result = await request('/users', {method: 'GET', token, signal});
+    if (!Array.isArray(result)) throw new Error('The member list could not be read.');
+    return result.map(profile);
+}
 
-export const updateUser = createAsyncThunk<any, UserEditData, { state: RootState }>(
-    'user/update',
-    async (user, {getState}) => {
-        const res = await fetch(`${baseUrl}/user`, {
-            method: "Put",
-            body: JSON.stringify(user),
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": getState().token,
-            }
-        })
-        if (!res.ok) {
-            throw new Error(`Oops,something went wrong!`)
-        }
-        const data = await res.json();
-        return data
-    }
-)
-export const removeUser = createAsyncThunk<any, string, { state: RootState }>(
-    'user/delete',
-    async (login, {getState}) => {
-        const res = await fetch(`${baseUrl}/user/${login}`, {
-            method: "Delete",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": getState().token,
-            }
-        })
-        if (!res.ok) {
-            throw new Error(`Oops,something went wrong!`)
-        }
-        return await res.json()
-    }
-)
+export function changeModerator(login: string, grant: boolean, token: string, signal: AbortSignal) {
+    return request(`/user/${encodeURIComponent(login)}/role/MODERATOR`, {
+        method: grant ? 'PUT' : 'DELETE', token, signal,
+    });
+}
 
-export const addRole = createAsyncThunk<any, string, { state: RootState }>(
-    'user/addRole',
-    async (email, {getState}) => {
-        await fetch(`${baseUrl}/user/${email}/role/MODERATOR`, {
-            method: 'PUT',
-            headers: {
-                "Authorization": getState().token,
-            },
-        });
-    }
-);
-export const removeRole = createAsyncThunk<any, string, { state: RootState }>(
-    'user/removeRole',
-    async (email, {getState}) => {
-        await fetch(`${baseUrl}/user/${email}/role/MODERATOR`, {
-            method: 'Delete',
-            headers: {
-                "Authorization": getState().token,
-            },
-        });
-    }
-);
-export const updateAddress = createAsyncThunk<any, Address, { state: RootState }>(
-    'user/update',
-    async (address, {getState}) => {
-        const res = await fetch(`${baseUrl}/user/${getState().user.profile.login}/address`, {
-            method: "Put",
-            body: JSON.stringify(address),
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": getState().token,
-            }
-        })
-        if (!res.ok) {
-            throw new Error(`Oops,something went wrong!`)
-        }
-        const data = await res.json();
-        return data
-    }
-)
-export const changePassword = createAsyncThunk<string, UserUpdatePassword, { state: RootState }>(
-    'user/password',
-    async (password, {getState}) => {
-        const res = await fetch(`${baseUrl}/password`, {
-            method: 'Put',
-            headers: {
-                "Authorization": createToken(getState().user.profile.login, password.oldPassword),
-                "X-Password": password.newPassword
-            }
-        })
-        if (!res.ok) {
-            throw new Error(`Oops,something went wrong!`)
-        }
-        return createToken(getState().user.profile.login, password.newPassword)
-    }
-)
+export function removeUser(login: string, token: string, signal: AbortSignal) {
+    return request(`/user/${encodeURIComponent(login)}`, {method: 'DELETE', token, signal});
+}

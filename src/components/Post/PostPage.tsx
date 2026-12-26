@@ -1,78 +1,42 @@
-import React, {useContext, useEffect, useRef, useState} from "react";
-import {useParams} from "react-router-dom";
-import ErrorPage from "../ErrorPage";
+import {useEffect} from "react";
+import {Link, useLocation, useParams} from "react-router-dom";
+import type {PostT} from "../../utils/types";
 import CommentCard from "../CommentCard";
-import {MuzContext} from "../../utils/context";
-import {PostT} from "../../utils/types";
-import {getPostById} from "../../features/api/postActions";
 import PostHeader from "./PostHeader";
 import PostBody from "./PostBody";
+import PostLoader from "./PostLoader";
+import "../catalog.css";
 
-const PostPage = () => {
-    const {id} = useParams<{ id: string }>();
-    const {commentFocused, setCommentFocused, isEditing} = useContext(MuzContext);
-    const [post, setPost] = useState<PostT | null>(null);
-    const [errorMessage, setErrorMessage] = useState<string | null>(null);
-    const [loading, setLoading] = useState(true);
-    const commentTextFieldRef = useRef<HTMLDivElement>(null);
-
+function Detail({post}: {post: PostT}) {
+    const {hash, state} = useLocation();
     useEffect(() => {
-        const fetchPost = async () => {
-            try {
-                setLoading(true);
-                setErrorMessage(null);
-                const data = await getPostById(id!);
-                setPost(data);
-                if (commentFocused) {
-                    requestAnimationFrame(() => {
-                        commentTextFieldRef.current?.scrollIntoView({block: "center", behavior: "smooth"});
-                        setCommentFocused(false);
-                    });
-                }
-            } catch (error) {
-                setErrorMessage("Error fetching post data.");
-                setPost(null);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchPost();
-
-        return () => setCommentFocused(false);
-    }, [id, isEditing, setCommentFocused]);
-
-    if (loading) {
-        return (
-            <div className="d-flex justify-content-center align-items-center vh-100 bg-dark">
-                <div className="spinner-border text-warning" style={{width: "4rem", height: "4rem"}} role="status"/>
-            </div>
-        );
-    }
-
-    if (errorMessage) {
-        return <ErrorPage message={errorMessage}/>;
-    }
-
-    if (!post) {
-        return <ErrorPage message="Post does not exist."/>;
-    }
+        document.title = `${post.title || "Untitled"} | Mardigian Armenian Museum`;
+    }, [post.title]);
+    useEffect(() => {
+        if (hash === "#comments") document.getElementById("comments")?.focus();
+    }, [hash]);
 
     return (
-        <section className="post-page bg-dark">
-            <PostHeader post={post} setPost={setPost}/>
-            <div className="post-content container">
-                <div className="card shadow rounded bg-white" style={{marginTop: '-320px'}}>
-                    <div className="card-bod">
-                        <PostBody post={post}/>
-                    </div>
-                    <div className="comment-section container z-3" ref={commentTextFieldRef}>
-                        <CommentCard post={post}/>
-                    </div>
-                </div>
-            </div>
+        <article>
+            {state?.notice && <p role="status">{state.notice}</p>}
+            <PostHeader post={post}/>
+            <PostBody post={post}/>
+            <CommentCard post={post}/>
+        </article>
+    );
+}
+
+export default function PostPage() {
+    const {id = ""} = useParams();
+    const {state} = useLocation();
+    const from = state?.results;
+    const results = typeof from === "string" && /^\/(blog|collections|events)([/?]|$)/.test(from) ? from : null;
+    return (
+        <section className="catalog">
+            <Link className="catalog-back" to={results || "/blog"}>
+                ← {results ? "Back to results" : "Browse all items"}
+            </Link>
+            <PostLoader key={id} id={id}>{post => <Detail post={post}/>}</PostLoader>
         </section>
     );
-};
-
-export default PostPage;
+}

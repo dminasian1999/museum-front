@@ -1,35 +1,25 @@
-import React from 'react';
-import {infoCards} from '../../utils/constants';
-import styles from '../../css_modules/SecFeature.module.css';
+import {ArrowUpRight, Clock3, MapPin, View} from "lucide-react";
+import {Link} from "react-router-dom";
+import {visit} from "../../utils/constants";
 
-const SecFeature = () => {
-    return (
-        <section className={`${styles.featureArea} py-5`}>
-            <div className="container">
-                <div className={styles.featureWrapper}>
-                    <div className="row">
-                        {infoCards.map((item, index) => (
-                            <div key={index} className="col-sm-6 col-md-4 mb-4">
-                                <div className={`${styles.featureItem} p-3 text-center h-100`}>
-                                    <div className={`${styles.featureIcon} mb-3`}>
-                                        <img
-                                            className="img-fluid bg-light rounded-circle p-1 w-25"
-                                            src={item.logo}
-                                            alt={item.title}
-                                        />
-                                    </div>
-                                    <div className={styles.featureContent}>
-                                        <h4 className="mb-2 text-light">{item.title}</h4>
-                                        <p>{item.subtitle}</p>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
-};
-
-export default SecFeature;
+export default function SecFeature() {
+    return <div className="visit-band">
+        <nav className="wrap visit-inner" aria-label="Visit the museum">
+            <Link to="/contact">
+                <Clock3/>
+                <span><strong>Opening hours</strong>{visit.hours}</span>
+                <ArrowUpRight/>
+            </Link>
+            <a href={visit.directions}>
+                <MapPin/>
+                <span><strong>Find us</strong>Armenian Quarter, Old City, Jerusalem</span>
+                <ArrowUpRight/>
+            </a>
+            <Link to="/#tour">
+                <View/>
+                <span><strong>Virtual tour</strong>Explore the museum in 360°</span>
+                <ArrowUpRight/>
+            </Link>
+        </nav>
+    </div>;
+}
