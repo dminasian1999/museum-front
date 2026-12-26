@@ -1,37 +1,20 @@
-import {Action, configureStore, ThunkAction} from '@reduxjs/toolkit';
-import token from "../features/slices/tokenSlice"
-import user from "../features/slices/userSlice"
+import {configureStore} from '@reduxjs/toolkit';
+import token from '../features/slices/tokenSlice';
+import user from '../features/slices/userSlice';
 
-import {periodMinute} from "../utils/constants";
-
-let preloadedState = JSON.parse(localStorage.getItem('state') || '{}')
-const time = JSON.parse(localStorage.getItem('time') || '0');
-
-if (+time && (Date.now() - +time) > periodMinute) {
-    localStorage.clear();
-    preloadedState = {}
+// Remove credentials persisted by older releases without clearing unrelated site data.
+try {
+    localStorage.removeItem('state');
+    localStorage.removeItem('time');
+} catch {
+    // Storage may be unavailable in private browsing. The store only needs memory.
 }
+
 export const store = configureStore({
-    reducer: {
-
-        token,
-        user,
-        // posts,
-    },
-    preloadedState
+    reducer: {token, user},
+    // HTTP Basic carries the password, so keep credentials out of DevTools history.
+    devTools: false,
 });
-
-store.subscribe(() => {
-    localStorage.setItem("state", JSON.stringify(store.getState()))
-    localStorage.setItem("time", Date.now() + '');
-
-})
 
 export type AppDispatch = typeof store.dispatch;
 export type RootState = ReturnType<typeof store.getState>;
-export type AppThunk<ReturnType = void> = ThunkAction<
-    ReturnType,
-    RootState,
-    unknown,
-    Action<string>
->;

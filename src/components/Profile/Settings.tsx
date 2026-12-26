@@ -1,46 +1,47 @@
-import {useState} from "react";
-import {Button, Card} from "react-bootstrap";
-import ChangePassword from "./ChangePassword";
-import EditUser from "./EditUser";
-import {UpdateMode} from "../../utils/types";
+import {useEffect, useRef, useState} from 'react';
+import Info from './Info';
+import EditUser from './EditUser';
+import ChangePassword from './ChangePassword';
 
-const SettingsNew = () => {
-    const [updateMode, setUpdateMode] = useState(UpdateMode.default);
+export default function Settings() {
+    const [editing, setEditing] = useState<'name' | 'password'>();
+    const [message, setMessage] = useState('');
+    const panel = useRef<HTMLDivElement>(null);
+    const previous = useRef<typeof editing>();
 
-    const close = () => {
-        setUpdateMode(UpdateMode.default);
-    };
+    useEffect(() => {
+        if (editing) {
+            panel.current?.querySelector('input')?.focus();
+        } else if (previous.current) {
+            panel.current?.querySelector<HTMLButtonElement>(`[data-edit="${previous.current}"]`)?.focus();
+        }
+        previous.current = editing;
+    }, [editing]);
+
+    function close(status = '') {
+        setEditing(undefined);
+        setMessage(status);
+    }
 
     return (
-        <Card className="shadow-sm">
-            <Card.Header className="bg-primary text-white">Settings</Card.Header>
-            <Card.Body>
-                {updateMode === UpdateMode.default ? (
-                    <>
-                        <Button
-                            variant="outline-secondary"
-                            onClick={() => setUpdateMode(UpdateMode.editUser)}
-                            className="w-100 mb-3"
-                        >
-                            Edit Account
-                        </Button>
-                        <Button
-                            variant="outline-primary"
-                            onClick={() => setUpdateMode(UpdateMode.changePassword)}
-                            className="w-100"
-                        >
-                            Change Password
-                        </Button>
-                    </>
-                ) : (
-                    <>
-                        {updateMode === UpdateMode.editUser && <EditUser close={close}/>}
-                        {updateMode === UpdateMode.changePassword && <ChangePassword close={close}/>}
-                    </>
-                )}
-            </Card.Body>
-        </Card>
+        <div ref={panel}>
+            {editing === 'name' && <EditUser close={close}/>}
+            {editing === 'password' && <ChangePassword close={close}/>}
+            {!editing && <>
+                <h2>Profile</h2>
+                {message && <p role="status">{message}</p>}
+                <Info/>
+                <div className="account-actions">
+                    <button className="account-button primary" type="button" data-edit="name"
+                            onClick={() => setEditing('name')}>
+                        Edit profile
+                    </button>
+                    <button className="account-button" type="button" data-edit="password"
+                            onClick={() => setEditing('password')}>
+                        Change password
+                    </button>
+                </div>
+            </>}
+        </div>
     );
-};
-
-export default SettingsNew;
+}
